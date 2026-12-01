@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IkUN8AJeZuxNc0uV9AuK4Et1ezNAVX6Eh//PZmVNG+Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Start your project | ShipGreen QA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#10203a;--green:#34d399;--green-ink:#047857;--coral:#ff6b5b;--coral-ink:#b42318;
+  --bg:#f3f6fa;--card:#fff;--ink:#0f172a;--muted:#56627a;--line:#dfe5ee;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 var(--font);color:var(--ink);background:var(--bg)}
+a{color:var(--green-ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;margin-right:auto}
+.brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
+.brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
+header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+@media (max-width:560px){header .mock{display:none}header a.back .long{display:none}}
+.mock{font:600 .72rem var(--mono);background:#fff7e6;color:#8a5a00;border:1px dashed #f0b445;border-radius:8px;padding:5px 9px}
+
+.intro{background:radial-gradient(900px 300px at 85% -40%,rgba(52,211,153,.2),transparent 60%),var(--navy);color:#fff;padding:44px 0 52px}
+.kicker{font:600 .8rem var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.12em}
+h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.03em;margin:12px 0 12px}
+.intro p{color:#c3d0e2;font-size:1.1rem;max-width:640px;margin:0}
+.progress{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.progress li{font:600 .85rem var(--font);color:#c9d6e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px}
+.progress b{font-family:var(--mono);color:var(--green);margin-right:6px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:-26px;padding-bottom:70px}
+@media (max-width:960px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.18)}
+.step{margin-bottom:20px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
+.step h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--green);font:700 .85rem var(--mono);flex:none}
+.step > p.lead{color:var(--muted);margin:0 0 16px}
+fieldset{border:0;margin:0;padding:0}
+legend,label.f{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+legend{margin-top:4px}
+.req{color:var(--coral-ink)}
+.optional{font-weight:500;color:var(--muted);font-size:.85rem}
+.in{width:100%;border:1px solid #c9d3df;border-radius:10px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink)}
+textarea.in{min-height:96px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted);margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+
+.choices{display:grid;gap:10px}
+.choices.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.choices.c3{grid-template-columns:1fr}}
+.choice{position:relative;display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice b{font-size:1rem}
+.choice .price{font:700 .9rem var(--mono);color:var(--green-ink)}
+.choice span.d{font-size:.85rem;color:var(--muted)}
+.choice:has(input:checked){border-color:var(--green);background:#effbf5;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+.choice:has(input:checked)::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--green);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.choice:has(input:focus-visible){outline:3px solid #3b82f6;outline-offset:2px}
+.choice.free{border-style:dashed}
+
+/* test logins */
+.sub-h{font-size:1rem;margin:22px 0 4px}
+.login-row{display:grid;grid-template-columns:1fr 1.4fr;gap:0 14px}
+@media (max-width:640px){.login-row{grid-template-columns:1fr}}
+.add{margin-top:10px;background:#fff;border:1px dashed #9fb0c4;border-radius:10px;padding:9px 14px;font:600 .9rem var(--font);color:var(--ink);cursor:pointer}
+.choices.c2{grid-template-columns:1fr 1fr}
+@media (max-width:640px){.choices.c2{grid-template-columns:1fr}}
+.tag-rec{align-self:flex-start;font:700 .7rem var(--mono);background:var(--navy);color:var(--green);border-radius:6px;padding:2px 7px;margin:2px 0}
+.logins,.help-note{display:none}
+form:has(#l-yes:checked) .logins{display:block}
+.secure.help-note{display:none}
+form:has(#l-help:checked) .secure.help-note{display:flex}
+
+
+
+.help-note .ic{font-weight:800;font-size:1.1rem}
+
+/* validation, spam trap, success */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.in[aria-invalid="true"]{border-color:var(--coral-ink);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+.err{color:var(--coral-ink);font-size:.85rem;font-weight:600;margin:5px 0 0}
+.err-summary{background:#fff1f0;border:1px solid #f5c2bd;color:var(--coral-ink);border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:16px}
+.err-summary ul{margin:6px 0 0;padding-left:18px}
+.err-summary a{color:var(--coral-ink)}
+.submit{cursor:pointer;opacity:1}
+.submit:disabled{opacity:.55;cursor:wait}
+.done{max-width:720px;margin:-26px auto 70px;text-align:left}
+.done h2{font-size:1.6rem;margin:0 0 10px}
+.done:focus{outline:none}
+.login-row[hidden]{display:none}
+
+/* conditional blocks (CSS only) */
+.pf,.sv{display:none}
+form:has(#p-web:checked) .pf.web,form:has(#p-mob:checked) .pf.mob,form:has(#p-desk:checked) .pf.desk{display:block}
+form:has(#s-qc:checked) .sv.qc,form:has(#s-aa:checked) .sv.aa,form:has(#s-as:checked) .sv.as,form:has(#s-oc:checked) .sv.oc,
+form:has(#s-free:checked) .sv.free,form:has(#s-help:checked) .sv.help{display:block}
+/* summary follows the chosen service */
+.sum{display:none}
+form:has(#s-qc:checked) .sum.qc,form:has(#s-aa:checked) .sum.aa,form:has(#s-as:checked) .sum.as,form:has(#s-oc:checked) .sum.oc,
+form:has(#s-free:checked) .sum.free,form:has(#s-help:checked) .sum.help{display:block}
+
+.secure{display:flex;gap:14px;align-items:flex-start;background:#effbf5;border:1px solid #bfe9d6;border-radius:12px;padding:16px;margin-top:6px}
+.secure .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--green);display:grid;place-items:center}
+.secure p{margin:0;font-size:.92rem}
+.ticks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.ticks label{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.ticks input{margin-top:4px;width:18px;height:18px;accent-color:#059669;flex:none}
+
+aside.summary{position:sticky;top:20px}
+.summary h2{font-size:1.15rem;margin:0 0 12px}
+.summary dl{margin:0}
+.summary dt{font:600 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.summary dd{margin:2px 0 0;font-weight:600}
+.next{list-style:none;padding:0;margin:14px 0 0;counter-reset:n;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.next li{position:relative;padding-left:32px;font-size:.9rem;color:var(--muted)}
+.next li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--green);font:700 .72rem var(--mono);display:grid;place-items:center}
+.next b{color:var(--ink)}
+.submit{width:100%;margin-top:18px;border:0;border-radius:999px;padding:14px;font:800 1rem var(--font);background:var(--green);color:var(--navy);cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.fine{font-size:.8rem;color:var(--muted);margin:10px 0 0;text-align:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--green-ink);font-weight:800}
+footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="4" y="4" width="80" height="80" rx="22" fill="#10203a" stroke="#34d399" stroke-opacity=".4" stroke-width="2"/><path d="M22 46 36 60 66 26" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 24h13v13" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="66" r="7" fill="#ff6b5b"/></svg>
+      <span>Ship<em>Green</em><span class="qa">QA</span></span></a>
+    <a class="back" href="index.html#pricing">← <span class="long">Back to </span>pricing</a>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <span class="kicker">// start your project</span>
+    <h1>Tell us what to test.</h1>
+    <p>Takes about 3 minutes. We'll confirm the scope, price and start date within 1 working day. No payment yet.</p>
+    <ol class="progress" aria-label="Form sections">
+      <li><b>1</b>Service</li><li><b>2</b>Your app</li><li><b>3</b>What matters</li><li><b>4</b>Contact</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+<form class="layout" id="start-form" novalidate aria-label="Start your project"
+      data-api="https://api.hsforms.com" data-portal="248214950" data-form="3727ec2c-40aa-48fd-9fac-a4e21f4c25c9">
+  <div>
+    <!-- 1. SERVICE -->
+    <section class="card step" aria-labelledby="h1s">
+      <h2 id="h1s"><span class="num">1</span>What do you need?</h2>
+      <p class="lead">Not sure? Pick "Help me choose" and we'll recommend one.</p>
+      <fieldset><legend>Service <span class="req">*</span></legend>
+        <div class="choices c3">
+          <label class="choice"><input type="radio" name="svc" id="s-qc" checked><b>Quick Check</b><span class="price">$152</span><span class="d">3 key flows · 3 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-aa"><b>Accessibility Audit</b><span class="price">$360</span><span class="d">Up to 15 pages · 5 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-as"><b>Automation Setup</b><span class="price">from $320</span><span class="d">5 or 10 flows · 5–7 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-oc"><b>On Call</b><span class="price">from $360 / month</span><span class="d">Monthly QA hours</span></label>
+          <label class="choice free"><input type="radio" name="svc" id="s-free"><b>Free 3-bug scan</b><span class="price">Free</span><span class="d">3 real issues in 2 days</span></label>
+          <label class="choice free"><input type="radio" name="svc" id="s-help"><b>Help me choose</b><span class="price">Free advice</span><span class="d">We'll recommend a package</span></label>
+        </div></fieldset>
+      <p class="hint">Prices in USD. Clients in the Philippines are quoted in PHP.</p>
+
+      <fieldset><legend>What kind of app? <span class="req">*</span></legend>
+        <div class="choices c3">
+          <label class="choice"><input type="radio" name="plat" id="p-web" checked><b>Web app or website</b><span class="d">Runs in a browser</span></label>
+          <label class="choice"><input type="radio" name="plat" id="p-mob"><b>Mobile app</b><span class="d">Android and/or iOS</span></label>
+          <label class="choice"><input type="radio" name="plat" id="p-desk"><b>Desktop app</b><span class="d">Windows or Electron</span></label>
+        </div></fieldset>
+    </section>
+
+    <!-- 2. YOUR APP -->
+    <section class="card step" aria-labelledby="h2s">
+      <h2 id="h2s"><span class="num">2</span>Your app</h2>
+      <p class="lead">Where we can find it. A test or staging version is best.</p>
+      <div class="pf web">
+        <label class="f" for="url">Website or app link <span class="req">*</span></label>
+        <input class="in" id="url" type="url" placeholder="https://staging.yourapp.com">
+        <fieldset><legend>Do you have a test or staging version? <span class="req">*</span></legend>
+          <div class="choices c3">
+            <label class="choice"><input type="radio" name="env" value="Staging / test" checked><b>Yes</b><span class="d">The link above is staging</span></label>
+            <label class="choice"><input type="radio" name="env" value="Live site only"><b>No, live site only</b><span class="d">We'll test without changing data</span></label>
+            <label class="choice"><input type="radio" name="env" value="Not sure"><b>Not sure</b><span class="d">We'll work it out together</span></label>
+          </div></fieldset>
+      </div>
+      <div class="pf mob">
+        <label class="f" for="store">App Store or Google Play link <span class="optional">(if it's live)</span></label>
+        <input class="in" id="store" type="url" placeholder="https://play.google.com/store/apps/details?id=…">
+        <label class="f" for="build">Test build link <span class="req">*</span></label>
+        <input class="in" id="build" type="url" placeholder="TestFlight, Play internal testing or Firebase App Distribution link">
+        <div class="hint">No build link yet? Leave it empty; we'll send simple instructions.</div>
+        <label class="f" for="os">Which phones matter most?</label>
+        <select class="in" id="os"><option value="">Choose…</option><option>Android and iPhone</option><option>Android only</option><option>iPhone only</option></select>
+      </div>
+      <div class="pf desk">
+        <label class="f" for="dl">Download link for the installer <span class="req">*</span></label>
+        <input class="in" id="dl" type="url" placeholder="Link to the .exe / .msi or your download page">
+        <label class="f" for="win">Windows versions you support</label>
+        <select class="in" id="win"><option>Windows 11</option><option>Windows 10 and 11</option><option>Not sure</option></select>
+      </div>
+      <fieldset><legend>Does testing need a login? <span class="req">*</span></legend>
+        <div class="choices c3">
+          <label class="choice"><input type="radio" name="login" id="l-yes" checked><b>Yes</b><span class="d">We have test accounts</span></label>
+          <label class="choice"><input type="radio" name="login" id="l-no"><b>No</b><span class="d">Everything is public</span></label>
+          <label class="choice"><input type="radio" name="login" id="l-help"><b>Need help</b><span class="d">We'll help you create test accounts</span></label>
+        </div></fieldset>
+
+      <div class="logins">
+        <h3 class="sub-h">Test logins</h3>
+        <p class="hint" style="margin-top:0">One per user role, for example Customer and Admin. Test accounts only, never a
+          real customer's account.</p>
+        <div class="login-row">
+          <div><label class="f" for="r1">Role</label><input class="in" id="r1" placeholder="e.g. Customer"></div>
+          <div><label class="f" for="u1">Username or email</label><input class="in" id="u1" autocomplete="off" placeholder="qa.customer@yourapp.test"></div>
+        </div>
+        <div class="login-row extra-role" hidden>
+          <div><label class="f" for="r2">Role</label><input class="in" id="r2" placeholder="e.g. Admin"></div>
+          <div><label class="f" for="u2">Username or email</label><input class="in" id="u2" autocomplete="off" placeholder="qa.admin@yourapp.test"></div>
+        </div>
+        <div class="login-row extra-role" hidden>
+          <div><label class="f" for="r3">Role</label><input class="in" id="r3" placeholder="e.g. Manager"></div>
+          <div><label class="f" for="u3">Username or email</label><input class="in" id="u3" autocomplete="off" placeholder="qa.manager@yourapp.test"></div>
+        </div>
+        <button class="add" type="button" id="add-role">+ Add another role</button>
+
+        <div class="secure" role="note">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <p><b>Don't type passwords here.</b> After you submit, we send you a one-time secure link for the passwords and any
+            two-step login codes. Logins are used only for your project and deleted when it's delivered.</p>
+        </div>
+      </div>
+      <div class="help-note secure" role="note">
+        <span class="ic" aria-hidden="true">?</span>
+        <p><b>No problem.</b> We'll send simple steps to create test accounts on your staging site, or set them up with you
+          on a short call.</p>
+      </div>
+    </section>
+
+    <!-- 3. WHAT MATTERS -->
+    <section class="card step" aria-labelledby="h3s">
+      <h2 id="h3s"><span class="num">3</span>What matters most</h2>
+      <p class="lead">Tell us what would hurt most if it broke.</p>
+      <div class="sv qc">
+        <label class="f" for="flows">Your 3 most important flows <span class="req">*</span></label>
+        <textarea class="in" id="flows" placeholder="1. Sign up and log in&#10;2. Search and check out&#10;3. Manage an order"></textarea>
+      </div>
+      <div class="sv aa">
+        <label class="f" for="pages">Pages or screens to audit, up to 15 <span class="req">*</span></label>
+        <textarea class="in" id="pages" placeholder="Home, product page, cart, checkout, login, account…"></textarea>
+        <label class="f" for="law">Any accessibility deadline or requirement? <span class="optional">(optional)</span></label>
+        <input class="in" id="law" placeholder="e.g. European Accessibility Act, a client contract, a public-sector tender">
+      </div>
+      <div class="sv as">
+        <label class="f" for="pkg">Package <span class="req">*</span></label>
+        <select class="in" id="pkg"><option value="Automation Setup (5 flows)">5 flows · $320</option><option value="Automation Setup (10 flows)">10 flows · $720</option></select>
+        <label class="f" for="auto">Flows or API endpoints to automate <span class="req">*</span></label>
+        <textarea class="in" id="auto" placeholder="One per line. 5 flows or 10 flows."></textarea>
+        <div class="two">
+          <div><label class="f" for="repo">Where is your code? <span class="optional">(optional)</span></label>
+            <select class="in" id="repo"><option>GitHub</option><option>GitLab</option><option>Bitbucket</option><option>Other / not sure</option></select></div>
+          <div><label class="f" for="rel">How often do you release?</label>
+            <select class="in" id="rel"><option>Every week</option><option>Every 2 weeks</option><option>Monthly</option><option>Not sure</option></select></div>
+        </div>
+      </div>
+      <div class="sv oc">
+        <label class="f" for="plan">Plan <span class="req">*</span></label>
+        <select class="in" id="plan"><option value="On Call 10">On Call 10 · 10 hours a month</option><option value="On Call 25">On Call 25 · 25 hours a month</option><option value="On Call 40">On Call 40 · 40 hours a month</option></select>
+        <label class="f" for="first">First thing you'd like tested <span class="req">*</span></label>
+        <textarea class="in" id="first" placeholder="e.g. The new subscription checkout before next week's release"></textarea>
+      </div>
+      <div class="sv free">
+        <label class="f" for="worry">What worries you most about your app? <span class="optional">(optional)</span></label>
+        <textarea class="in" id="worry" placeholder="e.g. Customers say checkout sometimes fails on mobile"></textarea>
+      </div>
+      <div class="sv help">
+        <label class="f" for="goal">What are you trying to achieve? <span class="req">*</span></label>
+        <textarea class="in" id="goal" placeholder="e.g. We launch in 3 weeks and have no tester"></textarea>
+      </div>
+      <div class="two">
+        <div><label class="f" for="date">Deadline or release date <span class="optional">(optional)</span></label><input class="in" id="date" type="date"></div>
+        <div><label class="f" for="avoid">Anything we must not touch? <span class="optional">(optional)</span></label><input class="in" id="avoid" placeholder="e.g. real payments, admin area"></div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section class="card step" aria-labelledby="h4s">
+      <h2 id="h4s"><span class="num">4</span>How we reach you</h2>
+      <div class="two">
+        <div><label class="f" for="name">Your name <span class="req">*</span></label><input class="in" id="name" autocomplete="name"></div>
+        <div><label class="f" for="email">Work email <span class="req">*</span></label><input class="in" id="email" type="email" autocomplete="email"></div>
+        <div><label class="f" for="co">Company <span class="optional">(optional)</span></label><input class="in" id="co" autocomplete="organization"></div>
+        <div><label class="f" for="pref">Best way to reach you</label>
+          <select class="in" id="pref"><option>Email</option><option>WhatsApp</option><option>Viber</option><option>A short video call</option></select></div>
+        <div id="phone-wrap" hidden><label class="f" for="phone">WhatsApp or Viber number <span class="req">*</span></label>
+          <input class="in" id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+63 917 123 4567"></div>
+      </div>
+      <ul class="ticks">
+        <li><label><input type="checkbox" id="consent"> <span>I agree that testing is AI-assisted and reviewed by a senior QA engineer, as described in the <a href="index.html#faq">terms</a>. <span class="req">*</span></span></label></li>
+      </ul>
+      <!-- Spam trap: hidden from people; bots that fill it are silently ignored. -->
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    </section>
+  </div>
+
+  <!-- SUMMARY -->
+  <aside class="card summary" aria-label="Your request">
+    <h2>Your request</h2>
+    <div class="sum qc"><dl><dt>Service</dt><dd>Quick Check</dd><dt>Price</dt><dd>$152 · 50% when we start</dd><dt>Delivery</dt><dd>3 working days after we have access</dd><dt>You get</dt><dd>Up to 15 findings with steps and screenshots, plus a 20-minute walkthrough</dd></dl></div>
+    <div class="sum aa"><dl><dt>Service</dt><dd>Accessibility Audit</dd><dt>Price</dt><dd>$360 · 50% when we start</dd><dt>Delivery</dt><dd>5 working days</dd><dt>You get</dt><dd>PDF report and an Excel issue list your developers can track</dd></dl></div>
+    <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd>$320 (5 flows) or $720 (10 flows)</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
+    <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd>From $360 a month · 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
+    <div class="sum free"><dl><dt>Service</dt><dd>Free 3-bug scan</dd><dt>Price</dt><dd>Free, no obligation</dd><dt>Delivery</dt><dd>Within 2 working days</dd><dt>You get</dt><dd>3 real issues with screenshots and why they matter</dd></dl></div>
+    <div class="sum help"><dl><dt>Service</dt><dd>Help me choose</dd><dt>Price</dt><dd>Free advice</dd><dt>Reply</dt><dd>Within 1 working day</dd><dt>You get</dt><dd>A recommended package and a fixed quote</dd></dl></div>
+    <ol class="next" aria-label="What happens next">
+      <li><b>We confirm</b> scope, price and start date within 1 working day.</li>
+      <li><b>Test logins are confirmed</b>, through the secure link if you chose it.</li>
+      <li><b>We test</b> and flag anything critical the same day.</li>
+      <li><b>You get the results</b> and a walkthrough.</li>
+    </ol>
+    <div class="err-summary" id="err-summary" role="alert" hidden></div>
+    <button class="submit" type="submit" id="send">Send request</button>
+    <p class="fine" id="send-note">We reply within 1 working day. No payment now.</p>
+    <div class="trust"><span>No payment now</span><span>Fixed price</span><span>You own all results</span></div>
+  </aside>
+</form>
+</div>
+</main>
+<footer>© 2026 ShipGreen QA · Fadhl Al-Muhsin</footer>
+<script>
+// "Start your project": validate, then send the answers to HubSpot's public form-submission endpoint.
+// Only the fields listed in collect() are sent. There are no password fields on this page.
+(function () {
+  var form = document.getElementById('start-form');
+  var $ = function (id) { return document.getElementById(id); };
+  var val = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
+  var checked = function (name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el : null; };
+
+  // Endpoint config. Test overrides are honoured only on this computer (localhost), never on the live site.
+  var cfg = { api: form.dataset.api, portal: form.dataset.portal, form: form.dataset.form };
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    var q = new URLSearchParams(location.search);
+    ['api', 'portal', 'form'].forEach(function (k) { if (q.get(k)) cfg[k] = q.get(k); });
+  }
+
+  // Pre-select a service from the pricing buttons, e.g. start-project.html?service=aa
+  var pre = new URLSearchParams(location.search).get('service');
+  if (pre && $('s-' + pre)) $('s-' + pre).checked = true;
+  var prePlan = new URLSearchParams(location.search).get('plan');   // e.g. ?service=oc&plan=25
+  if (prePlan && ['10', '25', '40'].indexOf(prePlan) > -1) $('plan').value = 'On Call ' + prePlan;
+  var prePkg = new URLSearchParams(location.search).get('flows');   // e.g. ?service=as&flows=10
+  if (prePkg && ['5', '10'].indexOf(prePkg) > -1) $('pkg').value = 'Automation Setup (' + prePkg + ' flows)';
+
+  // Extra login rows
+  $('add-role').addEventListener('click', function () {
+    var next = form.querySelector('.extra-role[hidden]');
+    if (next) { next.hidden = false; next.querySelector('input').focus(); }
+    if (!form.querySelector('.extra-role[hidden]')) this.hidden = true;
+  });
+
+  // A number is needed only when the client wants WhatsApp or Viber
+  var byPhone = function () { return val('pref') === 'WhatsApp' || val('pref') === 'Viber'; };
+  $('pref').addEventListener('change', function () { $('phone-wrap').hidden = !byPhone(); });
+  $('phone-wrap').hidden = !byPhone();
+
+  var SERVICES = { 's-qc': 'Quick Check', 's-aa': 'Accessibility Audit', 's-oc': 'On Call', 's-free': 'Free 3-bug scan', 's-help': 'Help me choose' };
+  var PLATFORMS = { 'p-web': 'Web', 'p-mob': 'Mobile', 'p-desk': 'Desktop' };
+  var LOGIN = { 'l-yes': 'Yes', 'l-no': 'No', 'l-help': 'Need help' };
+  var isUrl = function (s) { return /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(s); };
+  var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); };
+
+  function service() { var s = checked('svc'); return s ? s.id : ''; }
+  function platform() { var p = checked('plat'); return p ? p.id : ''; }
+
+  function collect() {
+    var svc = service(), plat = platform(), login = checked('login');
+    var f = {
+      email: val('email'), firstname: val('name'), company: val('co'),
+      sg_service: svc === 's-as' ? val('pkg') : SERVICES[svc],
+      sg_platform: PLATFORMS[plat],
+      sg_contact_method: val('pref'),
+      sg_deadline: val('date'),
+      sg_do_not_touch: val('avoid'),
+      sg_ai_consent: $('consent').checked ? 'Yes' : ''
+    };
+    if (plat === 'p-web') { f.sg_app_link = val('url'); f.sg_environment = (checked('env') || {}).value || ''; }
+    if (plat === 'p-mob') { f.sg_app_link = val('build') || val('store'); f.sg_os_versions = val('os'); }
+    if (plat === 'p-desk') { f.sg_app_link = val('dl'); f.sg_os_versions = val('win'); }
+    f.sg_login_needed = login ? LOGIN[login.id] : '';
+    if (login && login.id === 'l-yes') {
+      f.sg_test_roles = ['1', '2', '3'].map(function (n) {
+        var r = val('r' + n), u = val('u' + n);
+        return (r || u) ? (r || 'Role') + ': ' + u : '';
+      }).filter(Boolean).join('\n');
+    }
+    var scope = { 's-qc': [['Key flows', 'flows']], 's-aa': [['Pages or screens', 'pages'], ['Requirement', 'law']],
+      's-as': [['Flows or endpoints', 'auto'], ['Code on', 'repo'], ['Releases', 'rel']],
+      's-oc': [['First request', 'first']], 's-free': [['Main worry', 'worry']], 's-help': [['Goal', 'goal']] }[svc] || [];
+    f.sg_scope = scope.map(function (p) { var v = val(p[1]); return v ? p[0] + ': ' + v : ''; }).filter(Boolean).join('\n');
+    if (svc === 's-oc') f.sg_oncall_plan = val('plan');
+    if (byPhone()) f.phone = val('phone');
+    return f;
+  }
+
+  function validate() {
+    var errs = [], svc = service(), plat = platform();
+    var need = function (id, msg, ok) { if (ok === undefined) ok = val(id) !== ''; if (!ok) errs.push([id, msg]); };
+    need('name', 'Enter your name.');
+    need('email', 'Enter a valid email address.', isEmail(val('email')));
+    if (plat === 'p-web' && svc !== 's-help') need('url', 'Enter your website or app link, starting with https://', isUrl(val('url')));
+    if (plat === 'p-web' && svc === 's-help' && val('url')) need('url', 'Check the link: it should start with https://', isUrl(val('url')));
+    ['build', 'store', 'dl'].forEach(function (id) {
+      if (val(id) && $(id).offsetParent !== null) need(id, 'Check the link: it should start with https://', isUrl(val(id)));
+    });
+    var scopeId = { 's-qc': 'flows', 's-aa': 'pages', 's-as': 'auto', 's-oc': 'first', 's-help': 'goal' }[svc];
+    if (scopeId) need(scopeId, 'Tell us what to focus on.');
+    var login = checked('login');
+    if (login && login.id === 'l-yes') need('u1', 'Add at least one test username (no password).');
+    if (byPhone()) need('phone', 'Enter your ' + val('pref') + ' number with the country code, e.g. +63 917 123 4567.',
+                        /^\+?[0-9][0-9 ()-]{6,19}$/.test(val('phone')));
+    if (!$('consent').checked) errs.push(['consent', 'Please agree to AI-assisted testing reviewed by a senior QA engineer.']);
+    return errs;
+  }
+
+  function showErrors(errs) {
+    form.querySelectorAll('.err').forEach(function (e) { e.remove(); });
+    form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    var box = $('err-summary');
+    if (!errs.length) { box.hidden = true; return; }
+    errs.forEach(function (e) {
+      var el = $(e[0]);
+      el.setAttribute('aria-invalid', 'true');
+      var p = document.createElement('p');
+      p.className = 'err'; p.id = e[0] + '-err'; p.textContent = e[1];
+      el.setAttribute('aria-describedby', p.id);
+      (e[0] === 'consent' ? el.closest('label') : el).insertAdjacentElement('afterend', p);
+    });
+    box.innerHTML = '';
+    var h = document.createElement('b'); h.textContent = errs.length === 1 ? 'Please fix 1 thing:' : 'Please fix ' + errs.length + ' things:';
+    var ul = document.createElement('ul');
+    errs.forEach(function (e) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + e[0]; a.textContent = e[1];
+      a.addEventListener('click', function (ev) { ev.preventDefault(); $(e[0]).focus(); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(h); box.appendChild(ul); box.hidden = false;
+    $(errs[0][0]).focus();
+  }
+
+  function thankYou(name, email) {
+    var wrap = form.parentNode, sec = document.createElement('section');
+    sec.className = 'card done'; sec.tabIndex = -1; sec.setAttribute('aria-live', 'polite');
+    var h = document.createElement('h2'); h.textContent = 'Thanks, ' + name + '. Your request is in.';
+    var p = document.createElement('p'); p.textContent = 'We’ll reply to ' + email + ' within 1 working day with the scope, price and start date.';
+    var ol = document.createElement('ol'); ol.className = 'next';
+    ['We confirm scope, price and start date.', 'If testing needs a login, we send a one-time secure link for passwords.',
+     'We test and flag anything critical the same day.', 'You get the results and a walkthrough.'].forEach(function (t) {
+      var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    var back = document.createElement('p'); var a = document.createElement('a'); a.href = 'index.html'; a.textContent = '← Back to the website';
+    back.appendChild(a);
+    sec.appendChild(h); sec.appendChild(p); sec.appendChild(ol); sec.appendChild(back);
+    wrap.replaceChild(sec, form);
+    sec.focus();
+  }
+
+  function fail(msg) {
+    var box = $('err-summary');
+    box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = msg + ' ';
+    var a = document.createElement('a'); a.href = 'mailto:falmuhsin@gmail.com?subject=Project%20request'; a.textContent = 'Email us instead';
+    box.appendChild(b); box.appendChild(a); box.hidden = false;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = $('send');
+    if (btn.disabled) return;
+    var errs = validate();
+    showErrors(errs);
+    if (errs.length) return;
+    var data = collect();
+    if (val('website')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
+    if (!cfg.portal || !cfg.form) { fail('Sorry, the form isn’t connected yet.'); return; }
+    var fields = Object.keys(data).filter(function (k) { return data[k] !== '' && data[k] !== undefined; })
+      .map(function (k) { return { objectTypeId: '0-1', name: k, value: String(data[k]).slice(0, 2000) }; });
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(cfg.api.replace(/\/$/, '') + '/submissions/v3/integration/submit/' + encodeURIComponent(cfg.portal) + '/' + encodeURIComponent(cfg.form), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: document.title } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      thankYou(data.firstname, data.email);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Send request';
+      fail('Sorry, your request didn’t go through. Please try again in a minute.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
