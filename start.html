@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJwnikCWyDRufNYmeTxwWjqz5HBqiEg08+r6c4OZiv8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XBUp9uOOTQTQe3vmnXoqqdTmQqwLLmn0qdd9s+NLC1Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -76,6 +76,7 @@ textarea.in{min-height:96px;resize:vertical}
 @media (max-width:640px){.login-row{grid-template-columns:1fr}}
 .add{margin-top:10px;background:#fff;border:1px dashed #9fb0c4;border-radius:10px;padding:9px 14px;font:600 .9rem var(--font);color:var(--ink);cursor:pointer}
 .choices.c2{grid-template-columns:1fr 1fr}
+.pay{margin-bottom:12px}.pay .choices{grid-template-columns:1fr 1fr!important}.pay .choice{padding:10px 12px}
 @media (max-width:640px){.choices.c2{grid-template-columns:1fr}}
 .tag-rec{align-self:flex-start;font:700 .7rem var(--mono);background:var(--navy);color:var(--green);border-radius:6px;padding:2px 7px;margin:2px 0}
 .logins,.help-note{display:none}
@@ -166,10 +167,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       <p class="lead">Not sure? Pick "Help me choose" and we'll recommend one.</p>
       <fieldset><legend>Service <span class="req">*</span></legend>
         <div class="choices c3">
-          <label class="choice"><input type="radio" name="svc" id="s-qc" checked><b>Quick Check</b><span class="price">$152</span><span class="d">3 key flows · 3 days</span></label>
-          <label class="choice"><input type="radio" name="svc" id="s-aa"><b>Accessibility Audit</b><span class="price">$360</span><span class="d">Up to 15 pages · 5 days</span></label>
-          <label class="choice"><input type="radio" name="svc" id="s-as"><b>Automation Setup</b><span class="price">from $320</span><span class="d">5 or 10 flows · 5–7 days</span></label>
-          <label class="choice"><input type="radio" name="svc" id="s-oc"><b>On Call</b><span class="price">from $360 / month</span><span class="d">Monthly QA hours</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-qc" checked><b>Quick Check</b><span class="price" data-usd="$152" data-php="₱6,000">$152</span><span class="d">3 key flows · 3 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-aa"><b>Accessibility Audit</b><span class="price" data-usd="$360" data-php="₱15,000">$360</span><span class="d">Up to 15 pages · 5 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-as"><b>Automation Setup</b><span class="price" data-usd="from $320" data-php="from ₱13,000">from $320</span><span class="d">5 or 10 flows · 5–7 days</span></label>
+          <label class="choice"><input type="radio" name="svc" id="s-oc"><b>On Call</b><span class="price" data-usd="from $360 / month" data-php="from ₱15,000 / month">from $360 / month</span><span class="d">Monthly QA hours</span></label>
           <label class="choice free"><input type="radio" name="svc" id="s-free"><b>Free 3-bug scan</b><span class="price">Free</span><span class="d">3 real issues in 2 days</span></label>
           <label class="choice free"><input type="radio" name="svc" id="s-help"><b>Help me choose</b><span class="price">Free advice</span><span class="d">We'll recommend a package</span></label>
         </div></fieldset>
@@ -266,7 +267,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       </div>
       <div class="sv as">
         <label class="f" for="pkg">Package <span class="req">*</span></label>
-        <select class="in" id="pkg"><option value="Automation Setup (5 flows)">5 flows · $320</option><option value="Automation Setup (10 flows)">10 flows · $720</option></select>
+        <select class="in" id="pkg"><option value="Automation Setup (5 flows)" data-usd="5 flows · $320" data-php="5 flows · ₱13,000">5 flows · $320</option><option value="Automation Setup (10 flows)" data-usd="10 flows · $720" data-php="10 flows · ₱30,000">10 flows · $720</option></select>
         <label class="f" for="auto">Flows or API endpoints to automate <span class="req">*</span></label>
         <textarea class="in" id="auto" placeholder="One per line. 5 flows or 10 flows."></textarea>
         <div class="two">
@@ -319,10 +320,15 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   <!-- SUMMARY -->
   <aside class="card summary" aria-label="Your request">
     <h2>Your request</h2>
-    <div class="sum qc"><dl><dt>Service</dt><dd>Quick Check</dd><dt>Price</dt><dd>$152 · 50% when we start</dd><dt>Delivery</dt><dd>3 working days after we have access</dd><dt>You get</dt><dd>Up to 15 findings with steps and screenshots, plus a 20-minute walkthrough</dd></dl></div>
-    <div class="sum aa"><dl><dt>Service</dt><dd>Accessibility Audit</dd><dt>Price</dt><dd>$360 · 50% when we start</dd><dt>Delivery</dt><dd>5 working days</dd><dt>You get</dt><dd>PDF report and an Excel issue list your developers can track</dd></dl></div>
-    <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd>$320 (5 flows) or $720 (10 flows)</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
-    <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd>From $360 a month · 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
+    <fieldset class="pay"><legend>Pay in</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="cur" id="cur-usd" value="USD" checked><b>USD $</b></label>
+        <label class="choice"><input type="radio" name="cur" id="cur-php" value="PHP"><b>PHP ₱</b></label>
+      </div></fieldset>
+    <div class="sum qc"><dl><dt>Service</dt><dd>Quick Check</dd><dt>Price</dt><dd><span data-usd="$152" data-php="₱6,000">$152</span> · 50% when we start</dd><dt>Delivery</dt><dd>3 working days after we have access</dd><dt>You get</dt><dd>Up to 15 findings with steps and screenshots, plus a 20-minute walkthrough</dd></dl></div>
+    <div class="sum aa"><dl><dt>Service</dt><dd>Accessibility Audit</dd><dt>Price</dt><dd><span data-usd="$360" data-php="₱15,000">$360</span> · 50% when we start</dd><dt>Delivery</dt><dd>5 working days</dd><dt>You get</dt><dd>PDF report and an Excel issue list your developers can track</dd></dl></div>
+    <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd data-usd="$320 (5 flows) or $720 (10 flows)" data-php="₱13,000 (5 flows) or ₱30,000 (10 flows)">$320 (5 flows) or $720 (10 flows)</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
+    <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd><span data-usd="From $360 a month" data-php="From ₱15,000 a month">From $360 a month</span> · 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
     <div class="sum free"><dl><dt>Service</dt><dd>Free 3-bug scan</dd><dt>Price</dt><dd>Free, no obligation</dd><dt>Delivery</dt><dd>Within 2 working days</dd><dt>You get</dt><dd>3 real issues with screenshots and why they matter</dd></dl></div>
     <div class="sum help"><dl><dt>Service</dt><dd>Help me choose</dd><dt>Price</dt><dd>Free advice</dd><dt>Reply</dt><dd>Within 1 working day</dd><dt>You get</dt><dd>A recommended package and a fixed quote</dd></dl></div>
     <ol class="next" aria-label="What happens next">
@@ -364,6 +370,26 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   if (prePlan && ['10', '25', '40'].indexOf(prePlan) > -1) $('plan').value = 'On Call ' + prePlan;
   var prePkg = new URLSearchParams(location.search).get('flows');   // e.g. ?service=as&flows=10
   if (prePkg && ['5', '10'].indexOf(prePkg) > -1) $('pkg').value = 'Automation Setup (' + prePkg + ' flows)';
+
+  // Currency: a ?cur= link, else what the visitor chose on the website, else PHP in the Philippines, else USD
+  var ok = function (c) { return c === 'USD' || c === 'PHP'; };
+  var cur = (new URLSearchParams(location.search).get('cur') || '').toUpperCase();
+  if (!ok(cur)) { try { cur = localStorage.getItem('currency'); } catch (e) { cur = ''; } }
+  if (!ok(cur)) {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    cur = tz === 'Asia/Manila' ? 'PHP' : 'USD';
+  }
+  function showCurrency(c) {
+    form.querySelectorAll('[data-usd]').forEach(function (el) { el.textContent = c === 'PHP' ? el.dataset.php : el.dataset.usd; });
+  }
+  $('cur-' + cur.toLowerCase()).checked = true;
+  showCurrency(cur);
+  form.querySelectorAll('input[name="cur"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      showCurrency(r.value);
+      try { localStorage.setItem('currency', r.value); } catch (e) {}   // same choice as the website's price toggle
+    });
+  });
 
   // Extra login rows
   $('add-role').addEventListener('click', function () {
@@ -413,6 +439,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     f.sg_scope = scope.map(function (p) { var v = val(p[1]); return v ? p[0] + ': ' + v : ''; }).filter(Boolean).join('\n');
     if (svc === 's-oc') f.sg_oncall_plan = val('plan');
     if (byPhone()) f.phone = val('phone');
+    f.sg_currency = (checked('cur') || {}).value || 'USD';
     return f;
   }
 
