@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadhl Al-Muhsin | QA Engineer: Test Automation, API Testing, Accessibility Audits</title>
+<meta name="theme-color" content="#0a1628">
+<meta name="description" content="Senior QA engineer with 15 years of experience. Fixed-price test automation, API testing and WCAG 2.2 accessibility audits for startups, SaaS teams and web agencies. Free 3-bug scan.">
+<meta property="og:title" content="Your users shouldn't be your testers | Fadhl Al-Muhsin, QA">
+<meta property="og:description" content="Fixed-price test automation, API testing and accessibility audits. Get a free 3-bug scan of your site.">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* brand */
+  --navy:#0a1628; --navy-2:#10203a; --navy-3:#1a2e4d; --green:#34d399; --green-ink:#047857; --coral:#ff6b5b; --coral-ink:#b42318; --amber:#fbbf24;
+  /* surfaces */
+  --bg:#ffffff; --soft:#f3f6fa; --card:#ffffff; --ink:#0f172a; --muted:#56627a; --line:#dfe5ee;
+  --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px -12px rgba(15,23,42,.18);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --soft:#0f1828; --card:#121d31; --ink:#e7edf6; --muted:#9eabc0; --line:#22314a; --green-ink:#34d399; --coral-ink:#ff8a7d;
+         --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--green-ink)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.todo{background:#fff3bf;color:#3d2e00 !important;outline:1px dashed #c99700;border-radius:3px;padding:0 3px}
+a.btn.todo,a.btn.ghost.todo{background:#fff3bf;border-color:#c99700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:20}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.go{background:var(--green);color:var(--navy);box-shadow:0 8px 24px -8px rgba(52,211,153,.6)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+@media (prefers-color-scheme: dark){.btn.dark{background:var(--green);color:var(--navy)}}
+
+/* nav */
+header.site{position:sticky;top:0;z-index:10;background:rgba(10,22,40,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:22px;height:68px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;margin-right:auto;letter-spacing:-.01em}
+.brand img{width:34px;height:34px}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:#9fb3cf;letter-spacing:.04em}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#c9d6e8;text-decoration:none;font-size:.95rem;font-weight:500}.nav ul a:hover{color:#fff}
+.nav .btn{padding:9px 18px;font-size:.92rem}
+.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;width:44px;height:44px;place-items:center;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:grid}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);padding:8px 20px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+  .nav.open ul{display:flex}
+  .nav ul a{display:block;padding:14px 4px;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+.btn,.brand{white-space:nowrap}
+@media (max-width:560px){.brand small{display:none}.brand{font-size:.95rem}.brand img{width:30px;height:30px}.nav .btn{padding:8px 14px;font-size:.84rem}.nav{gap:10px}}
+@media (max-width:370px){.nav > .btn{display:none}}
+.final .social a{display:inline-block;padding:10px 4px}
+
+/* currency + launch pricing */
+.pricebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:-12px 0 8px}
+.launch{display:flex;align-items:center;gap:12px;margin:0;font-size:.98rem}
+.launch-tag{flex:none;background:#c2362a;color:#fff;font:800 .95rem/1 var(--font);padding:8px 10px;border-radius:10px}
+.currency{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.currency button{font:700 .9rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.currency button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.currency button[aria-pressed="true"]{background:var(--green);color:var(--navy)}}
+.cur-note{font-size:.88rem;color:var(--muted);margin:0 0 26px}
+.amount s,.money s{font-size:.55em;font-weight:600;color:var(--muted);margin-right:6px;text-decoration-thickness:2px}
+.plan.featured .amount s{color:#9fb3cf}
+td.money s{font-size:.9em}
+
+/* stacked tables on phones */
+@media (max-width:640px){
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;width:100%}
+  .stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .stack tr:last-child{border-bottom:0}
+  .stack th[scope="row"]{background:transparent;font-size:1rem;padding:12px 16px 4px;border:0}
+  .stack td{border:0;padding:6px 16px;display:flex;gap:12px;justify-content:space-between;text-align:right}
+  .stack td::before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left;flex:none;max-width:45%}
+  .compare.stack td:nth-child(2){background:rgba(52,211,153,.09);border-radius:8px}
+  .addons .stack td:first-child{display:block;text-align:left;font-weight:600;padding-top:12px}
+  .addons .stack td:first-child::before{display:none}
+}
+
+/* small-screen polish */
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding:56px 0 64px}
+  .hero .lead{font-size:1.05rem}
+  .hero .actions .btn{flex:1 1 100%;justify-content:center}
+  .console{font-size:12px;line-height:1.7}
+  .console ol{min-height:0;padding:14px}
+  .card{padding:22px}
+  .verdict{position:static}
+  .plan.featured{transform:none}
+  .portrait{margin:0 auto}
+  .portrait .badge{right:-6px}
+  .final .actions .btn{flex:1 1 100%;justify-content:center}
+  .links a{padding:6px 0}
+}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(52,211,153,.16),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(255,107,91,.12),transparent 60%),var(--navy);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:#bfe9d6;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);padding:6px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:20px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{font-size:1.18rem;color:#c3d0e2;max-width:560px;margin:0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
+.hero .btn.ghost{color:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0;color:#b6c4d8;font-size:.93rem}
+.checks li::before{content:"✓";color:var(--green);font-weight:800;margin-right:7px}
+
+/* console */
+.console{background:#07101f;border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(52,211,153,.06);font:14px/1.75 var(--mono);overflow:hidden}
+.console .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0d1a2e;border-bottom:1px solid rgba(255,255,255,.07);color:#7d8fa8;font-size:12px}
+.console .bar i{width:11px;height:11px;border-radius:50%;background:#2a3a55}.console .bar i:nth-child(1){background:#ff6b5b}.console .bar i:nth-child(2){background:#fbbf24}.console .bar i:nth-child(3){background:#34d399}
+.console .bar span{margin-left:8px}
+.console ol{list-style:none;margin:0;padding:16px 18px 18px;min-height:300px}
+.console li{white-space:pre-wrap;color:#c7d3e3;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.console li.on{opacity:1;transform:none}
+.console .cmd{color:#7d8fa8}.console .pass{color:#34d399}.console .bug{color:#ff8a7d}.console .sum{color:#fff;font-weight:600;border-top:1px dashed rgba(255,255,255,.15);margin-top:8px;padding-top:8px}
+.console .tagbug{background:rgba(255,107,91,.15);color:#ffb4ab;border-radius:4px;padding:0 5px;font-size:12px}
+@media (prefers-reduced-motion: reduce){.console li{opacity:1;transform:none;transition:none}}
+
+/* experience strip */
+.strip{background:var(--navy-2);color:#9fb3cf;padding:22px 0;border-top:1px solid rgba(255,255,255,.06)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 40px;font-weight:600}
+.strip b{color:#e3ebf6;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.strip span{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* sections */
+section{padding:92px 0}
+section.soft{background:var(--soft)}
+.head{max-width:760px;margin-bottom:40px}
+.kicker{display:inline-block;font:600 .8rem/1 var(--mono);color:var(--green-ink);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+h3{margin:0 0 8px;font-size:1.18rem;letter-spacing:-.01em}
+.sub{font-size:1.1rem;color:var(--muted);margin:0}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.g3,.g4{grid-template-columns:1fr 1fr}}@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+
+/* bug cards */
+.bugcard{position:relative;padding-top:22px}
+.sev{display:inline-flex;align-items:center;gap:6px;font:700 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 9px;border-radius:6px;margin-bottom:14px}
+.sev.high{background:rgba(255,107,91,.14);color:var(--coral-ink)}.sev.med{background:rgba(251,191,36,.18);color:#92400e}
+@media (prefers-color-scheme: dark){.sev.med{color:#fcd34d}}
+.bugcard p{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+.bugcard .cost{font-size:.9rem;border-top:1px solid var(--line);padding-top:12px;margin:0;color:var(--ink)}
+.bugcard .cost b{color:var(--coral-ink)}
+.fine{font-size:.88rem;color:var(--muted);margin-top:18px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+@media (max-width:900px){.quiz{grid-template-columns:1fr}}
+.quiz fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.quiz legend{position:absolute;left:-999px}
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--green)}
+.opt input{width:20px;height:20px;margin:3px 0 0;accent-color:#059669;flex:none}
+.opt:has(input:checked){border-color:var(--green);background:rgba(52,211,153,.08)}
+.verdict{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.meter{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:16px 0 18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber),var(--coral));transition:width .4s}
+.verdict .score{font:800 3rem/1 var(--font);letter-spacing:-.03em}
+.verdict .score small{font-size:1rem;color:#9fb3cf;font-weight:600}
+.verdict p{color:#c3d0e2;margin:0 0 20px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:980px){.price-grid{grid-template-columns:1fr 1fr}}@media (max-width:640px){.price-grid{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column}
+.plan.featured{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-6px)}
+.plan.featured .meta,.plan.featured li,.plan.featured .best{color:#c3d0e2}
+.plan .pill{align-self:flex-start;font:700 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--muted);margin-bottom:14px}
+.plan.featured .pill{background:var(--green);color:var(--navy)}
+.amount{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0}
+.amount small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan.featured .amount small{color:#9fb3cf}
+.meta{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.plan ul{list-style:none;padding:0;margin:4px 0 20px;display:grid;gap:9px}
+.plan li{padding-left:26px;position:relative;font-size:.96rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green-ink);font-weight:800}
+.plan.featured li::before{color:var(--green)}
+.best{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:auto 0 0}
+.plan.featured .best{border-color:rgba(255,255,255,.15)}
+.plan .btn{margin-top:18px;justify-content:center}
+
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.96rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:.88rem}
+.addons{margin-top:28px}
+.compare td:nth-child(2),.compare th:nth-child(2){background:rgba(52,211,153,.09);font-weight:600}
+.compare th:nth-child(2){color:var(--green-ink)}
+.tablewrap{overflow-x:auto;border-radius:var(--radius)}
+
+/* case studies */
+.case{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;margin-top:28px}
+.case.flip > :first-child{order:2}
+@media (max-width:900px){.case,.case.flip{grid-template-columns:1fr}.case.flip > :first-child{order:0}}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.num{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.88rem;color:var(--muted)}
+.num b{display:block;font-size:1.45rem;color:var(--ink);letter-spacing:-.02em}
+.case dl{margin:0 0 16px}.case dt{font-weight:700;margin-top:10px}.case dd{margin:2px 0 0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
+
+/* samples */
+.dl{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.dl:last-child{border-bottom:0}
+.dl .ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--green);display:grid;place-items:center;font:700 .72rem var(--mono)}
+.dl span{color:var(--muted);font-size:.9rem;display:block}
+.dl:hover b{text-decoration:underline}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.steps li{position:relative}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:700 .9rem var(--mono);color:var(--green-ink);margin-bottom:10px}
+.steps p{color:var(--muted);margin:0}
+.terms ul{padding-left:20px;margin:10px 0 0}.terms li{margin:6px 0;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+@media (max-width:800px){.about{grid-template-columns:1fr}}
+.portrait{position:relative;width:300px;max-width:100%}
+.portrait .photo{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--navy);display:grid;place-items:center;color:var(--green);font-weight:800;font-size:4rem;box-shadow:var(--shadow)}
+.portrait .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .badge{position:absolute;right:-14px;bottom:22px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem;border:1px solid rgba(255,255,255,.1)}
+.portrait .badge b{display:block;font-size:1.6rem;color:var(--green);line-height:1}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.tools li{font:500 .82rem var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-top:12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0}
+
+/* final cta */
+.final{background:radial-gradient(900px 400px at 50% 120%,rgba(52,211,153,.18),transparent 60%),var(--navy);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .sub{color:#c3d0e2;max-width:640px;margin:0 auto}
+.final .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.final .btn.ghost{color:#fff}
+.final .social{margin-top:26px;color:#9fb3cf;font-size:.95rem}
+.final .social a{color:#cfe0f3}
+footer{background:#07101f;color:#7d8fa8;padding:26px 0;font-size:.88rem}
+footer a{color:#9fb3cf}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="34">
+      <span>Fadhl Al-Muhsin<small>QA ENGINEER</small></span></a>
+    <ul id="menu">
+      <li><a href="#bugs">Bugs I find</a></li>
+      <li><a href="#services">Pricing</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn go" href="#contact">Free bug scan</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Senior QA engineer · 15 years · taking new projects</span>
+      <h1>Your users shouldn't be your <em>testers.</em></h1>
+      <p class="lead">Every bug that reaches production costs you a customer, a refund or a weekend. I find them first, with
+        automated tests that guard every release and reports your whole team can act on.</p>
+      <div class="actions">
+        <a class="btn go" href="#contact">Get a free 3-bug scan →</a>
+        <a class="btn ghost" href="#services">See fixed prices</a>
+      </div>
+      <ul class="checks">
+        <li>Fixed prices, agreed up front</li>
+        <li>You own all code and reports</li>
+        <li>Based in the Philippines, UTC+8</li>
+      </ul>
+    </div>
+
+    <div class="console" role="img" aria-label="A test run: three checks pass and three bugs are caught before release">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>release-check · run #128</span></div>
+      <ol id="run" aria-hidden="true">
+        <li class="cmd">$ pytest --suite release-check</li>
+        <li class="pass">✓ login: valid user signs in</li>
+        <li class="pass">✓ cart: badge and totals update</li>
+        <li class="pass">✓ checkout: order total $37.98</li>
+        <li class="bug">✗ api: checkout before check-in saved <span class="tagbug">BUG</span></li>
+        <li class="bug">✗ api: missing field crashes server (500) <span class="tagbug">BUG</span></li>
+        <li class="bug">✗ a11y: 42 of 56 controls unreachable by keyboard <span class="tagbug">BUG</span></li>
+        <li class="sum">3 passed · 3 bugs caught before your users</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Experience">
+  <div class="wrap">
+    <span>15 years testing software for</span>
+    <b>CAE</b><b>Merlot Aero</b><b>Scoot</b><b>Authorify</b>
+  </div>
+</div>
+
+<!-- BUGS -->
+<section id="bugs">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// bugs I find in the first hour</span>
+      <h2>Would your app pass?</h2>
+      <p class="sub">Real defects from my portfolio projects. None of them show up in a quick click-through. All of them
+        cost real money once customers find them.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card bugcard">
+        <span class="sev high">● High</span>
+        <h3>Impossible bookings saved</h3>
+        <p>The API accepted a stay where checkout comes before check-in, and stored it.</p>
+        <p class="cost"><b>Cost:</b> broken invoices, wrong availability, angry guests.</p>
+      </article>
+      <article class="card bugcard">
+        <span class="sev high">● High</span>
+        <h3>Keyboard users locked out</h3>
+        <p>Focus vanished after a menu, so 32 to 45 controls per page were unreachable without a mouse.</p>
+        <p class="cost"><b>Cost:</b> lost customers and accessibility complaints.</p>
+      </article>
+      <article class="card bugcard">
+        <span class="sev high">● High</span>
+        <h3>Server crash on bad input</h3>
+        <p>One missing field returned a 500 error instead of a helpful message.</p>
+        <p class="cost"><b>Cost:</b> users see "something went wrong" and leave.</p>
+      </article>
+      <article class="card bugcard">
+        <span class="sev med">● Medium</span>
+        <h3>Prices silently erased</h3>
+        <p>A price sent as text was saved as empty, and nobody was told.</p>
+        <p class="cost"><b>Cost:</b> bookings with no price in your reports.</p>
+      </article>
+    </div>
+    <p class="fine">Found in public practice projects: <a href="#work">see the full case studies</a>.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="soft" id="check">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// 30-second self-check</span>
+      <h2>Do you need a QA safety net?</h2>
+      <p class="sub">Tick everything that's true for your team.</p>
+    </div>
+    <div class="quiz">
+      <fieldset id="quiz">
+        <legend>Statements about your team</legend>
+        <label class="opt"><input type="checkbox"> <span>Customers have reported a bug before your team noticed it.</span></label>
+        <label class="opt"><input type="checkbox"> <span>Developers test their own work, and nobody else checks it.</span></label>
+        <label class="opt"><input type="checkbox"> <span>You ship at least every two weeks.</span></label>
+        <label class="opt"><input type="checkbox"> <span>A release has broken something that used to work.</span></label>
+        <label class="opt"><input type="checkbox"> <span>There are no automated tests on your main user journeys.</span></label>
+        <label class="opt"><input type="checkbox"> <span>Nobody has checked your site with a keyboard or screen reader.</span></label>
+      </fieldset>
+      <div class="verdict" aria-live="polite">
+        <div class="score"><span id="score">0</span><small> / 6</small></div>
+        <div class="meter"><i id="meter"></i></div>
+        <h3 id="verdict-title">Tick what applies</h3>
+        <p id="verdict-text">Your result appears here.</p>
+        <a class="btn go" href="#contact">Get a free 3-bug scan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// fixed prices</span>
+      <h2>Start small. Scale when it pays off.</h2>
+      <p class="sub">Every package has a fixed scope, price and delivery date. No hourly surprises.</p>
+    </div>
+    <div class="pricebar">
+      <p class="launch"><span class="launch-tag">−20%</span> <span><b>Launch pricing</b> for early clients while I build
+        my client base.</span></p>
+      <div class="currency" role="group" aria-label="Show prices in">
+        <button type="button" data-cur="USD" aria-pressed="true">USD $</button>
+        <button type="button" data-cur="PHP" aria-pressed="false">PHP ₱</button>
+      </div>
+    </div>
+    <p class="cur-note" id="cur-note">Prices in US dollars, for clients outside the Philippines.</p>
+    <div class="price-grid">
+      <article class="card plan">
+        <span class="pill">Best first step</span>
+        <h3>Quick Check</h3>
+        <div class="amount money" data-usd="152" data-was-usd="190" data-php="6000" data-was-php="7500">$152</div>
+        <div class="meta">3 working days</div>
+        <ul>
+          <li>Exploratory testing of 3 key pages or flows</li>
+          <li>Automated accessibility scan</li>
+          <li>Up to 15 findings with screenshots and steps</li>
+          <li>20-minute walkthrough call</li>
+        </ul>
+        <p class="best">For a launch next week, or seeing how I work before a bigger job.</p>
+        <a class="btn dark" href="#contact">Book a Quick Check</a>
+      </article>
+
+      <article class="card plan featured">
+        <span class="pill">Most popular</span>
+        <h3>Accessibility Audit</h3>
+        <div class="amount money" data-usd="360" data-was-usd="450" data-php="15000" data-was-php="18750">$360</div>
+        <div class="meta">Up to 15 pages · 5 working days</div>
+        <ul>
+          <li>WCAG 2.2 A and AA: automated scan plus manual keyboard testing</li>
+          <li>Screen-reader check with NVDA on key flows</li>
+          <li>Mobile layout at phone width</li>
+          <li>PDF report plus an Excel issue list to track fixes</li>
+          <li>Every issue explained: who it affects, how to fix it</li>
+        </ul>
+        <p class="best">For agencies before a client launch, and sites selling in the EU or US.</p>
+        <a class="btn go" href="#contact">Book an audit</a>
+      </article>
+
+      <article class="card plan">
+        <span class="pill">Automation</span>
+        <h3>Test Automation</h3>
+        <div class="amount money" data-usd="320" data-was-usd="400" data-php="13000" data-was-php="16250" data-suffix="Starter">$320 <small>Starter</small></div>
+        <div class="amount money" data-usd="720" data-was-usd="900" data-php="30000" data-was-php="37500" data-suffix="Full">$720 <small>Full</small></div>
+        <div class="meta">5 or 7 working days</div>
+        <ul>
+          <li><b>Starter:</b> 3 to 5 key journeys in Playwright, HTML report, README</li>
+          <li><b>Full:</b> 10 journeys, runs on every push in GitHub Actions, screenshots and traces on failure, handover call</li>
+          <li>Written in your repo, in your team's style</li>
+        </ul>
+        <p class="best">For SaaS teams shipping weekly without a dedicated QA.</p>
+        <a class="btn dark" href="#contact">Automate my tests</a>
+      </article>
+
+      <article class="card plan">
+        <span class="pill">API</span>
+        <h3>API Test Suite</h3>
+        <div class="amount money" data-usd="360" data-was-usd="450" data-php="15000" data-was-php="18750">$360</div>
+        <div class="meta">Up to 15 endpoints · 5 working days</div>
+        <ul>
+          <li>Happy paths, validation, auth and access control</li>
+          <li>JSON schema contract tests</li>
+          <li>Defect report with steps, expected and actual</li>
+          <li>Runs in CI; known bugs tracked as tests</li>
+        </ul>
+        <p class="best">For teams whose web or mobile apps depend on an API.</p>
+        <a class="btn dark" href="#contact">Test my API</a>
+      </article>
+
+      <article class="card plan">
+        <span class="pill">Ongoing</span>
+        <h3>Test Maintenance</h3>
+        <div class="amount money" data-usd="200" data-was-usd="250" data-php="8000" data-was-php="10000" data-suffix="/ month">$200 <small>/ month</small></div>
+        <div class="meta">Cancel any time</div>
+        <ul>
+          <li>Failing or flaky tests fixed within 2 working days</li>
+          <li>2 new journeys or endpoints each month</li>
+          <li>Monthly one-page quality summary</li>
+        </ul>
+        <p class="best">For keeping your suite green after handover.</p>
+        <a class="btn dark" href="#contact">Keep my tests green</a>
+      </article>
+
+      <article class="card plan">
+        <span class="pill">Custom</span>
+        <h3>Something else?</h3>
+        <div class="amount"><small>Quoted within 1 working day</small></div>
+        <ul>
+          <li>Selenium or Cypress to Playwright migration</li>
+          <li>Load and performance testing (JMeter, k6)</li>
+          <li>Mobile app testing (Appium, real devices)</li>
+          <li>Regression testing before a big release</li>
+          <li>Reviewing an existing test suite</li>
+        </ul>
+        <a class="btn dark" href="#contact">Ask for a quote</a>
+      </article>
+    </div>
+
+    <div class="addons tablewrap">
+      <table class="stack" aria-label="Add-ons">
+        <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th><th scope="col">Works with</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Add-on">Re-test after your fixes, with a before and after summary</td><td data-label="Price" class="money" data-usd="120" data-was-usd="150" data-php="5000" data-was-php="6250">$120</td><td data-label="Works with">Quick Check, Accessibility Audit</td></tr>
+          <tr><td data-label="Add-on">5 more pages</td><td data-label="Price" class="money" data-usd="96" data-was-usd="120" data-php="4000" data-was-php="5000">$96</td><td data-label="Works with">Accessibility Audit</td></tr>
+          <tr><td data-label="Add-on">Extra user journey</td><td data-label="Price" class="money" data-usd="64" data-was-usd="80" data-php="2500" data-was-php="3125" data-suffix="each">$64 each</td><td data-label="Works with">Test Automation</td></tr>
+          <tr><td data-label="Add-on">Cross-browser runs (Chrome, Firefox, Safari engine)</td><td data-label="Price" class="money" data-usd="80" data-was-usd="100" data-php="3000" data-was-php="3750">$80</td><td data-label="Works with">Test Automation</td></tr>
+          <tr><td data-label="Add-on">Express delivery in half the time</td><td data-label="Price">+30%</td><td data-label="Works with">Any package</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="soft" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// your options</span>
+      <h2>Senior QA without a senior QA salary</h2>
+    </div>
+    <div class="tablewrap">
+      <table class="compare stack">
+        <thead><tr><th scope="col"><span class="sr">Compared on</span></th><th scope="col">Working with me</th><th scope="col">Full-time QA hire</th><th scope="col">QA agency</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Start</th><td data-label="Working with me">This week</td><td data-label="Full-time QA hire">1 to 3 months to recruit</td><td data-label="QA agency">2 to 4 weeks of onboarding</td></tr>
+          <tr><th scope="row">Cost</th><td data-label="Working with me">Fixed price per package</td><td data-label="Full-time QA hire">Salary, benefits, equipment, every month</td><td data-label="QA agency">Day rates plus management overhead</td></tr>
+          <tr><th scope="row">Commitment</th><td data-label="Working with me">None: one package, or monthly</td><td data-label="Full-time QA hire">Permanent</td><td data-label="QA agency">Often a minimum contract</td></tr>
+          <tr><th scope="row">Who does the work</th><td data-label="Working with me">A senior engineer, every time</td><td data-label="Full-time QA hire">Depends on who you can hire</td><td data-label="QA agency">Often junior staff</td></tr>
+          <tr><th scope="row">What you keep</th><td data-label="Working with me">All code, tests and reports</td><td data-label="Full-time QA hire">Knowledge leaves with the person</td><td data-label="QA agency">Varies by contract</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// case studies</span>
+      <h2>Proof, not promises</h2>
+      <p class="sub">Built on public practice sites made for testing, so you can open the code and reports yourself.
+        Same process I use for clients.</p>
+    </div>
+
+    <article class="case">
+      <div>
+        <span class="kicker">Accessibility audit</span>
+        <h3>An inaccessible website, audited end to end</h3>
+        <div class="nums">
+          <div class="num"><b>238</b>problem elements</div>
+          <div class="num"><b>32–45</b>controls per page unreachable</div>
+          <div class="num"><b>95%</b>fewer serious issues after fixes</div>
+        </div>
+        <dl>
+          <dt>Problem</dt><dd>The W3C's demonstration site, built with common real-world accessibility mistakes across 4 pages.</dd>
+          <dt>Approach</dt><dd>A reusable audit tool: WCAG 2.2 scan, a scripted keyboard walk, link and mobile checks, and a plain-English report.</dd>
+          <dt>Result</dt><dd>10 issue types ranked by impact. The keyboard walk caught focus being lost on every page, which the automated scan alone missed. Critical and serious problems fell from 42 to 47 per page to 2 or 3 on the fixed version.</dd>
+        </dl>
+        <div class="links">
+          <a href="samples/accessibility-audit-report.pdf">Sample report (PDF)</a>
+          <a href="samples/accessibility-issue-list.xlsx">Issue list (Excel)</a>
+          <a href="https://github.com/falmuhsin0615/accessibility-audit">Code on GitHub</a>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/case-accessibility.png" alt="First page of the accessibility audit report: summary, fix-first list and before and after table" loading="lazy"></div>
+    </article>
+
+    <article class="case flip">
+      <div>
+        <span class="kicker">API testing</span>
+        <h3>A booking API: 32 tests, 9 defects</h3>
+        <div class="nums">
+          <div class="num"><b>9</b>defects (2 high)</div>
+          <div class="num"><b>32</b>automated tests</div>
+          <div class="num"><b>~20s</b>full run</div>
+        </div>
+        <dl>
+          <dt>Problem</dt><dd>A public hotel-booking API used for test practice: auth, bookings and search.</dd>
+          <dt>Approach</dt><dd>Exploratory testing first, then a pytest suite covering happy paths, access control, JSON schema contracts and response time.</dd>
+          <dt>Result</dt><dd>Impossible bookings, a server crash on missing fields, silent data loss and wrong auth codes, each written up as a bug report with a test that turns red once it's fixed.</dd>
+        </dl>
+        <div class="links">
+          <a href="samples/api-defect-report.pdf">Defect report (PDF)</a>
+          <a href="https://github.com/falmuhsin0615/booking-api-tests">Code on GitHub</a>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/case-api-tests.png" alt="API test report: 23 passed and 9 expected failures, with the first defect's failing assertion" loading="lazy"></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <span class="kicker">Test automation</span>
+        <h3>An online shop, guarded on every release</h3>
+        <div class="nums">
+          <div class="num"><b>19</b>checks</div>
+          <div class="num"><b>&lt;90s</b>per run</div>
+          <div class="num"><b>5</b>pages scanned for accessibility</div>
+        </div>
+        <dl>
+          <dt>Problem</dt><dd>A demo shop with login, product sorting, cart and checkout.</dd>
+          <dt>Approach</dt><dd>Playwright tests organised by page, with stable test IDs, running in GitHub Actions on every push and nightly.</dd>
+          <dt>Result</dt><dd>Login, cart, sorting, checkout and validation covered, with a screenshot and full trace saved for any failure.</dd>
+        </dl>
+        <div class="links">
+          <a href="#video">Watch a test run</a>
+          <a href="https://github.com/falmuhsin0615/demo-shop-qa">Code on GitHub</a>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/case-ui-tests.png" alt="UI test report: 19 tests passed across accessibility, cart, checkout and login" loading="lazy"></div>
+    </article>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section class="soft" id="samples">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// see before you buy</span>
+      <h2>Exactly what you'll receive</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <a class="dl" href="samples/accessibility-audit-report.pdf"><span class="ico">PDF</span>
+          <div><b>Accessibility audit report</b><span>6 pages: summary, fix-first list, findings, keyboard, mobile</span></div></a>
+        <a class="dl" href="samples/accessibility-issue-list.xlsx"><span class="ico">XLSX</span>
+          <div><b>Accessibility issue list</b><span>242 rows with impact, WCAG reference, owner and status</span></div></a>
+        <a class="dl" href="samples/api-defect-report.pdf"><span class="ico">PDF</span>
+          <div><b>API defect report</b><span>9 defects with steps, expected and actual results, impact</span></div></a>
+      </div>
+      <div class="card" id="video">
+        <b>An automated checkout test, slowed down</b>
+        <p class="sub" style="font-size:.95rem;margin:4px 0 14px">Logs in, adds two items, checks the total, completes the order.</p>
+        <video controls preload="metadata" muted playsinline>
+          <source src="samples/checkout-test-run.webm" type="video/webm">
+          Your browser cannot play this video. <a href="samples/checkout-test-run.webm">Download it</a>.
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// how it works</span>
+      <h2>From first message to handover</h2>
+    </div>
+    <ol class="steps">
+      <li class="card"><h3>Free scan or call</h3><p>Send your link. You get 3 real findings, free, or we talk for 20 minutes.</p></li>
+      <li class="card"><h3>Fixed quote</h3><p>Within 1 working day: scope, price, delivery date and what I need from you.</p></li>
+      <li class="card"><h3>Testing</h3><p>Short written updates as I go. Critical bugs are flagged the same day.</p></li>
+      <li class="card"><h3>Handover</h3><p>Report, code in your repo, a walkthrough call, and 14 days of questions answered.</p></li>
+    </ol>
+    <div class="grid g2 terms" style="margin-top:22px">
+      <div class="card">
+        <h3>What I need from you</h3>
+        <ul>
+          <li>A test or staging environment, never production data</li>
+          <li>Test accounts for each user role</li>
+          <li>Repo access for automation work</li>
+          <li>One contact who can answer questions within a day</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Terms in plain English</h3>
+        <ul>
+          <li>You own all code, tests and reports once paid</li>
+          <li>1 round of revisions on every report</li>
+          <li>Not included unless agreed: fixing your application code, load tests against production</li>
+          <li>I use AI-assisted tools to work faster; I review every test and finding, and never share your data with AI tools without permission</li>
+          <li>50% to start, 50% on delivery, or milestones for larger work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="soft" id="about">
+  <div class="wrap about">
+    <div class="portrait">
+      <div class="photo">
+        <img src="assets/photo.jpg" alt="Fadhl Al-Muhsin" onerror="this.remove()">
+        <span aria-hidden="true">FA</span>
+      </div>
+      <div class="badge"><b>15</b>years in QA</div>
+    </div>
+    <div>
+      <span class="kicker">// about</span>
+      <h2>Hi, I'm Fadhl.</h2>
+      <p class="sub">A senior QA engineer who has tested everything from airline operations software to SaaS and retail
+        systems, for teams in New Zealand, Singapore, the US and the Philippines.</p>
+      <p>I led end-to-end testing for the Merlot Aero crew and operations suite at CAE, tested releases for Scoot, and
+        built automated suites for a US real-estate marketing SaaS. I've mentored junior testers, run test environments,
+        and spent 15 years cutting down the bugs that reach users.</p>
+      <p>Now I help small teams get the safety net big companies have: tests that run on every change, and clear reports
+        that tell developers exactly what to fix.</p>
+      <ul class="tools" aria-label="Tools">
+        <li>Playwright</li><li>Selenium</li><li>Appium</li><li>Robot Framework</li><li>Telerik Test Studio</li><li>UFT</li>
+        <li>pytest</li><li>Postman</li><li>SoapUI</li><li>JMeter</li><li>axe-core</li><li>SQL</li><li>Azure DevOps</li>
+        <li>GitHub Actions</li><li>Jira + Xray</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">// FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <details><summary>What's in the free 3-bug scan?</summary>
+      <p>Send me your site's link. Within 2 working days I reply with 3 real issues I found, with screenshots and why they
+        matter. No call needed and no obligation.</p></details>
+    <details><summary>Do you work with my stack?</summary>
+      <p>For web apps, yes: Playwright tests any site in Chrome, Firefox and Safari's engine, whatever it's built with. I
+        write tests in Python or TypeScript to match your team, and test mobile apps with Appium.</p></details>
+    <details><summary>Will an accessibility audit make my site compliant?</summary>
+      <p>An audit tells you exactly what fails and how to fix it. Compliance comes from fixing those issues. The re-test
+        add-on confirms the fixes and gives you a before and after summary for your records.</p></details>
+    <details><summary>What happens if your tests break after handover?</summary>
+      <p>Questions are covered for 14 days. After that, the maintenance plan keeps the suite green, or your team can
+        maintain it using the README.</p></details>
+    <details><summary>Can you test our live site?</summary>
+      <p>Audits can run on public pages. Tests that create orders or accounts run only on a test or staging environment,
+        so your real data is never touched.</p></details>
+    <details><summary>How do I pay?</summary>
+      <p>In the Philippines: bank transfer, GCash or Maya, invoiced in pesos. Elsewhere: Wise, PayPal or bank transfer in
+        US dollars, or through Upwork or Contra if you prefer a platform.</p></details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--green)">// free, no obligation</span>
+    <h2>Find out what your users are about to find.</h2>
+    <p class="sub">Send me your link and get 3 real bugs from your site within 2 working days, with screenshots and why
+      they matter. Free.</p>
+    <div class="actions">
+      <a class="btn go" href="mailto:falmuhsin@gmail.com?subject=Free%203-bug%20scan&amp;body=Site%20link%3A%20%0AWhat%20worries%20you%20most%3A%20">Get my free 3-bug scan →</a>
+
+    </div>
+    <p class="social">falmuhsin@gmail.com ·
+      <a href="https://www.linkedin.com/in/fadhlalmuhsin">LinkedIn</a> ·
+      <a href="https://github.com/falmuhsin0615">GitHub</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Fadhl Al-Muhsin · Portfolio projects use public practice sites:
+    <a href="https://www.saucedemo.com">Sauce Demo</a>, <a href="https://restful-booker.herokuapp.com">Restful-Booker</a>
+    and the <a href="https://www.w3.org/WAI/demos/bad/">W3C Before and After Demonstration</a>.</div>
+</footer>
+
+<script>
+// Animated test run in the hero (shows instantly when reduced motion is preferred)
+(function () {
+  var lines = document.querySelectorAll('#run li');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { lines.forEach(function (l) { l.classList.add('on'); }); return; }
+  var i = 0;
+  function next() {
+    if (i < lines.length) { lines[i].classList.add('on'); i++; setTimeout(next, i === 1 ? 500 : 650); }
+    else { setTimeout(function () { lines.forEach(function (l) { l.classList.remove('on'); }); i = 0; setTimeout(next, 600); }, 5000); }
+  }
+  setTimeout(next, 400);
+})();
+
+// Mobile menu
+(function () {
+  var nav = document.querySelector('.nav'), btn = document.querySelector('.menu-btn');
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+
+// Currency switch (USD for international clients, PHP for clients in the Philippines)
+(function () {
+  var notes = {
+    USD: 'Prices in US dollars, for clients outside the Philippines.',
+    PHP: 'Prices in Philippine pesos, for clients based in the Philippines.'
+  };
+  function fmt(cur, n) {
+    return cur === 'PHP' ? '₱' + Number(n).toLocaleString('en-PH') : '$' + Number(n).toLocaleString('en-US');
+  }
+  function render(cur) {
+    document.querySelectorAll('.money').forEach(function (el) {
+      var key = cur.toLowerCase(), now = el.getAttribute('data-' + key), was = el.getAttribute('data-was-' + key);
+      var suffix = el.getAttribute('data-suffix');
+      var html = '';
+      if (was) html += '<s><span class="sr">Regular price </span>' + fmt(cur, was) + '</s>';
+      html += '<span class="sr">launch price </span>' + fmt(cur, now);
+      if (suffix) html += el.tagName === 'TD' ? ' ' + suffix : ' <small>' + suffix + '</small>';
+      el.innerHTML = el.tagName === 'TD' ? '<span>' + html + '</span>' : html;
+    });
+    document.querySelectorAll('.currency button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cur') === cur ? 'true' : 'false');
+    });
+    document.getElementById('cur-note').textContent = notes[cur];
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('currency'); } catch (e) {}
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var start = saved === 'USD' || saved === 'PHP' ? saved : (tz === 'Asia/Manila' ? 'PHP' : 'USD');
+  render(start);
+  document.querySelectorAll('.currency button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = b.getAttribute('data-cur');
+      render(cur);
+      try { localStorage.setItem('currency', cur); } catch (e) {}
+    });
+  });
+})();
+
+// Self-check
+(function () {
+  var boxes = document.querySelectorAll('#quiz input');
+  var score = document.getElementById('score'), meter = document.getElementById('meter');
+  var title = document.getElementById('verdict-title'), text = document.getElementById('verdict-text');
+  var verdicts = [
+    ['Tick what applies', 'Your result appears here.'],
+    ['Low risk, for now', 'One gap is easy to close. A Quick Check confirms nothing bigger is hiding.'],
+    ['Bugs are slipping through', 'A couple of gaps usually means customers are finding bugs you never hear about.'],
+    ['You need a safety net', 'Several gaps add up: every release is a gamble. Automated tests on your key journeys fix that.'],
+    ['High risk', 'Your users are your testers right now. Let’s find what they’re about to hit before they do.']
+  ];
+  function update() {
+    var n = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+    var v = n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? (n === 2 ? 2 : 3) : 4;
+    score.textContent = n; meter.style.width = (n / boxes.length * 100) + '%';
+    title.textContent = verdicts[v][0]; text.textContent = verdicts[v][1];
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+})();
+</script>
+</body>
+</html>
