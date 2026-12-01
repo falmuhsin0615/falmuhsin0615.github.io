@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XBUp9uOOTQTQe3vmnXoqqdTmQqwLLmn0qdd9s+NLC1Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-09kLUW3xvOk97OGosZF90a04jJqymBvcc2WSukyfZKE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -11,9 +11,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Start your project | ShipGreen QA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--navy:#0a1628;--navy2:#10203a;--green:#34d399;--green-ink:#047857;--coral:#ff6b5b;--coral-ink:#b42318;
   --bg:#f3f6fa;--card:#fff;--ink:#0f172a;--muted:#56627a;--line:#dfe5ee;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
@@ -134,6 +132,16 @@ aside.summary{position:sticky;top:20px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:.85rem;color:var(--muted)}
 .trust span::before{content:"✓ ";color:var(--green-ink);font-weight:800}
 footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
+.done h2,.done p,.summary dd{overflow-wrap:anywhere}
+.nojs{max-width:720px;margin:16px auto 0}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0b1220;--card:#121d31;--ink:#e7edf6;--muted:#9eabc0;--line:#22314a;--green-ink:#34d399;--coral-ink:#ff8a7d}
+  .in,.choice,.add{background:#0f1828;color:var(--ink);border-color:#2a3b57}
+  .choice:has(input:checked){background:#0f2a22}
+  .secure{background:#0f2a22;border-color:#1d4d3c}
+  .err-summary{background:#2a1414;border-color:#5c2a26}
+  .in[aria-invalid="true"]{box-shadow:0 0 0 3px rgba(255,138,125,.18)}
+}
 </style>
 </head>
 <body>
@@ -158,6 +166,9 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 </section>
 
 <div class="wrap">
+<noscript><div class="card nojs"><b>This form needs JavaScript.</b> You can also email your request to
+  <a href="mailto:falmuhsin@gmail.com?subject=Project%20request">falmuhsin@gmail.com</a>: tell us the service, your app's
+  link and what matters most. We reply within 1 working day.</div></noscript>
 <form class="layout" id="start-form" novalidate aria-label="Start your project"
       data-api="https://api.hsforms.com" data-portal="248214950" data-form="3727ec2c-40aa-48fd-9fac-a4e21f4c25c9">
   <div>
@@ -174,7 +185,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
           <label class="choice free"><input type="radio" name="svc" id="s-free"><b>Free 3-bug scan</b><span class="price">Free</span><span class="d">3 real issues in 2 days</span></label>
           <label class="choice free"><input type="radio" name="svc" id="s-help"><b>Help me choose</b><span class="price">Free advice</span><span class="d">We'll recommend a package</span></label>
         </div></fieldset>
-      <p class="hint">Prices in USD. Clients in the Philippines are quoted in PHP.</p>
+      <p class="hint" id="cur-hint" data-usd="Prices in US dollars. Prefer pesos? Choose PHP under “Pay in”."
+         data-php="Prices in Philippine pesos. Prefer dollars? Choose USD under “Pay in”.">Prices in US dollars. Prefer pesos? Choose PHP under “Pay in”.</p>
 
       <fieldset><legend>What kind of app? <span class="req">*</span></legend>
         <div class="choices c3">
@@ -201,9 +213,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       <div class="pf mob">
         <label class="f" for="store">App Store or Google Play link <span class="optional">(if it's live)</span></label>
         <input class="in" id="store" type="url" placeholder="https://play.google.com/store/apps/details?id=…">
-        <label class="f" for="build">Test build link <span class="req">*</span></label>
+        <label class="f" for="build">Test build link <span class="optional">(or the store link above)</span></label>
         <input class="in" id="build" type="url" placeholder="TestFlight, Play internal testing or Firebase App Distribution link">
-        <div class="hint">No build link yet? Leave it empty; we'll send simple instructions.</div>
+        <div class="hint">We need one of the two links. No build or store listing yet? Choose "Help me choose" and we'll
+          guide you.</div>
         <label class="f" for="os">Which phones matter most?</label>
         <select class="in" id="os"><option value="">Choose…</option><option>Android and iPhone</option><option>Android only</option><option>iPhone only</option></select>
       </div>
@@ -279,7 +292,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       </div>
       <div class="sv oc">
         <label class="f" for="plan">Plan <span class="req">*</span></label>
-        <select class="in" id="plan"><option value="On Call 10">On Call 10 · 10 hours a month</option><option value="On Call 25">On Call 25 · 25 hours a month</option><option value="On Call 40">On Call 40 · 40 hours a month</option></select>
+        <select class="in" id="plan"><option value="On Call 10" data-usd="On Call 10 · 10 hours a month · $360" data-php="On Call 10 · 10 hours a month · ₱15,000">On Call 10 · 10 hours a month · $360</option><option value="On Call 25" data-usd="On Call 25 · 25 hours a month · $800" data-php="On Call 25 · 25 hours a month · ₱32,000">On Call 25 · 25 hours a month · $800</option><option value="On Call 40" data-usd="On Call 40 · 40 hours a month · $1,200" data-php="On Call 40 · 40 hours a month · ₱48,000">On Call 40 · 40 hours a month · $1,200</option></select>
         <label class="f" for="first">First thing you'd like tested <span class="req">*</span></label>
         <textarea class="in" id="first" placeholder="e.g. The new subscription checkout before next week's release"></textarea>
       </div>
@@ -310,10 +323,12 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
           <input class="in" id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+63 917 123 4567"></div>
       </div>
       <ul class="ticks">
-        <li><label><input type="checkbox" id="consent"> <span>I agree that testing is AI-assisted and reviewed by a senior QA engineer, as described in the <a href="index.html#faq">terms</a>. <span class="req">*</span></span></label></li>
+        <li><label><input type="checkbox" id="consent"> <span>I agree that testing is AI-assisted, with every test and finding
+          reviewed and signed off by Fadhl, as described in the <a href="index.html#faq">FAQ</a>. <span class="req">*</span></span></label></li>
       </ul>
-      <!-- Spam trap: hidden from people; bots that fill it are silently ignored. -->
-      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="hint">We use your details only to reply and do this work. See our <a href="privacy.html">privacy notice</a>.</p>
+      <!-- Spam trap: hidden from people, named so password managers and autofill won't fill it. -->
+      <div class="hp" aria-hidden="true"><label for="x7hp">Leave this empty</label><input id="x7hp" name="x7hp" tabindex="-1" autocomplete="off"></div>
     </section>
   </div>
 
@@ -328,7 +343,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     <div class="sum qc"><dl><dt>Service</dt><dd>Quick Check</dd><dt>Price</dt><dd><span data-usd="$152" data-php="₱6,000">$152</span> · 50% when we start</dd><dt>Delivery</dt><dd>3 working days after we have access</dd><dt>You get</dt><dd>Up to 15 findings with steps and screenshots, plus a 20-minute walkthrough</dd></dl></div>
     <div class="sum aa"><dl><dt>Service</dt><dd>Accessibility Audit</dd><dt>Price</dt><dd><span data-usd="$360" data-php="₱15,000">$360</span> · 50% when we start</dd><dt>Delivery</dt><dd>5 working days</dd><dt>You get</dt><dd>PDF report and an Excel issue list your developers can track</dd></dl></div>
     <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd data-usd="$320 (5 flows) or $720 (10 flows)" data-php="₱13,000 (5 flows) or ₱30,000 (10 flows)">$320 (5 flows) or $720 (10 flows)</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
-    <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd><span data-usd="From $360 a month" data-php="From ₱15,000 a month">From $360 a month</span> · 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
+    <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd><span id="oc-price" data-usd="$360 a month" data-php="₱15,000 a month">$360 a month</span> · paid monthly, 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
     <div class="sum free"><dl><dt>Service</dt><dd>Free 3-bug scan</dd><dt>Price</dt><dd>Free, no obligation</dd><dt>Delivery</dt><dd>Within 2 working days</dd><dt>You get</dt><dd>3 real issues with screenshots and why they matter</dd></dl></div>
     <div class="sum help"><dl><dt>Service</dt><dd>Help me choose</dd><dt>Price</dt><dd>Free advice</dd><dt>Reply</dt><dd>Within 1 working day</dd><dt>You get</dt><dd>A recommended package and a fixed quote</dd></dl></div>
     <ol class="next" aria-label="What happens next">
@@ -345,11 +360,13 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 </form>
 </div>
 </main>
-<footer>© 2026 ShipGreen QA · Fadhl Al-Muhsin</footer>
+<footer>© 2026 ShipGreen QA · Fadhl Al-Muhsin · <a href="privacy.html">Privacy</a></footer>
 <script>
 // "Start your project": validate, then send the answers to HubSpot's public form-submission endpoint.
 // Only the fields listed in collect() are sent. There are no password fields on this page.
 (function () {
+  // Clickjacking guard: GitHub Pages can't send frame-ancestors, so refuse to show inside another site's frame.
+  if (window.top !== window.self) { document.documentElement.style.display = 'none'; return; }
   var form = document.getElementById('start-form');
   var $ = function (id) { return document.getElementById(id); };
   var val = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
@@ -382,8 +399,16 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   function showCurrency(c) {
     form.querySelectorAll('[data-usd]').forEach(function (el) { el.textContent = c === 'PHP' ? el.dataset.php : el.dataset.usd; });
   }
+  // The On Call summary shows the chosen plan's price, in the chosen currency
+  function planPrice() {
+    var o = $('plan').options[$('plan').selectedIndex];
+    $('oc-price').dataset.usd = o.dataset.usd.split(' · ').pop() + ' a month';
+    $('oc-price').dataset.php = o.dataset.php.split(' · ').pop() + ' a month';
+    showCurrency((checked('cur') || {}).value || cur);
+  }
   $('cur-' + cur.toLowerCase()).checked = true;
-  showCurrency(cur);
+  planPrice();
+  $('plan').addEventListener('change', planPrice);
   form.querySelectorAll('input[name="cur"]').forEach(function (r) {
     r.addEventListener('change', function () {
       showCurrency(r.value);
@@ -403,10 +428,21 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   $('pref').addEventListener('change', function () { $('phone-wrap').hidden = !byPhone(); });
   $('phone-wrap').hidden = !byPhone();
 
+  // Length limits (nothing is cut off silently when sending) and no deadlines in the past
+  var LIMITS = { name: 100, email: 254, co: 120, phone: 25, url: 500, store: 500, build: 500, dl: 500, avoid: 300, law: 300,
+    r1: 60, r2: 60, r3: 60, u1: 120, u2: 120, u3: 120, flows: 2000, pages: 2000, auto: 2000, first: 2000, worry: 2000, goal: 2000 };
+  Object.keys(LIMITS).forEach(function (id) { if ($(id)) $(id).maxLength = LIMITS[id]; });
+  var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $('date').min = today;
+
   var SERVICES = { 's-qc': 'Quick Check', 's-aa': 'Accessibility Audit', 's-oc': 'On Call', 's-free': 'Free 3-bug scan', 's-help': 'Help me choose' };
   var PLATFORMS = { 'p-web': 'Web', 'p-mob': 'Mobile', 'p-desk': 'Desktop' };
   var LOGIN = { 'l-yes': 'Yes', 'l-no': 'No', 'l-help': 'Need help' };
-  var isUrl = function (s) { return /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(s); };
+  var isUrl = function (s) { return /^https?:\/\/[^\s\/?#.]+(\.[^\s\/?#.]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(s); };
+  var isPhone = function (s) { return /^\+[0-9][0-9 ()-]{6,22}$/.test(s) && s.replace(/\D/g, '').length >= 8; };
+  // Passwords must never reach HubSpot: usernames have no spaces or separators, and no "password: x" in free text
+  var USERNAME = /^[^\s\/:|]+$/;
+  var SECRET = /\b(password|passwd|pwd|passcode|pin)\s*[:=]\s*\S+/i;
   var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); };
 
   function service() { var s = checked('svc'); return s ? s.id : ''; }
@@ -448,24 +484,40 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var need = function (id, msg, ok) { if (ok === undefined) ok = val(id) !== ''; if (!ok) errs.push([id, msg]); };
     need('name', 'Enter your name.');
     need('email', 'Enter a valid email address.', isEmail(val('email')));
-    if (plat === 'p-web' && svc !== 's-help') need('url', 'Enter your website or app link, starting with https://', isUrl(val('url')));
-    if (plat === 'p-web' && svc === 's-help' && val('url')) need('url', 'Check the link: it should start with https://', isUrl(val('url')));
-    ['build', 'store', 'dl'].forEach(function (id) {
-      if (val(id) && $(id).offsetParent !== null) need(id, 'Check the link: it should start with https://', isUrl(val(id)));
-    });
+    var linkMsg = 'Check the link: it should start with https:// (or http://), e.g. https://staging.yourapp.com';
+    var optional = svc === 's-help';           // advice needs no link; everything we test does
+    if (plat === 'p-web' && (!optional || val('url'))) need('url', 'Enter your website or app link, e.g. https://staging.yourapp.com', isUrl(val('url')));
+    if (plat === 'p-mob') {
+      ['store', 'build'].forEach(function (id) { if (val(id)) need(id, linkMsg, isUrl(val(id))); });
+      if (!optional && !val('store') && !val('build')) need('build', 'Add a test build link or your App Store / Google Play link.', false);
+    }
+    if (plat === 'p-desk' && (!optional || val('dl'))) need('dl', 'Enter the download link for the installer, e.g. https://yourapp.com/download', isUrl(val('dl')));
     var scopeId = { 's-qc': 'flows', 's-aa': 'pages', 's-as': 'auto', 's-oc': 'first', 's-help': 'goal' }[svc];
-    if (scopeId) need(scopeId, 'Tell us what to focus on.');
+    var scopeMsg = { 's-qc': 'List your most important flows.', 's-aa': 'List the pages or screens to audit.',
+      's-as': 'List the flows or endpoints to automate.', 's-oc': 'Tell us the first thing to test.', 's-help': 'Tell us what you want to achieve.' }[svc];
+    if (scopeId) need(scopeId, scopeMsg);
     var login = checked('login');
-    if (login && login.id === 'l-yes') need('u1', 'Add at least one test username (no password).');
-    if (byPhone()) need('phone', 'Enter your ' + val('pref') + ' number with the country code, e.g. +63 917 123 4567.',
-                        /^\+?[0-9][0-9 ()-]{6,19}$/.test(val('phone')));
-    if (!$('consent').checked) errs.push(['consent', 'Please agree to AI-assisted testing reviewed by a senior QA engineer.']);
+    var paid = ['s-qc', 's-aa', 's-as', 's-oc'].indexOf(svc) > -1;
+    if (login && login.id === 'l-yes') {
+      if (paid) need('u1', 'Add at least one test username (no password).');
+      ['u1', 'u2', 'u3'].forEach(function (id) {
+        if (val(id)) need(id, 'Username or email only: this looks like it includes a password. We send a secure link for passwords.', USERNAME.test(val(id)));
+      });
+    }
+    ['flows', 'pages', 'law', 'auto', 'first', 'worry', 'goal', 'avoid', 'r1', 'r2', 'r3'].forEach(function (id) {
+      if (val(id) && $(id).offsetParent !== null) need(id, 'Please remove the password: we send a secure link for those.', !SECRET.test(val(id)));
+    });
+    if (val('date')) need('date', 'The deadline is in the past. Pick today or a later date.', val('date') >= today);
+    if (byPhone()) need('phone', 'Enter your ' + val('pref') + ' number with the country code, starting with +, e.g. +63 917 123 4567.',
+                        isPhone(val('phone')));
+    if (!$('consent').checked) errs.push(['consent', 'Please agree to AI-assisted testing, reviewed and signed off by Fadhl.']);
     return errs;
   }
 
   function showErrors(errs) {
     form.querySelectorAll('.err').forEach(function (e) { e.remove(); });
     form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    form.querySelectorAll('[aria-describedby$="-err"]').forEach(function (e) { e.removeAttribute('aria-describedby'); });
     var box = $('err-summary');
     if (!errs.length) { box.hidden = true; return; }
     errs.forEach(function (e) {
@@ -521,7 +573,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     showErrors(errs);
     if (errs.length) return;
     var data = collect();
-    if (val('website')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
+    if (val('x7hp')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
     if (!cfg.portal || !cfg.form) { fail('Sorry, the form isn’t connected yet.'); return; }
     var fields = Object.keys(data).filter(function (k) { return data[k] !== '' && data[k] !== undefined; })
       .map(function (k) { return { objectTypeId: '0-1', name: k, value: String(data[k]).slice(0, 2000) }; });
@@ -529,7 +581,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var endpoint = cfg.api.replace(/\/$/, '') + '/submissions/v3/integration/submit/' + encodeURIComponent(cfg.portal) + '/' + encodeURIComponent(cfg.form);
     var payload = JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: document.title } });
     // When HubSpot is busy (429), briefly down (5xx) or the network blips, wait and try again quietly.
-    // Re-sending is safe: HubSpot matches the contact by email, so a repeat updates rather than duplicates.
+    // Re-sending can't create a second client: HubSpot matches the contact by email and updates it. A retry after a
+    // network drop may record the request twice and send a second alert email, which is harmless.
     var WAITS = [2000, 4000, 8000, 16000];     // up to ~45 s in all: outlasts HubSpot's 10-second limit window
     if (cfg.fastRetry) WAITS = [50, 50, 50, 50];   // tests on this computer only
     function attempt(n) {

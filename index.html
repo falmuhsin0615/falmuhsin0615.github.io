@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/ZU6AgH7mDXuKUJLcRwahGnkeMyWfUiXd+UzCvMg170='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-v/ymVN+GWA5ObJ1qQ9Hr+f2j5+mgxkkFcdmxzrZR/qE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ShipGreen QA | Test automation, API testing and accessibility audits</title>
 <meta name="theme-color" content="#0a1628">
 <meta name="description" content="ShipGreen QA: no QA team needed. Veteran-led testing with 15 years of experience for web, mobile and desktop apps: fixed-price test automation, API testing and WCAG 2.2 accessibility audits for startups, SaaS teams and web agencies. Free 3-bug scan.">
 <meta property="og:title" content="Your users shouldn't be your testers | ShipGreen QA">
 <meta property="og:description" content="Fixed-price test automation, API testing and accessibility audits. Get a free 3-bug scan of your site.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="https://falmuhsin0615.github.io/assets/og-image.png">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{
   /* brand */
@@ -155,7 +153,6 @@ details li{margin:6px 0}
   .verdict{position:static}
   .plan.featured{transform:none}
   .portrait{margin:0 auto}
-  .portrait .badge{right:-6px}
   .final .actions .btn{flex:1 1 100%;justify-content:center}
   .links a{padding:6px 0}
 }
@@ -298,6 +295,7 @@ th{background:var(--soft);font-size:.88rem}
 .portrait .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait .badge{position:absolute;right:-14px;bottom:22px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem;border:1px solid rgba(255,255,255,.1)}
 .portrait .badge b{display:block;font-size:1.6rem;color:var(--green);line-height:1}
+@media (max-width:640px){.portrait .badge{right:0}}   /* after the base rule, so it wins on phones */
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
 .tools li{font:500 .82rem var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
 
@@ -570,7 +568,7 @@ footer a{color:#9fb3cf}
         <a href="start.html?service=help">Ask for a quote</a>.</p>
     </div>
 
-    <div role="tabpanel" id="panel-oncall" aria-labelledby="tab-oncall" hidden>
+    <div role="tabpanel" id="panel-oncall" aria-labelledby="tab-oncall">
       <p class="sub" style="font-size:1rem;margin:0 0 18px">Send testing requests whenever you need them, for any app: a new
         feature, a release check, a bug to reproduce. <b>The lowest hourly rate we offer, with no long contract.</b></p>
       <div class="price-grid">
@@ -827,7 +825,7 @@ footer a{color:#9fb3cf}
     <p class="sub">Send us your link and get 3 real bugs from your site within 2 working days, with screenshots and why
       they matter. Free.</p>
     <div class="actions">
-      <a class="btn go" href="mailto:falmuhsin@gmail.com?subject=Free%203-bug%20scan&amp;body=Site%20link%3A%20%0AWhat%20worries%20you%20most%3A%20">Get my free 3-bug scan →</a>
+      <a class="btn go" href="start.html?service=free">Get my free 3-bug scan →</a>
     </div>
     <p class="social">falmuhsin@gmail.com ·
       <a href="https://www.linkedin.com/in/fadhlalmuhsin">LinkedIn</a> ·
@@ -839,10 +837,14 @@ footer a{color:#9fb3cf}
 <footer>
   <div class="wrap">© 2026 ShipGreen QA · Fadhl Al-Muhsin · Portfolio projects use public practice sites:
     <a href="https://www.saucedemo.com">Sauce Demo</a>, <a href="https://restful-booker.herokuapp.com">Restful-Booker</a>
-    and the <a href="https://www.w3.org/WAI/demos/bad/">W3C Before and After Demonstration</a>.</div>
+    and the <a href="https://www.w3.org/WAI/demos/bad/">W3C Before and After Demonstration</a>.
+    · <a href="privacy.html">Privacy notice</a></div>
 </footer>
 
 <script>
+// Clickjacking guard: GitHub Pages can't send frame-ancestors, so refuse to show inside another site's frame.
+if (window.top !== window.self) document.documentElement.style.display = 'none';
+
 // Animated test run in the hero (shows instantly when reduced motion is preferred)
 (function () {
   var lines = document.querySelectorAll('#run li');
@@ -890,6 +892,7 @@ footer a{color:#9fb3cf}
       }
     });
   });
+  select(tabs[0], false);   // both panels show without JavaScript; with it, start on one-off projects
 })();
 
 // Currency switch (USD for international clients, PHP for clients in the Philippines)
