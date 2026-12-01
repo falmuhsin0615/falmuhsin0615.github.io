@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IXV9Jl1Y0zju7iZZl8bJd2Z+adpiiIU8yO4hQZBs3a8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/ZU6AgH7mDXuKUJLcRwahGnkeMyWfUiXd+UzCvMg170='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ShipGreen QA | Test automation, API testing and accessibility audits</title>
 <meta name="theme-color" content="#0a1628">
-<meta name="description" content="ShipGreen QA: a senior QA engineer with 15 years of experience. Web, mobile and desktop app testing: fixed-price test automation, API testing and WCAG 2.2 accessibility audits for startups, SaaS teams and web agencies. Free 3-bug scan.">
+<meta name="description" content="ShipGreen QA: no QA team needed. Veteran-led testing with 15 years of experience for web, mobile and desktop apps: fixed-price test automation, API testing and WCAG 2.2 accessibility audits for startups, SaaS teams and web agencies. Free 3-bug scan.">
 <meta property="og:title" content="Your users shouldn't be your testers | ShipGreen QA">
 <meta property="og:description" content="Fixed-price test automation, API testing and accessibility audits. Get a free 3-bug scan of your site.">
 <meta property="og:image" content="assets/og-image.png">
@@ -95,6 +95,28 @@ td.money s{font-size:.9em}
 .platform li::before{content:"✓";position:absolute;left:0;color:var(--green-ink);font-weight:800}
 .platform{display:flex;flex-direction:column}
 
+/* pricing tabs */
+.tabs{display:inline-flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 0 26px;max-width:100%}
+.tabs [role="tab"]{font:700 1rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:10px;padding:12px 20px;min-height:46px;cursor:pointer}
+.tabs [role="tab"][aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.tabs [role="tab"][aria-selected="true"]{background:var(--green);color:var(--navy)}}
+@media (max-width:480px){.tabs{display:flex}.tabs [role="tab"]{flex:1;padding:12px 10px;font-size:.92rem}}
+[role="tabpanel"][hidden]{display:none}
+.extras{font-size:.95rem;color:var(--muted);margin:22px 0 0}
+.extras b{color:var(--ink)}
+.rules{margin-top:22px}
+.lead-hook{display:block;color:#fff;font-size:1.3rem;margin-bottom:6px}
+.why-wrap{margin-top:48px;border-top:1px solid var(--line);padding-top:36px}
+.why-wrap > h3{font-size:1.5rem;letter-spacing:-.015em;margin:0 0 6px}
+.why-wrap > p{color:var(--muted);margin:0 0 22px}
+.why b{display:block;font-size:1.05rem;margin-bottom:4px}
+.why p{margin:0;color:var(--muted)}
+.selfcheck{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.selfcheck > h3{font-size:1.4rem;letter-spacing:-.01em}
+.shot video{display:block;width:100%;background:#000}
+details ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+details li{margin:6px 0}
+
 /* subscription rules */
 .rules{gap:14px}
 .rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:16px 18px}
@@ -166,10 +188,13 @@ td.money s{font-size:.9em}
 @media (prefers-reduced-motion: reduce){.console li{opacity:1;transform:none;transition:none}}
 
 /* experience strip */
-.strip{background:var(--navy-2);color:#9fb3cf;padding:22px 0;border-top:1px solid rgba(255,255,255,.06)}
-.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 40px;font-weight:600}
-.strip b{color:#e3ebf6;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
-.strip span{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+.strip{background:var(--navy-2);color:#9fb3cf;padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.06)}
+.strip-label{margin:0 0 16px;text-align:center;font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:#8fa3bf}
+.marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.marks li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:14px 10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}
+.marks b{color:#e8eef7;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.marks span{font-size:.78rem;color:#9fb3cf;letter-spacing:.02em}
+@media (max-width:700px){.marks{grid-template-columns:1fr 1fr}.marks b{font-size:1.1rem}}
 
 /* sections */
 section{padding:92px 0}
@@ -300,9 +325,8 @@ footer a{color:#9fb3cf}
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="34">
       <span class="name"><span class="word">Ship<em>Green</em><span class="qa">QA</span></span><small>by Fadhl Al-Muhsin</small></span></a>
     <ul id="menu">
-      <li><a href="#bugs">Bugs we find</a></li>
-      <li><a href="#services">Pricing</a></li>
-      <li><a href="#oncall">On call</a></li>
+      <li><a href="#platforms">What we test</a></li>
+      <li><a href="#pricing">Pricing</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -315,22 +339,22 @@ footer a{color:#9fb3cf}
 </header>
 
 <main id="main">
-<!-- HERO -->
+<!-- 1. HERO -->
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Senior QA engineer · 15 years · taking new projects</span>
+      <span class="eyebrow">Veteran-led QA · 15 years · taking new projects</span>
       <h1>Your users shouldn't be your <em>testers.</em></h1>
-      <p class="lead">Every bug that reaches production costs you a customer, a refund or a weekend. We find them first in your web, mobile and desktop apps, with
-        automated tests that guard every release and reports your whole team can act on.</p>
+      <p class="lead"><b class="lead-hook">No QA team? You don't need to hire one.</b> We test your web, mobile and
+        desktop apps, catch bugs before your customers do, and set up automated tests that guard every release.</p>
       <div class="actions">
         <a class="btn go" href="#contact">Get a free 3-bug scan →</a>
-        <a class="btn ghost" href="#services">See fixed prices</a>
+        <a class="btn ghost" href="#pricing">See fixed prices</a>
       </div>
       <ul class="checks">
         <li>Fixed prices, agreed up front</li>
+        <li>Senior-only: no juniors, no hand-offs</li>
         <li>You own all code and reports</li>
-        <li>Every project led personally by Fadhl, 15 years in QA</li>
         <li>Based in the Philippines, UTC+8</li>
       </ul>
     </div>
@@ -351,21 +375,26 @@ footer a{color:#9fb3cf}
   </div>
 </section>
 
-<div class="strip" aria-label="Experience">
+<section class="strip" aria-labelledby="exp-label">
   <div class="wrap">
-    <span>15 years testing software for</span>
-    <b>CAE</b><b>Merlot Aero</b><b>Scoot</b><b>Authorify</b>
+    <h2 class="strip-label" id="exp-label">15 years of QA experience, including roles at</h2>
+    <ul class="marks">
+      <li><b>CAE</b><span>Aviation training</span></li>
+      <li><b>Merlot Aero</b><span>Crew and ops software</span></li>
+      <li><b>Scoot</b><span>Airline</span></li>
+      <li><b>Authorify</b><span>US SaaS</span></li>
+    </ul>
   </div>
-</div>
+</section>
 
-<!-- PLATFORMS -->
+<!-- 2. WHAT WE TEST -->
 <section id="platforms">
   <div class="wrap">
     <div class="head">
       <span class="kicker">// what we test</span>
-      <h2>Web, mobile and desktop. One senior tester for all three.</h2>
-      <p class="sub">Most freelance testers cover only websites. ShipGreen QA is led by an engineer with 15 years of testing all kinds of software, from
-        browser apps to airline systems running on desktops.</p>
+      <h2>Web, mobile and desktop, tested to the same standard.</h2>
+      <p class="sub">Most freelance testers cover only websites. We test all kinds of software, from browser apps to
+        airline systems running on desktops.</p>
     </div>
     <div class="grid g3">
       <article class="card platform">
@@ -402,7 +431,7 @@ footer a{color:#9fb3cf}
   </div>
 </section>
 
-<!-- BUGS -->
+<!-- 3. BUGS + SELF-CHECK -->
 <section class="soft" id="bugs">
   <div class="wrap">
     <div class="head">
@@ -437,46 +466,39 @@ footer a{color:#9fb3cf}
         <p class="cost"><b>Cost:</b> bookings with no price in your reports.</p>
       </article>
     </div>
-    <p class="fine">Found in public practice projects: <a href="#work">see the full case studies</a>.</p>
-  </div>
-</section>
 
-<!-- QUIZ -->
-<section id="check">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">// 30-second self-check</span>
-      <h2>Do you need a QA safety net?</h2>
-      <p class="sub">Tick everything that's true for your team.</p>
-    </div>
-    <div class="quiz">
-      <fieldset id="quiz">
-        <legend>Statements about your team</legend>
-        <label class="opt"><input type="checkbox"> <span>Customers have reported a bug before your team noticed it.</span></label>
-        <label class="opt"><input type="checkbox"> <span>Developers test their own work, and nobody else checks it.</span></label>
-        <label class="opt"><input type="checkbox"> <span>You ship at least every two weeks.</span></label>
-        <label class="opt"><input type="checkbox"> <span>A release has broken something that used to work.</span></label>
-        <label class="opt"><input type="checkbox"> <span>There are no automated tests on your main user journeys.</span></label>
-        <label class="opt"><input type="checkbox"> <span>Nobody has checked your site with a keyboard or screen reader.</span></label>
-      </fieldset>
-      <div class="verdict" aria-live="polite">
-        <div class="score"><span id="score">0</span><small> / 6</small></div>
-        <div class="meter"><i id="meter"></i></div>
-        <h3 id="verdict-title">Tick what applies</h3>
-        <p id="verdict-text">Your result appears here.</p>
-        <a class="btn go" href="#contact">Get a free 3-bug scan</a>
+    <div class="selfcheck" id="check">
+      <h3>30-second self-check: do you need a QA safety net?</h3>
+      <p class="sub" style="font-size:1rem;margin:0 0 18px">Tick everything that's true for your team.</p>
+      <div class="quiz">
+        <fieldset id="quiz">
+          <legend>Statements about your team</legend>
+          <label class="opt"><input type="checkbox"> <span>Customers have reported a bug before your team noticed it.</span></label>
+          <label class="opt"><input type="checkbox"> <span>Developers test their own work, and nobody else checks it.</span></label>
+          <label class="opt"><input type="checkbox"> <span>You ship at least every two weeks.</span></label>
+          <label class="opt"><input type="checkbox"> <span>A release has broken something that used to work.</span></label>
+          <label class="opt"><input type="checkbox"> <span>There are no automated tests on your main user journeys.</span></label>
+          <label class="opt"><input type="checkbox"> <span>Nobody has checked your site with a keyboard or screen reader.</span></label>
+        </fieldset>
+        <div class="verdict" aria-live="polite">
+          <div class="score"><span id="score">0</span><small> / 6</small></div>
+          <div class="meter"><i id="meter"></i></div>
+          <h3 id="verdict-title">Tick what applies</h3>
+          <p id="verdict-text">Your result appears here.</p>
+          <a class="btn go" href="#contact">Get a free 3-bug scan</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="soft" id="services">
+<!-- 4. PRICING -->
+<section id="pricing">
   <div class="wrap">
     <div class="head">
       <span class="kicker">// fixed prices</span>
-      <h2>Start small. Scale when it pays off.</h2>
-      <p class="sub">Every package has a fixed scope, price and delivery date. No hourly surprises.</p>
+      <h2>Simple pricing. No hourly surprises.</h2>
+      <p class="sub">Start with a one-off project, or keep us on call every month.</p>
     </div>
     <div class="pricebar">
       <p class="launch"><span class="launch-tag" aria-hidden="true">★</span> <span><b>Senior quality, small-team
@@ -488,236 +510,145 @@ footer a{color:#9fb3cf}
       </div>
     </div>
     <p class="cur-note" id="cur-note">Prices in US dollars, for clients outside the Philippines.</p>
-    <div class="price-grid">
-      <article class="card plan">
-        <span class="pill">Best first step</span>
-        <h3>Quick Check</h3>
-        <div class="amount money" data-usd="152" data-php="6000">$152</div>
-        <div class="meta">3 working days</div>
-        <ul>
-          <li>Exploratory testing of 3 key pages or flows</li>
-          <li>Automated accessibility scan</li>
-          <li>Up to 15 findings with screenshots and steps</li>
-          <li>20-minute walkthrough call</li>
-        </ul>
-        <p class="best">For a launch next week, or seeing how we work before a bigger job.</p>
-        <a class="btn dark" href="#contact">Book a Quick Check</a>
-      </article>
 
-      <article class="card plan featured">
-        <span class="pill">Most popular</span>
-        <h3>Accessibility Audit</h3>
-        <div class="amount money" data-usd="360" data-php="15000">$360</div>
-        <div class="meta">Up to 15 pages · 5 working days</div>
-        <ul>
-          <li>WCAG 2.2 A and AA: automated scan plus manual keyboard testing</li>
-          <li>Screen-reader check with NVDA on key flows</li>
-          <li>Mobile layout at phone width</li>
-          <li>PDF report plus an Excel issue list to track fixes</li>
-          <li>Every issue explained: who it affects, how to fix it</li>
-        </ul>
-        <p class="best">For agencies before a client launch, and sites selling in the EU or US.</p>
-        <a class="btn go" href="#contact">Book an audit</a>
-      </article>
-
-      <article class="card plan">
-        <span class="pill">Automation</span>
-        <h3>Test Automation</h3>
-        <div class="amount money" data-usd="320" data-php="13000" data-suffix="Starter">$320 <small>Starter</small></div>
-        <div class="amount money" data-usd="720" data-php="30000" data-suffix="Full">$720 <small>Full</small></div>
-        <div class="meta">5 or 7 working days</div>
-        <ul>
-          <li><b>Starter:</b> 3 to 5 key user journeys tested automatically, with a readable report and setup guide</li>
-          <li><b>Full:</b> 10 journeys, run automatically every time your team pushes code, with screenshots and a replay of any failure, plus a handover call</li>
-          <li>Written in your repo, in your team's style</li>
-        </ul>
-        <p class="best">For SaaS teams shipping weekly without a dedicated QA.</p>
-        <a class="btn dark" href="#contact">Automate my tests</a>
-      </article>
-
-      <article class="card plan">
-        <span class="pill">API</span>
-        <h3>API Test Suite</h3>
-        <div class="amount money" data-usd="360" data-php="15000">$360</div>
-        <div class="meta">Up to 15 endpoints · 5 working days</div>
-        <ul>
-          <li>Happy paths, validation, auth and access control</li>
-          <li>Checks that responses keep the structure your apps rely on</li>
-          <li>Defect report with steps, expected and actual</li>
-          <li>Runs automatically on every change; known bugs tracked as tests</li>
-        </ul>
-        <p class="best">For teams whose web or mobile apps depend on an API.</p>
-        <a class="btn dark" href="#contact">Test my API</a>
-      </article>
-
-      <article class="card plan">
-        <span class="pill">Ongoing</span>
-        <h3>Test Maintenance</h3>
-        <div class="amount money" data-usd="200" data-php="8000" data-suffix="/ month">$200 <small>/ month</small></div>
-        <div class="meta">Cancel any time</div>
-        <ul>
-          <li>Failing or flaky tests fixed within 2 working days</li>
-          <li>2 new journeys or endpoints each month</li>
-          <li>Monthly one-page quality summary</li>
-        </ul>
-        <p class="best">For keeping your suite green after handover.</p>
-        <a class="btn dark" href="#contact">Keep my tests green</a>
-      </article>
-
-      <article class="card plan">
-        <span class="pill">Custom</span>
-        <h3>Something else?</h3>
-        <div class="amount"><small>Quoted within 1 working day</small></div>
-        <ul>
-          <li>Selenium or Cypress to Playwright migration</li>
-          <li>Load and performance testing</li>
-          <li>Mobile app testing on real devices and emulators</li>
-          <li>Regression testing before a big release</li>
-          <li>Reviewing an existing test suite</li>
-        </ul>
-        <a class="btn dark" href="#contact">Ask for a quote</a>
-      </article>
+    <div class="tabs" role="tablist" aria-label="Pricing options">
+      <button type="button" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">One-off projects</button>
+      <button type="button" role="tab" id="tab-oncall" aria-controls="panel-oncall" aria-selected="false" tabindex="-1">Monthly On Call</button>
     </div>
 
-    <div class="addons tablewrap">
-      <table class="stack" aria-label="Add-ons">
-        <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th><th scope="col">Works with</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Add-on">Re-test after your fixes, with a before and after summary</td><td data-label="Price" class="money" data-usd="120" data-php="5000">$120</td><td data-label="Works with">Quick Check, Accessibility Audit</td></tr>
-          <tr><td data-label="Add-on">5 more pages</td><td data-label="Price" class="money" data-usd="96" data-php="4000">$96</td><td data-label="Works with">Accessibility Audit</td></tr>
-          <tr><td data-label="Add-on">Extra user journey</td><td data-label="Price" class="money" data-usd="64" data-php="2500" data-suffix="each">$64 each</td><td data-label="Works with">Test Automation</td></tr>
-          <tr><td data-label="Add-on">Cross-browser runs (Chrome, Firefox, Safari engine)</td><td data-label="Price" class="money" data-usd="80" data-php="3000">$80</td><td data-label="Works with">Test Automation</td></tr>
-          <tr><td data-label="Add-on">Express delivery in half the time</td><td data-label="Price">+30%</td><td data-label="Works with">Any package</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+    <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+      <div class="price-grid">
+        <article class="card plan">
+          <span class="pill">Best first step</span>
+          <h3>Quick Check</h3>
+          <div class="amount money" data-usd="152" data-php="6000">$152</div>
+          <div class="meta">3 working days</div>
+          <ul>
+            <li>Exploratory testing of 3 key pages or flows</li>
+            <li>Automated accessibility scan</li>
+            <li>Up to 15 findings with screenshots and steps</li>
+            <li>20-minute walkthrough call</li>
+          </ul>
+          <p class="best">For a launch next week, or seeing how we work before a bigger job.</p>
+          <a class="btn dark" href="#contact">Book a Quick Check</a>
+        </article>
 
-<!-- ON CALL SUBSCRIPTION -->
-<section id="oncall">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">// QA on call · monthly</span>
-      <h2>Or keep a senior QA engineer on call.</h2>
-      <p class="sub">Send testing requests whenever you need them, for your web, mobile or desktop app: a new feature, a release check, a bug to reproduce.
-        You get a monthly bank of QA hours at a lower rate than one-off packages.</p>
+        <article class="card plan featured">
+          <span class="pill">Most popular</span>
+          <h3>Accessibility Audit</h3>
+          <div class="amount money" data-usd="360" data-php="15000">$360</div>
+          <div class="meta">Up to 15 pages · 5 working days</div>
+          <ul>
+            <li>WCAG 2.2 A and AA: automated scan plus manual keyboard testing</li>
+            <li>Screen-reader check on key flows</li>
+            <li>Mobile layout at phone width</li>
+            <li>PDF report plus an Excel issue list to track fixes</li>
+            <li>Every issue explained: who it affects, how to fix it</li>
+          </ul>
+          <p class="best">For agencies before a client launch, and sites selling in the EU or US.</p>
+          <a class="btn go" href="#contact">Book an audit</a>
+        </article>
+
+        <article class="card plan">
+          <span class="pill">Automation</span>
+          <h3>Automation Setup</h3>
+          <div class="amount money" data-usd="320" data-php="13000" data-suffix="5 flows">$320 <small>5 flows</small></div>
+          <div class="amount money" data-usd="720" data-php="30000" data-suffix="10 flows">$720 <small>10 flows</small></div>
+          <div class="meta">5 or 7 working days</div>
+          <ul>
+            <li>Your key user journeys and API endpoints tested automatically</li>
+            <li>Runs every time your team pushes code</li>
+            <li>Screenshots and a replay of any failure</li>
+            <li>Written in your repo, with a setup guide and handover call</li>
+          </ul>
+          <p class="best">For teams shipping weekly without a dedicated QA.</p>
+          <a class="btn dark" href="#contact">Automate my tests</a>
+        </article>
+      </div>
+      <p class="extras"><b>Add-ons:</b> re-tests after your fixes, extra pages or flows, and express delivery.
+        <b>Custom work:</b> test-framework migrations, load testing and mobile app testing.
+        <a href="#contact">Ask for a quote</a>.</p>
     </div>
-    <div class="pricebar">
-      <p class="launch"><span class="launch-tag" aria-hidden="true">★</span> <span><b>A senior QA lead without the
-        senior salary.</b> Our lowest hourly rate, with no long contract.</span></p>
-      <div class="currency" role="group" aria-label="Show subscription prices in">
-        <button type="button" data-cur="USD" aria-pressed="true">USD $</button>
-        <button type="button" data-cur="PHP" aria-pressed="false">PHP ₱</button>
+
+    <div role="tabpanel" id="panel-oncall" aria-labelledby="tab-oncall" hidden>
+      <p class="sub" style="font-size:1rem;margin:0 0 18px">Send testing requests whenever you need them, for any app: a new
+        feature, a release check, a bug to reproduce. <b>The lowest hourly rate we offer, with no long contract.</b></p>
+      <div class="price-grid">
+        <article class="card plan">
+          <span class="pill">Starter</span>
+          <h3>On Call 10</h3>
+          <div class="amount money" data-usd="360" data-php="15000" data-suffix="/ month">$360 <small>/ month</small></div>
+          <div class="meta"><b>10 QA hours</b> a month · <span class="money" data-usd="36" data-php="1500">$36</span> an hour</div>
+          <ul>
+            <li>1 request in progress at a time</li>
+            <li>First reply within 1 working day</li>
+            <li>Feature testing, bug reports with recordings, re-tests</li>
+            <li>Monthly hours-used summary</li>
+          </ul>
+          <p class="best">For small teams releasing a few times a month.</p>
+          <a class="btn dark" href="#contact">Start On Call 10</a>
+        </article>
+        <article class="card plan featured">
+          <span class="pill">Best value</span>
+          <h3>On Call 25</h3>
+          <div class="amount money" data-usd="800" data-php="32000" data-suffix="/ month">$800 <small>/ month</small></div>
+          <div class="meta"><b>25 QA hours</b> a month · <span class="money" data-usd="32" data-php="1280">$32</span> an hour</div>
+          <ul>
+            <li>Everything in On Call 10</li>
+            <li>Priority queue, same-working-day reply</li>
+            <li>Regression check before every release</li>
+            <li>Automated tests written and kept green</li>
+            <li>Monthly quality report and review call</li>
+          </ul>
+          <p class="best">For SaaS teams shipping every week or two.</p>
+          <a class="btn go" href="#contact">Start On Call 25</a>
+        </article>
+        <article class="card plan">
+          <span class="pill">Lead</span>
+          <h3>On Call 40</h3>
+          <div class="amount money" data-usd="1200" data-php="48000" data-suffix="/ month">$1,200 <small>/ month</small></div>
+          <div class="meta"><b>40 QA hours</b> a month · <span class="money" data-usd="30" data-php="1200">$30</span> an hour</div>
+          <ul>
+            <li>Everything in On Call 25</li>
+            <li>2 requests in progress at once</li>
+            <li>Release blockers picked up within 4 working hours</li>
+            <li>Test planning, release sign-off, weekly sync</li>
+          </ul>
+          <p class="best">Your part-time QA lead.</p>
+          <a class="btn dark" href="#contact">Ask about On Call 40</a>
+        </article>
+      </div>
+      <div class="grid g4 rules">
+        <div class="rule"><b>Hours, not "unlimited"</b><p>A monthly bank of hours in 30-minute blocks, with a log you can
+          see.</p></div>
+        <div class="rule"><b>A queue, in your order</b><p>Send as many requests as you like; we work through them in your
+          priority order.</p></div>
+        <div class="rule"><b>Roll over once</b><p>Unused hours carry into the next month only, up to one month's worth.</p></div>
+        <div class="rule"><b>No surprise bills</b><p>Extra hours only after you approve them. Never billed automatically.</p></div>
+      </div>
+      <p class="extras">Full On Call terms, including the minimum term and cancellation, are in the <a href="#faq">FAQ</a>.</p>
+    </div>
+
+    <div class="why-wrap">
+      <h3>Skip the QA hire. We handle testing for you.</h3>
+      <p>Building an in-house QA team means recruiting, salaries, tools and training. You can skip all of it.</p>
+      <div class="grid g3 why">
+        <div><b>Faster than hiring</b><p>Start this week instead of spending 1 to 3 months recruiting.</p></div>
+        <div><b>Leaner than an agency</b><p>Fixed prices, no day rates and no management overhead.</p></div>
+        <div><b>Senior on every job</b><p>15 years of experience on every project. No juniors, no hand-offs.</p></div>
       </div>
     </div>
-    <div class="price-grid" style="margin-top:22px">
-      <article class="card plan">
-        <span class="pill">Starter</span>
-        <h3>On Call 10</h3>
-        <div class="amount money" data-usd="360" data-php="15000" data-suffix="/ month">$360 <small>/ month</small></div>
-        <div class="meta"><b>10 QA hours</b> a month · works out at <span class="money" data-usd="36" data-php="1500">$36</span> an hour</div>
-        <ul>
-          <li>1 request in progress at a time; the rest wait in your queue</li>
-          <li>First reply within 1 working day</li>
-          <li>Testing new features, with bug reports, steps and screen recordings</li>
-          <li>Re-testing your fixes</li>
-          <li>Quick accessibility checks</li>
-          <li>Monthly hours-used summary</li>
-        </ul>
-        <p class="best">For small teams releasing a few times a month.</p>
-        <a class="btn dark" href="#contact">Start On Call 10</a>
-      </article>
-
-      <article class="card plan featured">
-        <span class="pill">Best value</span>
-        <h3>On Call 25</h3>
-        <div class="amount money" data-usd="800" data-php="32000" data-suffix="/ month">$800 <small>/ month</small></div>
-        <div class="meta"><b>25 QA hours</b> a month · works out at <span class="money" data-usd="32" data-php="1280">$32</span> an hour</div>
-        <ul>
-          <li>Everything in On Call 10</li>
-          <li>Priority queue and same-working-day first reply</li>
-          <li>Regression check before every release</li>
-          <li>Automated tests written and kept green from your hours</li>
-          <li>Monthly quality report and a 30-minute review call</li>
-        </ul>
-        <p class="best">For SaaS teams shipping every week or two.</p>
-        <a class="btn go" href="#contact">Start On Call 25</a>
-      </article>
-
-      <article class="card plan">
-        <span class="pill">Team</span>
-        <h3>On Call 40</h3>
-        <div class="amount money" data-usd="1200" data-php="48000" data-suffix="/ month">$1,200 <small>/ month</small></div>
-        <div class="meta"><b>40 QA hours</b> a month · works out at <span class="money" data-usd="30" data-php="1200">$30</span> an hour</div>
-        <ul>
-          <li>Everything in On Call 25</li>
-          <li>2 requests in progress at the same time</li>
-          <li>Release blockers picked up within 4 working hours</li>
-          <li>Test planning and release sign-off</li>
-          <li>Weekly 30-minute sync</li>
-        </ul>
-        <p class="best">Your part-time QA lead. One Team client at a time.</p>
-        <a class="btn dark" href="#contact">Ask about On Call 40</a>
-      </article>
-    </div>
-
-    <h3 style="margin:44px 0 6px">How On Call works, and its limits</h3>
-    <p class="sub" style="font-size:1rem;margin-bottom:18px">Clear limits keep the quality high and the response times
-      real. No "unlimited" small print.</p>
-    <div class="grid g3 rules">
-      <div class="rule"><b>Hours, not "unlimited"</b><p>Your plan is a monthly bank of hours, tracked in 30-minute blocks.
-        You can see the running log at any time.</p></div>
-      <div class="rule"><b>A queue, in your order</b><p>Send as many requests as you like. We work through them in your
-        priority order, 1 at a time (2 on On Call 40).</p></div>
-      <div class="rule"><b>Unused hours roll over once</b><p>Leftover hours carry into the next month only, up to one
-        month's worth. After that they expire.</p></div>
-      <div class="rule"><b>Need more? You approve first</b><p>Extra hours are billed at your plan's hourly rate, and only
-        after you say yes. Nothing is ever billed automatically.</p></div>
-      <div class="rule"><b>Working days, Philippine time</b><p>Response times count Monday to Friday, UTC+8. Weekend
-        or holiday work only by agreement, at 1.5× the rate.</p></div>
-      <div class="rule"><b>What's not included</b><p>Fixing your application code, load tests against production,
-        24/7 monitoring and compliance certification.</p></div>
-      <div class="rule"><b>Big projects</b><p>A full automation setup or a large audit can run on your hours, or as a
-        fixed-price package at the subscriber discount.</p></div>
-      <div class="rule"><b>Flexible terms</b><p>2-month minimum to start, then month to month. Cancel with 14 days'
-        notice; pause up to 1 month a year.</p></div>
-      <div class="rule"><b>Limited spots</b><p>We take a maximum of 3 On Call clients at a time, so every subscriber gets
-        a senior engineer who knows their product.</p></div>
-    </div>
   </div>
 </section>
 
-<!-- COMPARE -->
-<section class="soft" id="compare">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">// your options</span>
-      <h2>Senior QA without a senior QA salary</h2>
-    </div>
-    <div class="tablewrap">
-      <table class="compare stack">
-        <thead><tr><th scope="col"><span class="sr">Compared on</span></th><th scope="col">ShipGreen QA</th><th scope="col">Full-time QA hire</th><th scope="col">QA agency</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Start</th><td data-label="ShipGreen QA">This week</td><td data-label="Full-time QA hire">1 to 3 months to recruit</td><td data-label="QA agency">2 to 4 weeks of onboarding</td></tr>
-          <tr><th scope="row">Cost</th><td data-label="ShipGreen QA">Fixed price per package</td><td data-label="Full-time QA hire">Salary, benefits, equipment, every month</td><td data-label="QA agency">Day rates plus management overhead</td></tr>
-          <tr><th scope="row">Commitment</th><td data-label="ShipGreen QA">None: one package, or monthly</td><td data-label="Full-time QA hire">Permanent</td><td data-label="QA agency">Often a minimum contract</td></tr>
-          <tr><th scope="row">Who does the work</th><td data-label="ShipGreen QA">A senior engineer, every time</td><td data-label="Full-time QA hire">Depends on who you can hire</td><td data-label="QA agency">Often junior staff</td></tr>
-          <tr><th scope="row">What you keep</th><td data-label="ShipGreen QA">All code, tests and reports</td><td data-label="Full-time QA hire">Knowledge leaves with the person</td><td data-label="QA agency">Varies by contract</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="work">
+<!-- 5. WORK (with samples) -->
+<section class="soft" id="work">
   <div class="wrap">
     <div class="head">
       <span class="kicker">// case studies</span>
       <h2>Proof, not promises</h2>
-      <p class="sub">Built on public practice sites made for testing, so you can open the code and reports yourself.
-        Same process we use for clients.</p>
+      <p class="sub">Built on public practice sites made for testing, so you can open the code, reports and samples
+        yourself. Same process we use for clients.</p>
     </div>
 
     <article class="case">
@@ -732,7 +663,7 @@ footer a{color:#9fb3cf}
         <dl>
           <dt>Problem</dt><dd>The W3C's demonstration site, built with common real-world accessibility mistakes across 4 pages.</dd>
           <dt>Approach</dt><dd>A reusable audit tool: WCAG 2.2 scan, a scripted keyboard walk, link and mobile checks, and a plain-English report.</dd>
-          <dt>Result</dt><dd>10 issue types ranked by impact. The keyboard walk caught focus being lost on every page, which the automated scan alone missed. Critical and serious problems fell from 42 to 47 per page to 2 or 3 on the fixed version.</dd>
+          <dt>Result</dt><dd>10 issue types ranked by impact. The keyboard walk caught focus being lost on every page, which the automated scan alone missed.</dd>
         </dl>
         <div class="links">
           <a href="samples/accessibility-audit-report.pdf">Sample report (PDF)</a>
@@ -765,7 +696,7 @@ footer a{color:#9fb3cf}
       <div class="shot"><img src="assets/case-api-tests.png" alt="API test report: 23 passed and 9 expected failures, with the first defect's failing assertion" loading="lazy"></div>
     </article>
 
-    <article class="case">
+    <article class="case" id="video">
       <div>
         <span class="kicker">Test automation</span>
         <h3>An online shop, guarded on every release</h3>
@@ -777,47 +708,23 @@ footer a{color:#9fb3cf}
         <dl>
           <dt>Problem</dt><dd>A demo shop with login, product sorting, cart and checkout.</dd>
           <dt>Approach</dt><dd>Playwright tests organised by page, with stable test IDs, running in GitHub Actions on every push and nightly.</dd>
-          <dt>Result</dt><dd>Login, cart, sorting, checkout and validation covered, with a screenshot and full trace saved for any failure.</dd>
+          <dt>Result</dt><dd>Login, cart, sorting, checkout and validation covered. The video shows the checkout test, slowed down.</dd>
         </dl>
         <div class="links">
-          <a href="#video">Watch a test run</a>
           <a href="https://github.com/falmuhsin0615/demo-shop-qa">Code on GitHub</a>
         </div>
       </div>
-      <div class="shot"><img src="assets/case-ui-tests.png" alt="UI test report: 19 tests passed across accessibility, cart, checkout and login" loading="lazy"></div>
-    </article>
-  </div>
-</section>
-
-<!-- SAMPLES -->
-<section class="soft" id="samples">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">// see before you buy</span>
-      <h2>Exactly what you'll receive</h2>
-    </div>
-    <div class="grid g2">
-      <div class="card">
-        <a class="dl" href="samples/accessibility-audit-report.pdf"><span class="ico">PDF</span>
-          <div><b>Accessibility audit report</b><span>6 pages: summary, fix-first list, findings, keyboard, mobile</span></div></a>
-        <a class="dl" href="samples/accessibility-issue-list.xlsx"><span class="ico">XLSX</span>
-          <div><b>Accessibility issue list</b><span>242 rows with impact, WCAG reference, owner and status</span></div></a>
-        <a class="dl" href="samples/api-defect-report.pdf"><span class="ico">PDF</span>
-          <div><b>API defect report</b><span>9 defects with steps, expected and actual results, impact</span></div></a>
-      </div>
-      <div class="card" id="video">
-        <b>An automated checkout test, slowed down</b>
-        <p class="sub" style="font-size:.95rem;margin:4px 0 14px">Logs in, adds two items, checks the total, completes the order.</p>
-        <video controls preload="metadata" muted playsinline>
+      <div class="shot">
+        <video controls preload="metadata" muted playsinline aria-label="Automated checkout test running, slowed down">
           <source src="samples/checkout-test-run.webm" type="video/webm">
           Your browser cannot play this video. <a href="samples/checkout-test-run.webm">Download it</a>.
         </video>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<!-- PROCESS -->
+<!-- 6. HOW IT WORKS -->
 <section id="process">
   <div class="wrap">
     <div class="head">
@@ -830,31 +737,10 @@ footer a{color:#9fb3cf}
       <li class="card"><h3>Testing</h3><p>Short written updates as the work goes. Critical bugs are flagged the same day.</p></li>
       <li class="card"><h3>Handover</h3><p>Report, code in your repo, a walkthrough call, and 14 days of questions answered.</p></li>
     </ol>
-    <div class="grid g2 terms" style="margin-top:22px">
-      <div class="card">
-        <h3>What we need from you</h3>
-        <ul>
-          <li>A test or staging environment, never production data</li>
-          <li>Test accounts for each user role</li>
-          <li>Repo access for automation work</li>
-          <li>One contact who can answer questions within a day</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Terms in plain English</h3>
-        <ul>
-          <li>You own all code, tests and reports once paid</li>
-          <li>1 round of revisions on every report</li>
-          <li>Not included unless agreed: fixing your application code, load tests against production</li>
-          <li>We use AI-assisted tools to work faster; Fadhl personally reviews every test and finding, and your data is never shared with AI tools without your permission</li>
-          <li>50% to start, 50% on delivery, or milestones for larger work</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- 7. ABOUT -->
 <section class="soft" id="about">
   <div class="wrap about">
     <div class="portrait">
@@ -867,13 +753,13 @@ footer a{color:#9fb3cf}
     <div>
       <span class="kicker">// who's behind ShipGreen QA</span>
       <h2>Hi, I'm Fadhl.</h2>
-      <p class="sub">A senior QA engineer who has tested everything from airline operations software to SaaS and retail
+      <p class="sub">A veteran QA engineer who has tested everything from airline operations software to SaaS and retail
         systems, for teams in New Zealand, Singapore, the US and the Philippines.</p>
       <p>I led end-to-end testing for the Merlot Aero crew and operations suite at CAE, tested releases for Scoot, and
         built automated suites for a US real-estate marketing SaaS. I've mentored junior testers, run test environments,
         and spent 15 years cutting down the bugs that reach users.</p>
-      <p>Now I help small teams get the safety net big companies have: tests that run on every change, and clear reports
-        that tell developers exactly what to fix.</p>
+      <p>ShipGreen QA gives growing teams the safety net big companies have: tests that run on every change, and clear
+        reports that tell developers exactly what to fix.</p>
       <ul class="tools" aria-label="Tools">
         <li>Playwright</li><li>Selenium</li><li>Appium</li><li>Robot Framework</li><li>Telerik Test Studio</li><li>UFT</li>
         <li>pytest</li><li>Postman</li><li>SoapUI</li><li>JMeter</li><li>axe-core</li><li>SQL</li><li>Azure DevOps</li>
@@ -883,7 +769,7 @@ footer a{color:#9fb3cf}
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- 8. FAQ -->
 <section id="faq">
   <div class="wrap">
     <div class="head">
@@ -893,35 +779,47 @@ footer a{color:#9fb3cf}
     <details><summary>What's in the free 3-bug scan?</summary>
       <p>Send us your site's link. Within 2 working days you get 3 real issues we found, with screenshots and why they
         matter. No call needed and no obligation.</p></details>
-    <details><summary>Should I buy a package or go On Call?</summary>
-      <p>Pick a package for one clear job with an end date, like an accessibility audit before launch. Pick On Call if
-        you ship regularly and want testing whenever new work lands; hours cost less than packages. Many clients start
-        with a package and move to On Call once tests are in place.</p></details>
+    <details><summary>Should I buy a project or go On Call?</summary>
+      <p>Pick a project for one clear job with an end date, like an accessibility audit before launch. Pick On Call if
+        you ship regularly and want testing whenever new work lands; hours cost less than projects. Many clients start
+        with a project and move to On Call once tests are in place.</p></details>
     <details><summary>Can't AI tools just do this?</summary>
       <p>AI tools can write test scripts and run scanners. They can't tell what matters to your business, which flows to
         test first, or whether a bug costs you a refund or just looks odd. In our accessibility audit, the automated
         scanner missed that keyboard users were locked out of 32 to 45 controls per page; a deliberate keyboard walk
-        caught it. We use AI-assisted tools to work faster, which keeps prices down, and Fadhl personally designs, reviews and
-        sign off every test and every finding.</p></details>
+        caught it. We use AI-assisted tools to work faster, which keeps prices down, and Fadhl personally designs,
+        reviews and signs off every test and every finding.</p></details>
+    <details><summary>What are the project terms?</summary>
+      <ul>
+        <li>We need a test or staging environment (never production data), test accounts for each role, repo access for
+          automation, and one contact who can answer questions within a day.</li>
+        <li>You own all code, tests and reports once paid. Every report includes 1 round of revisions.</li>
+        <li>Not included unless agreed: fixing your application code, or load tests against production.</li>
+        <li>Your data is never shared with AI tools without your permission.</li>
+        <li>Payment: 50% to start and 50% on delivery, or milestones for larger work.</li>
+      </ul></details>
+    <details><summary>What are the On Call terms?</summary>
+      <ul>
+        <li>Response times count working days, Monday to Friday, Philippine time (UTC+8). Weekend or holiday work only by
+          agreement, at 1.5× the rate.</li>
+        <li>Not included: fixing your application code, load tests against production, 24/7 monitoring and compliance
+          certification.</li>
+        <li>Big projects, like a full automation setup, can run on your hours or as a fixed-price project at a subscriber
+          discount.</li>
+        <li>2-month minimum to start, then month to month. Cancel with 14 days' notice; pause up to 1 month a year.</li>
+        <li>On Call is limited to 3 clients at a time, so response times stay real.</li>
+      </ul></details>
     <details><summary>Do you work with my stack?</summary>
-      <p>For web apps, yes: Playwright tests any site in Chrome, Firefox and Safari's engine, whatever it's built with. We
-        write tests in Python or TypeScript to match your team, and test mobile apps with Appium.</p></details>
-    <details><summary>Will an accessibility audit make my site compliant?</summary>
-      <p>An audit tells you exactly what fails and how to fix it. Compliance comes from fixing those issues. The re-test
-        add-on confirms the fixes and gives you a before and after summary for your records.</p></details>
-    <details><summary>What happens if your tests break after handover?</summary>
-      <p>Questions are covered for 14 days. After that, the maintenance plan keeps the suite green, or your team can
-        maintain it using the README.</p></details>
-    <details><summary>Can you test our live site?</summary>
-      <p>Audits can run on public pages. Tests that create orders or accounts run only on a test or staging environment,
-        so your real data is never touched.</p></details>
+      <p>For web apps, yes: Playwright tests any site in Chrome, Firefox and Safari's engine, whatever it's built with.
+        We write tests in Python or TypeScript to match your team, test mobile apps with Appium, and desktop apps with
+        the right tool for the platform.</p></details>
     <details><summary>How do I pay?</summary>
       <p>In the Philippines: bank transfer, GCash or Maya, invoiced in pesos. Elsewhere: Wise, PayPal or bank transfer in
-        US dollars, or through Upwork or Contra if you prefer a platform.</p></details>
+        US dollars.</p></details>
   </div>
 </section>
 
-<!-- FINAL CTA -->
+<!-- 9. CONTACT -->
 <section class="final" id="contact">
   <div class="wrap">
     <span class="kicker" style="color:var(--green)">// free, no obligation</span>
@@ -930,7 +828,6 @@ footer a{color:#9fb3cf}
       they matter. Free.</p>
     <div class="actions">
       <a class="btn go" href="mailto:falmuhsin@gmail.com?subject=Free%203-bug%20scan&amp;body=Site%20link%3A%20%0AWhat%20worries%20you%20most%3A%20">Get my free 3-bug scan →</a>
-
     </div>
     <p class="social">falmuhsin@gmail.com ·
       <a href="https://www.linkedin.com/in/fadhlalmuhsin">LinkedIn</a> ·
@@ -972,6 +869,29 @@ footer a{color:#9fb3cf}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
 })();
 
+// Pricing tabs: one-off projects / monthly On Call (arrow keys move between tabs)
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t, false); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+})();
+
 // Currency switch (USD for international clients, PHP for clients in the Philippines)
 (function () {
   var notes = {
@@ -982,14 +902,16 @@ footer a{color:#9fb3cf}
     return cur === 'PHP' ? '₱' + Number(n).toLocaleString('en-PH') : '$' + Number(n).toLocaleString('en-US');
   }
   function render(cur) {
+    var key = cur.toLowerCase();
     document.querySelectorAll('.money').forEach(function (el) {
-      var key = cur.toLowerCase(), now = el.getAttribute('data-' + key), was = el.getAttribute('data-was-' + key);
       var suffix = el.getAttribute('data-suffix');
-      var html = '';
-      if (was) html += '<s><span class="sr">Regular price </span>' + fmt(cur, was) + '</s>';
-      html += (was ? '<span class="sr">launch price </span>' : '') + fmt(cur, now);
-      if (suffix) html += el.tagName === 'TD' ? ' ' + suffix : ' <small>' + suffix + '</small>';
-      el.innerHTML = el.tagName === 'TD' ? '<span>' + html + '</span>' : html;
+      el.textContent = fmt(cur, el.getAttribute('data-' + key));
+      if (suffix) {
+        var s = document.createElement('small');
+        s.textContent = suffix;
+        el.appendChild(document.createTextNode(' '));
+        el.appendChild(s);
+      }
     });
     document.querySelectorAll('.currency button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-cur') === cur ? 'true' : 'false');
