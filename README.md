@@ -1,41 +1,27 @@
-# Portfolio website
+# ShipGreen QA website
 
-A single-page site (`index.html`) with no build step and no external dependencies. Host it free on GitHub Pages.
+The website for **ShipGreen QA**, the QA practice of Fadhl Al-Muhsin: test automation, API testing and
+accessibility audits for web, mobile and desktop apps.
 
-## 1. Fill in your details
+Live at **https://falmuhsin0615.github.io**
 
-Every placeholder is highlighted in yellow on the page (class `todo`). Replace the text, then delete the
-`todo` class from that element.
+## How it's built
 
-Name, experience, About text, email and LinkedIn are filled in from the CV. Still to do:
+A single static page (`index.html`) with no build step, hosted on GitHub Pages.
 
-| Placeholder | Where |
+| Part | Detail |
 | --- | --- |
-| Photo | Save a square photo as `assets/photo.jpg`; it replaces the "FA" initials automatically |
-| `[username]` | 4 GitHub links (3 case studies, contact) |
-| `[your-link]` | Calendly booking link (free plan is enough) |
-| `[your-profile]` | Upwork link, or delete it |
+| Pricing | USD and PHP; visitors in the Philippines see PHP first, and the choice is remembered |
+| Responsive | Tested from 320 px phones to 1440 px laptops, portrait and landscape |
+| Accessibility | No axe-core violations (WCAG 2.2 A/AA plus best practice) in light or dark mode; fully keyboard-operable |
+| Security | Content-Security-Policy with a hashed inline script, strict referrer policy, no third-party scripts |
+| Samples | `samples/`: accessibility audit (PDF and Excel), API defect report (PDF), recorded test run |
 
-Also check the prices, delivery times and terms (payment split, 14-day support, revisions) match what you
-want to offer.
+## Updating
 
-## 2. Publish on GitHub Pages
-
-1. Create a public repo named `<username>.github.io` on your personal GitHub account.
-2. Upload everything in this folder (`index.html`, `assets/`, `samples/`, `.nojekyll`).
-3. Settings → Pages → Source: deploy from branch `main`, folder `/ (root)`.
-4. The site goes live at `https://<username>.github.io` within a few minutes.
-
-## 3. Keep it fresh
-
-- Regenerate samples after improving a project:
-  - Audit: `python audit.py --preset w3c-demo && python report.py && python export_pdf.py && python export_xlsx.py`
-  - API defects: `python export_bug_report.py` in `booking-api-tests`
-- Replace a portfolio project with an anonymised client case study (with permission) once you have one.
-- Add testimonials under the case studies as they come in.
-
-## Checks run on this page
-
-Audited with the project's own accessibility tool: no axe-core violations (WCAG 2.2 A/AA plus best practice)
-in light or dark mode, all 35 interactive elements reachable by keyboard with visible focus, and no sideways
-scrolling at 375 px.
+- Edit `index.html`. If the inline `<script>` changes, update its `sha256-` hash in the Content-Security-Policy
+  `<meta>` tag, or the browser will block the script.
+- Regenerate samples from the portfolio projects:
+  [accessibility-audit](https://github.com/falmuhsin0615/accessibility-audit),
+  [booking-api-tests](https://github.com/falmuhsin0615/booking-api-tests),
+  [demo-shop-qa](https://github.com/falmuhsin0615/demo-shop-qa).
