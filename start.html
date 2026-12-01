@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-J5kCEeIOMR84AiLpePNv67ZEnZ5ex7uPIEBKBTDejjU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJwnikCWyDRufNYmeTxwWjqz5HBqiEg08+r6c4OZiv8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -503,8 +503,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var payload = JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: document.title } });
     // When HubSpot is busy (429), briefly down (5xx) or the network blips, wait and try again quietly.
     // Re-sending is safe: HubSpot matches the contact by email, so a repeat updates rather than duplicates.
-    var WAITS = [2000, 4000, 8000];
-    if (cfg.fastRetry) WAITS = [50, 50, 50];   // tests on this computer only
+    var WAITS = [2000, 4000, 8000, 16000];     // up to ~45 s in all: outlasts HubSpot's 10-second limit window
+    if (cfg.fastRetry) WAITS = [50, 50, 50, 50];   // tests on this computer only
     function attempt(n) {
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
         .then(function (r) {
