@@ -22,7 +22,10 @@ header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95re
 .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
 .brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
 .brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:3px;border-radius:4px}
+header :focus-visible{outline-color:var(--green)}
+header{min-height:69px}
+@media (max-width:560px){.brand svg{width:30px;height:30px}}
 main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
 h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
 h2{font-size:1.2rem;margin:30px 0 8px}

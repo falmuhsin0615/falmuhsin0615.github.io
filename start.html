@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Tx+F4AjIpWN7Zy9Yd87EVT6Wc6KRGTUzcciwBya4t8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tUIVc3HBfsdUxHVRAh0juERtzE6EaWYqhCb0DbbsILk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -98,6 +98,11 @@ form:has(#l-help:checked) .secure.help-note{display:flex}
 .err-summary ul{margin:6px 0 0;padding-left:18px}
 .err-summary a{color:var(--coral-ink)}
 .err.warn{color:#8a5a00}
+.in[aria-invalid="true"]:has(+ .err.warn){border-color:#b77900;box-shadow:0 0 0 3px rgba(240,180,69,.22)}
+/* light mode: a darker green focus ring (3:1+ on white); bright green stays on the navy header */
+:focus-visible,.choice:has(input:focus-visible){outline-color:var(--green-ink)}
+header :focus-visible{outline-color:var(--green)}
+@media (max-width:560px){.brand svg{width:30px;height:30px}}
 .err-summary.warn{background:#fff7e6;border-color:#f0b445;color:#8a5a00}
 .err-summary.warn a{color:#8a5a00}
 .submit{cursor:pointer;opacity:1}
@@ -152,6 +157,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   .secure{background:#0f2a22;border-color:#1d4d3c}
   .err-summary{background:#2a1414;border-color:#5c2a26}
   .err.warn{color:#f0b445}
+  .in[aria-invalid="true"]:has(+ .err.warn){border-color:#f0b445;box-shadow:0 0 0 3px rgba(240,180,69,.18)}
   .err-summary.warn{background:#2a2110;border-color:#7a5a14;color:#f0b445}
   .err-summary.warn a{color:#f0b445}
   .in[aria-invalid="true"]{box-shadow:0 0 0 3px rgba(255,138,125,.18)}
@@ -518,30 +524,41 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var USERNAME = /^[^\s\/:|,;]+$/;
   // Everything else is checked for things that look like a password. Some normal wording can look like one too,
   // so there the warning is soft: the client can press Send again to confirm it isn't a password.
-  var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s); };   // no trailing dot (a@b.com.)
+  // A real-looking email: no trailing/leading/double dots, no hyphen at the start of the domain (a@-b.com)
+  var isEmail = function (s) {
+    return /^[a-z0-9._%+'-]+@([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(s) && !/^\.|\.\.|\.@/.test(s);
+  };
   // A token is a run of characters between separators (spaces / | , ;). A STRONG token looks like a password: it has
   // a symbol (! # $ % ^ & *), or is 6+ characters with both a letter and a digit ("hunter2", "Secret123!").
   // "2FA", "3DS", "iOS17", "14" and "2." are not strong.
-  var TOKEN = /[^\s\/|,;]+/g;
-  var strong = function (t) { return /[!#$%^&*]/.test(t) || (t.length >= 6 && /[a-z]/i.test(t) && /[0-9]/.test(t)); };
+  var TOKEN = /[^\s\/|,;\\]+/g;
+  var LETTER = /[a-z]/i, DIGIT = /[0-9]/, SYMBOL = /[!#$%^&*]/;
+  // strong: a symbol with a letter ("Hunter!"), or 6+ characters mixing letters and digits ("hunter2").
+  // strict (used after "login"/"creds" and in "x / y" pairs, where normal wording is common): symbol + letter + digit
+  // ("Hunter2!", "Secret123!"). "&", "#2", "$20", "(OAuth2)", "iPhone15", "Product-1234" are not strict.
+  var strong = function (t) { return (SYMBOL.test(t) && LETTER.test(t)) || (t.length >= 6 && LETTER.test(t) && DIGIT.test(t)); };
+  var strict = function (t) { return SYMBOL.test(t) && LETTER.test(t) && DIGIT.test(t); };
   var W = 'a-z0-9_ñ';   // word characters, so "Compass" or "bypass" don't count as "pass"
-  // (a) a keyword followed within 25 characters (line breaks allowed) by a strong token: "password hunter2"
-  var KEY_A = new RegExp('(^|[^' + W + '])(?:password|passwd|passcode|pass|pwd|pw|contraseña|creds?|login)(?![' + W + '])', 'gi');
+  var PWORDS = 'password|passwd|passcode|pass|pwd|pw|contrase(?:ñ|n)a';
+  // (a) a keyword followed within 25 characters (line breaks allowed) by a strong token: "password hunter2";
+  //     after "login"/"creds" the token must be strict: "login with admin and Secret123!"
+  var KEY_A = new RegExp('(^|[^' + W + '])(' + PWORDS + '|creds?|login)(?![' + W + '])', 'gi');
   // (b) a password keyword (not login/creds) then ":" "=" or a spaced " - " and anything: "pass: x", "Password - x"
-  var KEY_B = new RegExp('(^|[^' + W + '])(?:password|passwd|passcode|pass|pwd|pw|contraseña)(?![' + W + '])' +
-    '(?:\\s*[:=]\\s*|\\s+-\\s+)[^\\s\\/|,;]', 'i');
-  // (c) "token / token" or "token | token" whose second token is strong and not an email: "admin / Hunter2!"
-  var PAIR = /[^\s\/|,;]\s*[\/|]\s*(?=([^\s\/|,;]+))/g;
-  var strongNear = function (v, from) {
+  var KEY_B = new RegExp('(^|[^' + W + '])(?:' + PWORDS + ')(?![' + W + '])(?:\\s*[:=]\\s*|\\s+-\\s+)[^\\s\\/|,;]', 'i');
+  // (c) "x / y", "x | y" or "x \ y" whose second token is strict and not an email: "admin / Hunter2!"
+  var PAIR = /[^\s\/|,;\\]\s*[\/|\\]\s*(?=([^\s\/|,;\\]+))/g;
+  // (e) "user:Secret1!" with no keyword: something, a colon, then a strict value
+  var COLON_PAIR = /(^|\s)[^\s:\/]+:([^\s]+)/g;
+  var strongNear = function (v, from, test) {
     TOKEN.lastIndex = from;
-    for (var m = TOKEN.exec(v); m && m.index - from <= 25; m = TOKEN.exec(v)) if (strong(m[0])) return true;
+    for (var m = TOKEN.exec(v); m && m.index - from <= 25; m = TOKEN.exec(v)) if (test(m[0])) return true;
     return false;
   };
   var ruleA = function (v) {
     KEY_A.lastIndex = 0;
     for (var m = KEY_A.exec(v); m; m = KEY_A.exec(v)) {
       var end = m.index + m[0].length;
-      if (strongNear(v, end)) return true;
+      if (strongNear(v, end, /^(creds?|login)$/i.test(m[2]) ? strict : strong)) return true;
       KEY_A.lastIndex = end;
     }
     return false;
@@ -549,20 +566,26 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var ruleC = function (v) {
     PAIR.lastIndex = 0;
     for (var m = PAIR.exec(v); m; m = PAIR.exec(v)) {
-      if (strong(m[1]) && !isEmail(m[1])) return true;
+      if (strict(m[1]) && !isEmail(m[1])) return true;
       if (PAIR.lastIndex === m.index) PAIR.lastIndex++;
     }
     return false;
   };
-  // (d) links are checked only for a password in the query (a path like /login/2 or /apps/123 is normal)
-  var URL_TEXT = /https?:\/\/\S+/gi, LINK_SECRET = /[?&](?:pass|password|pwd|token)=/i;
+  var ruleE = function (v) {
+    COLON_PAIR.lastIndex = 0;
+    for (var m = COLON_PAIR.exec(v); m; m = COLON_PAIR.exec(v)) if (strict(m[2])) return true;
+    return false;
+  };
+  // (d) links: a username:password@ inside the link, or a password in the query/fragment. A path like /login/2 is fine.
+  var CRED_URL = /:\/\/[^\/\s@]+:[^\/\s@]*@/;
+  var URL_TEXT = /https?:\/\/\S+/gi, LINK_SECRET = /[?&#](?:pass|passwd|password|pwd|pw|token)=/i;
   var looksSecret = function (v) {
-    if (LINK_SECRET.test(v)) return true;
+    if (CRED_URL.test(v) || LINK_SECRET.test(v)) return true;
     var t = v.replace(URL_TEXT, ' ');
-    return ruleA(t) || KEY_B.test(t) || ruleC(t);
+    return ruleA(t) || KEY_B.test(t) || ruleC(t) || ruleE(t);
   };
   var SOFT_SECRET = 'This looks like it might include a password. We send a secure link for passwords, so please remove it. ' +
-    'If it isn\'t a password, press Send again.';
+    'If it isn\'t a password, just send again.';
   var confirmed = {};   // field id -> the exact value the client said isn't a password
 
   function service() { var s = checked('svc'); return s ? s.id : ''; }
@@ -610,7 +633,13 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     need('email', 'Enter a valid email address.', isEmail(val('email')));
     var linkMsg = 'Check the link: it should start with https:// (or http://), e.g. https://staging.yourapp.com';
     var optional = svc === 's-help';           // advice needs no link; everything we test does
-    var link = function (id, emptyMsg) { need(id, val(id) ? linkWhy(val(id)) : emptyMsg, isUrl(val(id))); };
+    var link = function (id, emptyMsg) {
+      if (val(id) && CRED_URL.test(val(id))) {
+        need(id, 'Please take the username and password out of the link. We send a secure link for logins.', false);
+        return;
+      }
+      need(id, val(id) ? linkWhy(val(id)) : emptyMsg, isUrl(val(id)));
+    };
     if (plat === 'p-web' && (!optional || val('url'))) link('url', 'Enter your website or app link, e.g. https://staging.yourapp.com');
     if (plat === 'p-mob') {
       ['store', 'build'].forEach(function (id) { if (val(id)) link(id, linkMsg); });
@@ -719,11 +748,16 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   ['input', 'change'].forEach(function (type) {
     form.addEventListener(type, function (ev) {
       var el = ev.target, id = el && el.id;
-      if (id && $(id + '-err')) {
-        $(id + '-err').remove();
-        el.removeAttribute('aria-invalid');
-        if (el.getAttribute('aria-describedby') === id + '-err') el.removeAttribute('aria-describedby');
-      }
+      if (id) delete confirmed[id];          // an edited value must be confirmed again, even if changed back
+      // On a mobile request either link satisfies "add a link", so typing in one clears the other's message
+      var ids = id === 'store' ? ['store', 'build'] : id === 'build' ? ['build', 'store'] : [id];
+      ids.forEach(function (fid) {
+        if (fid && $(fid + '-err')) {
+          $(fid + '-err').remove();
+          $(fid).removeAttribute('aria-invalid');
+          if ($(fid).getAttribute('aria-describedby') === fid + '-err') $(fid).removeAttribute('aria-describedby');
+        }
+      });
       if ($('send').textContent === 'Send anyway') $('send').textContent = 'Send request';
     });
   });

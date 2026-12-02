@@ -40,6 +40,9 @@ a.btn.todo,a.btn.ghost.todo{background:#fff3bf;border-color:#c99700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:20}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+/* light backgrounds get the darker green (3:1+ on white); navy areas keep the bright green */
+:focus-visible{outline-color:var(--green-ink)}
+header :focus-visible,.hero :focus-visible,.verdict :focus-visible,.final :focus-visible,footer :focus-visible{outline-color:var(--green)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
