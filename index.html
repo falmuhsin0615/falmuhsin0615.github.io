@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0a1628">
 <meta name="description" content="ShipGreen QA: no QA team needed. Veteran-led testing with 15 years of experience for web, mobile and desktop apps: fixed-price test automation, API testing and WCAG 2.2 accessibility audits for startups, SaaS teams and web agencies. Free 3-bug scan.">
 <meta property="og:title" content="Your users shouldn't be your testers | ShipGreen QA">
-<meta property="og:description" content="Fixed-price test automation, API testing and accessibility audits. Get a free 3-bug scan of your site.">
+<meta property="og:description" content="Fixed-price test automation, API testing and accessibility audits. Get a free 3-bug scan of your app or site.">
 <meta property="og:image" content="https://falmuhsin0615.github.io/assets/og-image.png">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -325,6 +325,10 @@ footer .foot-contact{margin:0 0 8px;overflow-wrap:anywhere}
 .final .contact .k{font:600 .72rem var(--mono);color:#9fb3cf;text-transform:uppercase;letter-spacing:.08em}
 .final .contact a{color:#cfe0f3;display:inline-block;padding:2px 0;min-height:24px}
 .final .contact small{color:#9fb3cf;font-size:.82rem}
+.final .contact .tel-num{white-space:nowrap}
+.final .contact .acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.final .contact .acts span{color:#9fb3cf}
+a[href^="tel:"],.nowrap{white-space:nowrap}
 @media (max-width:640px){.final .contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -795,7 +799,7 @@ footer .foot-contact{margin:0 0 8px;overflow-wrap:anywhere}
       <h2>Common questions</h2>
     </div>
     <details><summary>What's in the free 3-bug scan?</summary>
-      <p>Send us your site's link. Within 2 working days you get up to 3 real issues we found, with screenshots and why they
+      <p>Send us a link to your app or site. Within 2 working days you get up to 3 real issues we found, with screenshots and why they
         matter. No call needed and no obligation.</p></details>
     <details><summary>Should I buy a project or go On Call?</summary>
       <p>Pick a project for one clear job with an end date, like an accessibility audit before launch. Pick On Call if
@@ -844,7 +848,7 @@ footer .foot-contact{margin:0 0 8px;overflow-wrap:anywhere}
   <div class="wrap">
     <span class="kicker" style="color:var(--green)">// free, no obligation</span>
     <h2>Find out what your users are about to find.</h2>
-    <p class="sub">Send us your link and get up to 3 real issues from your site within 2 working days, with screenshots and why
+    <p class="sub">Send us your link and get up to 3 real issues from your app or site within 2 working days, with screenshots and why
       they matter. Free.</p>
     <div class="actions">
       <a class="btn go" href="start.html?service=free">Get my free 3-bug scan →</a>
@@ -853,13 +857,11 @@ footer .foot-contact{margin:0 0 8px;overflow-wrap:anywhere}
     <ul class="contact">
       <li><span class="k">Email</span>
         <a href="mailto:falmuhsin@gmail.com" aria-label="Email falmuhsin@gmail.com">falmuhsin@gmail.com</a></li>
-      <li><span class="k">WhatsApp</span>
-        <a href="https://wa.me/639457986617" aria-label="WhatsApp +63 945 798 6617">+63 945 798 6617</a></li>
-      <li><span class="k">Viber</span>
-        <span>+63 945 798 6617 · <a href="viber://chat?number=%2B639457986617" aria-label="Open in Viber: +63 945 798 6617">open in Viber</a>
-          <small>(needs the Viber app)</small></span></li>
-      <li><span class="k">Phone</span>
-        <a href="tel:+639457986617" aria-label="Phone +63 945 798 6617">+63 945 798 6617</a></li>
+      <li class="phone"><span class="k">Phone · WhatsApp · Viber</span>
+        <span class="tel-num">+63 945 798 6617</span>
+        <span class="acts"><a href="https://wa.me/639457986617" aria-label="Message us on WhatsApp, +63 945 798 6617">WhatsApp</a><span aria-hidden="true">·</span><a
+          href="viber://chat?number=%2B639457986617" aria-label="Message us on Viber, +63 945 798 6617" title="Opens the Viber app">Viber</a><span aria-hidden="true">·</span><a
+          href="tel:+639457986617" aria-label="Call +63 945 798 6617">Call</a></span></li>
       <li><span class="k">Location</span>
         <span>Parian, Mexico, Pampanga, Philippines</span></li>
       <li><span class="k">Hours</span>
