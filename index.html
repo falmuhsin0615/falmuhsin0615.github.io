@@ -318,6 +318,14 @@ details p{color:var(--muted);margin:10px 0 0}
 .final .social a{color:#cfe0f3}
 footer{background:#07101f;color:#7d8fa8;padding:26px 0;font-size:.88rem}
 footer a{color:#9fb3cf}
+footer .foot-contact{margin:0 0 8px;overflow-wrap:anywhere}
+/* contact block (navy section): light text only, 4.5:1+ on navy */
+.final .contact{list-style:none;margin:30px auto 0;padding:0;max-width:680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;text-align:left;color:#dbe5f1;font-size:.95rem}
+.final .contact li{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow-wrap:anywhere}
+.final .contact .k{font:600 .72rem var(--mono);color:#9fb3cf;text-transform:uppercase;letter-spacing:.08em}
+.final .contact a{color:#cfe0f3;display:inline-block;padding:2px 0;min-height:24px}
+.final .contact small{color:#9fb3cf;font-size:.82rem}
+@media (max-width:640px){.final .contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -841,7 +849,23 @@ footer a{color:#9fb3cf}
     <div class="actions">
       <a class="btn go" href="start.html?service=free">Get my free 3-bug scan →</a>
     </div>
-    <p class="social">falmuhsin@gmail.com ·
+    <h3 class="sr">Contact details</h3>
+    <ul class="contact">
+      <li><span class="k">Email</span>
+        <a href="mailto:falmuhsin@gmail.com" aria-label="Email falmuhsin@gmail.com">falmuhsin@gmail.com</a></li>
+      <li><span class="k">WhatsApp</span>
+        <a href="https://wa.me/639457986617" aria-label="WhatsApp +63 945 798 6617">+63 945 798 6617</a></li>
+      <li><span class="k">Viber</span>
+        <span>+63 945 798 6617 · <a href="viber://chat?number=%2B639457986617" aria-label="Open in Viber: +63 945 798 6617">open in Viber</a>
+          <small>(needs the Viber app)</small></span></li>
+      <li><span class="k">Phone</span>
+        <a href="tel:+639457986617" aria-label="Phone +63 945 798 6617">+63 945 798 6617</a></li>
+      <li><span class="k">Location</span>
+        <span>Parian, Mexico, Pampanga, Philippines</span></li>
+      <li><span class="k">Hours</span>
+        <span>Mon–Fri, Philippine time (UTC+8) · we reply within 1 working day</span></li>
+    </ul>
+    <p class="social">
       <a href="https://www.linkedin.com/in/fadhlalmuhsin">LinkedIn</a> ·
       <a href="https://github.com/falmuhsin0615">GitHub</a></p>
   </div>
@@ -849,7 +873,10 @@ footer a{color:#9fb3cf}
 </main>
 
 <footer>
-  <div class="wrap">© 2026 ShipGreen QA · Portfolio projects use public practice sites:
+  <div class="wrap"><p class="foot-contact">Parian, Mexico, Pampanga, Philippines ·
+    <a href="tel:+639457986617" aria-label="Phone +63 945 798 6617">+63 945 798 6617</a> ·
+    <a href="mailto:falmuhsin@gmail.com">falmuhsin@gmail.com</a></p>
+    © 2026 ShipGreen QA · Portfolio projects use public practice sites:
     <a href="https://www.saucedemo.com">Sauce Demo</a>, <a href="https://restful-booker.herokuapp.com">Restful-Booker</a>
     and the <a href="https://www.w3.org/WAI/demos/bad/">W3C Before and After Demonstration</a>.
     · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy notice</a></div>

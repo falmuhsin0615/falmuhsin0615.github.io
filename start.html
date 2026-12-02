@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Wiui/ZhI0LbEXbOJGJRVTPA5O1g+nf40qEsxq1IlEOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kAQI0tT50F2GcWLNPSgjoJyMccTZGSWRomkE3lsAlcs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -147,6 +147,7 @@ aside.summary{position:sticky;top:20px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:.85rem;color:var(--muted)}
 .trust span::before{content:"✓ ";color:var(--green-ink);font-weight:800}
 footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
+.chat{font-size:.85rem;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}
 .done h2,.done p,.summary dd{overflow-wrap:anywhere}
 .nojs{max-width:720px;margin:16px auto 0}
 @media (prefers-color-scheme: dark){
@@ -190,7 +191,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 <div class="wrap">
 <noscript><div class="card nojs"><b>This form needs JavaScript.</b> You can also email your request to
   <a href="mailto:falmuhsin@gmail.com?subject=Project%20request">falmuhsin@gmail.com</a>: tell us the service, your app's
-  link and what matters most. We reply within 1 working day.</div></noscript>
+  link and what matters most. Or message us on <a href="https://wa.me/639457986617" aria-label="WhatsApp +63 945 798 6617">WhatsApp</a>
+  or Viber: +63 945 798 6617. We reply within 1 working day.</div></noscript>
 <form class="layout" id="start-form" novalidate aria-label="Start your project"
       data-api="https://api.hsforms.com" data-portal="248214950" data-form="3727ec2c-40aa-48fd-9fac-a4e21f4c25c9">
   <div>
@@ -378,11 +380,13 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     <button class="submit" type="submit" id="send">Send request</button>
     <p class="fine" id="send-note">We reply within 1 working day.</p>
     <div class="trust"><span>No payment now</span><span>Fixed price</span><span>You own all results</span></div>
+    <p class="chat">Prefer to chat? <a href="https://wa.me/639457986617" aria-label="WhatsApp +63 945 798 6617">WhatsApp</a>
+      or Viber +63 945 798 6617</p>
   </aside>
 </form>
 </div>
 </main>
-<footer>© 2026 ShipGreen QA · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
+<footer>© 2026 ShipGreen QA · <a href="tel:+639457986617" aria-label="Phone +63 945 798 6617">+63 945 798 6617</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
 <script>
 // "Start your project": validate, then send the answers to HubSpot's public form-submission endpoint.
 // Only the fields listed in collect() are sent. There are no password fields on this page.
@@ -740,6 +744,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var b = document.createElement('b'); b.textContent = msg + ' ';
     var a = document.createElement('a'); a.href = 'mailto:falmuhsin@gmail.com?subject=Project%20request'; a.textContent = linkText || 'Email us instead';
     box.appendChild(b); box.appendChild(a);
+    // Second way to reach us: WhatsApp (fixed link and number only, no user data)
+    var w = document.createElement('a'); w.href = 'https://wa.me/639457986617'; w.textContent = 'message us on WhatsApp';
+    box.appendChild(document.createTextNode(' or ')); box.appendChild(w);
+    box.appendChild(document.createTextNode(' (+63 945 798 6617)'));
     if (after) box.appendChild(document.createTextNode(after));
     box.hidden = false;
   }
