@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uZMKviteZInsDc3SapeO0oehh1YsjoRnm2Vu0jvjwiw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ETHoHq9FiIYgYu9Q8h1ZBNY4LFoBo/2lD4Ta/lBkt6w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -26,7 +26,8 @@ header .wrap{display:flex;align-items:center;gap:16px;height:68px}
 .brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
 .brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
 header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
-@media (max-width:560px){header .mock{display:none}header a.back .long{display:none}}
+@media (max-width:560px){header .mock{display:none}}
+@media (max-width:358px){header a.back .long{display:none}}
 .mock{font:600 .72rem var(--mono);background:#fff7e6;color:#8a5a00;border:1px dashed #f0b445;border-radius:8px;padding:5px 9px}
 
 .intro{background:radial-gradient(900px 300px at 85% -40%,rgba(52,211,153,.2),transparent 60%),var(--navy);color:#fff;padding:44px 0 52px}
@@ -36,6 +37,7 @@ h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.03em;margi
 .progress{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .progress li{font:600 .85rem var(--font);color:#c9d6e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px}
 .progress b{font-family:var(--mono);color:var(--green);margin-right:6px}
+@media (max-width:420px){.progress li{padding:6px 10px;font-size:.8rem}}
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:-26px;padding-bottom:70px}
 @media (max-width:960px){.layout{grid-template-columns:1fr}}
@@ -47,6 +49,7 @@ h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.03em;margi
 fieldset{border:0;margin:0;padding:0}
 legend,label.f{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
 legend{margin-top:4px}
+.in + fieldset > legend,.pf + fieldset > legend{margin-top:20px}
 .req{color:var(--coral-ink)}
 .optional{font-weight:500;color:var(--muted);font-size:.85rem}
 .in{width:100%;border:1px solid #c9d3df;border-radius:10px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink)}
@@ -99,6 +102,9 @@ form:has(#l-help:checked) .secure.help-note{display:flex}
 .done h2{font-size:1.6rem;margin:0 0 10px}
 .done:focus{outline:none}
 .login-row[hidden]{display:none}
+.count{font-size:.8rem;color:var(--muted);margin:4px 0 0;text-align:right;overflow-wrap:anywhere}
+.count.full{color:var(--coral-ink);font-weight:600;text-align:left}
+form:has(#s-free:checked) .pay,form:has(#s-help:checked) .pay,form:has(#s-free:checked) #cur-hint,form:has(#s-help:checked) #cur-hint{display:none}
 
 /* conditional blocks (CSS only) */
 .pf,.sv{display:none}
@@ -142,8 +148,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   .secure{background:#0f2a22;border-color:#1d4d3c}
   .err-summary{background:#2a1414;border-color:#5c2a26}
   .in[aria-invalid="true"]{box-shadow:0 0 0 3px rgba(255,138,125,.18)}
+  .step h2 .num{background:#1d2b44;border:1px solid #2a3b57}
 }
 </style>
+<noscript><style>#start-form{display:none}</style></noscript>
 </head>
 <body>
 <header>
@@ -316,7 +324,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       <h2 id="h4s"><span class="num">4</span>How we reach you</h2>
       <div class="two">
         <div><label class="f" for="name">Your name <span class="req">*</span></label><input class="in" id="name" autocomplete="name"></div>
-        <div><label class="f" for="email">Work email <span class="req">*</span></label><input class="in" id="email" type="email" autocomplete="email"></div>
+        <div><label class="f" for="email">Email <span class="req">*</span></label><input class="in" id="email" type="email" autocomplete="email"></div>
         <div><label class="f" for="co">Company <span class="optional">(optional)</span></label><input class="in" id="co" autocomplete="organization"></div>
         <div><label class="f" for="pref">Best way to reach you</label>
           <select class="in" id="pref"><option>Email</option><option>WhatsApp</option><option>Viber</option><option>A short video call</option></select></div>
@@ -355,7 +363,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     </ol>
     <div class="err-summary" id="err-summary" role="alert" hidden></div>
     <button class="submit" type="submit" id="send">Send request</button>
-    <p class="fine" id="send-note">We reply within 1 working day. No payment now.</p>
+    <p class="fine" id="send-note">We reply within 1 working day.</p>
     <div class="trust"><span>No payment now</span><span>Fixed price</span><span>You own all results</span></div>
   </aside>
 </form>
@@ -383,7 +391,16 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 
   // Pre-select a service from the pricing buttons, e.g. start-project.html?service=aa
   var pre = new URLSearchParams(location.search).get('service');
-  if (pre && $('s-' + pre)) $('s-' + pre).checked = true;
+  if (pre && $('s-' + pre)) {
+    $('s-' + pre).checked = true;
+    if (pre === 'free' || pre === 'help') $('l-no').checked = true;   // free services: most people have nothing to log in to
+    // On a phone the chosen card can be below the fold: bring it into view (cards keep their order, so Tab and
+    // arrow keys still move through them in the order they're shown)
+    var card = $('s-' + pre).closest('.choice');
+    var showCard = function () { if (card.getBoundingClientRect().bottom > window.innerHeight) card.scrollIntoView({ block: 'center' }); };
+    showCard();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(showCard);   // the web font can shift it a little
+  }
   var prePlan = new URLSearchParams(location.search).get('plan');   // e.g. ?service=oc&plan=25
   if (prePlan && ['10', '25', '40'].indexOf(prePlan) > -1) $('plan').value = 'On Call ' + prePlan;
   var prePkg = new URLSearchParams(location.search).get('flows');   // e.g. ?service=as&flows=10
@@ -437,6 +454,21 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var LIMITS = { name: 100, email: 254, co: 120, phone: 25, url: 500, store: 500, build: 500, dl: 500, avoid: 300, law: 300,
     r1: 60, r2: 60, r3: 60, u1: 120, u2: 120, u3: 120, flows: 2000, pages: 2000, auto: 2000, first: 2000, worry: 2000, goal: 2000 };
   Object.keys(LIMITS).forEach(function (id) { if ($(id)) $(id).maxLength = LIMITS[id]; });
+  // Long answers show how close they are to the limit, and say so when it's reached
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  ['flows', 'pages', 'auto', 'first', 'worry', 'goal', 'law', 'avoid'].forEach(function (id) {
+    var el = $(id), max = LIMITS[id], warnAt = max - (max > 300 ? 200 : 50);
+    var c = document.createElement('p');
+    c.className = 'count'; c.id = id + '-count'; c.hidden = true; c.setAttribute('aria-live', 'polite');
+    el.insertAdjacentElement('afterend', c);
+    el.addEventListener('input', function () {
+      var n = el.value.length;
+      c.hidden = n < warnAt;
+      c.classList.toggle('full', n >= max);
+      c.textContent = n >= max ? 'You’ve reached the ' + fmt(max) + '-character limit; shorten or email us the rest.'
+        : fmt(n) + ' / ' + fmt(max);
+    });
+  });
   var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   $('date').min = today;
 
@@ -444,28 +476,44 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var PLATFORMS = { 'p-web': 'Web', 'p-mob': 'Mobile', 'p-desk': 'Desktop' };
   var LOGIN = { 'l-yes': 'Yes', 'l-no': 'No', 'l-help': 'Need help' };
   var HOST_URL = /^https?:\/\/([^\s\/?#:]+)(:\d+)?([\/?#]\S*)?$/i;
-  var PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0)/i;
+  var PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0)/i;
+  var LOCAL_NAME = /\.(local|internal|lan|test|localhost)\.?$/i;     // names that only exist inside a network
+  var IPV4 = /^(\d{1,3}\.){3}\d{1,3}$/;
+  var impossibleIp = function (host) { return IPV4.test(host) && host.split('.').some(function (o) { return +o > 255; }); };
+  var isPrivate = function (host) { return !impossibleIp(host) && (PRIVATE.test(host) || LOCAL_NAME.test(host)); };
   // A link we can reach from the internet: a domain name (e.g. staging.yourapp.com) or a public IP address
   var isUrl = function (s) {
     var m = HOST_URL.exec(s); if (!m) return false;
     var host = m[1];
-    if (PRIVATE.test(host)) return false;
-    return /^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(host) || /^xn--/i.test(host) || /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+    if (isPrivate(host)) return false;
+    if (IPV4.test(host)) return !impossibleIp(host);   // 300.1.1.1 doesn't exist
+    return /^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(host) || /^xn--/i.test(host);
   };
   var linkWhy = function (s) {
     var m = HOST_URL.exec(s);
-    return m && PRIVATE.test(m[1]) ? 'That link only works on your own network, so we can\'t reach it. Use a public staging link.'
+    return m && isPrivate(m[1]) ? 'That link only works on your own network, so we can\'t reach it. Use a public staging link.'
       : 'Check the link: it should look like https://staging.yourapp.com';
   };
   var isPhone = function (s) { return /^\+[0-9][0-9 ()-]{6,22}$/.test(s) && s.replace(/\D/g, '').length >= 8; };
-  // Passwords must never reach HubSpot: usernames have no spaces or separators, and no "password: x" in free text
+  // Passwords must never reach HubSpot. Usernames are strict: no spaces or separators (a hard error).
   var USERNAME = /^[^\s\/:|,;]+$/;
-  // "password: x", "pw = x", "pass - x", "password is hunter2" (a value with a digit or symbol), "me@x.com / Secret1"
+  // Everything else is checked for things that look like a password. Some normal wording can look like one too,
+  // so there the warning is soft: the client can press Send again to confirm it isn't a password.
+  var KEY = '\\b(?:password|passwd|pass|pwd|pw|passcode|contrase\u00f1a|creds?|login)(?![a-z0-9_])';
+  // A password-like value mixes letters with digits or symbols ("hunter2", "Secret123!"); a bare "2." in a
+  // numbered list ("1. Login  2. Checkout") or "Windows 10, 11" is not one.
+  var MIXED = '(?:[a-z][^\\s\\/|,;]*[0-9!#$%^&*]|[0-9!#$%^&*][^\\s\\/|,;]*[a-z])';
   var SECRET = new RegExp([
-    '\\b(password|passwd|pass|pwd|pw|passcode|pin|otp)\\s*[:=\\-]\\s*\\S+',
-    '\\b(password|passwd|pass|pwd|pw|passcode)\\s+is\\s+\\S*[0-9!@#$%^&*]\\S*',
-    '\\S+@\\S+\\.\\S+\\s*[\\/|,;]\\s*\\S+',
-    '[?&](pass|password|pwd|token)='].join('|'), 'i');
+    KEY + '[\\s\\S]{0,25}?' + MIXED,                      // "password hunter2", "login with admin and Secret123!"
+    KEY + '\\s*[:=]\\s*\\S', KEY + '\\s+-\\s+\\S',          // "pass: x", "pwd=x", "Password - x" (not "pass-through")
+    '[^\\s\\/|,;]+\\s*[\\/|,;]\\s*(?![^\\s\\/|,;]*@[^\\s\\/|,;]*\\.)' + MIXED   // "admin / Hunter2!", not "a@x.com / b@x.com"
+  ].join('|'), 'i');
+  // Links are checked only for a password in the query (a path like /login/2 or /apps/123 is normal)
+  var URL_TEXT = /https?:\/\/\S+/gi, LINK_SECRET = /[?&](?:pass|password|pwd|token)=/i;
+  var looksSecret = function (v) { return LINK_SECRET.test(v) || SECRET.test(v.replace(URL_TEXT, ' ')); };
+  var SOFT_SECRET = 'This looks like it might include a password. We send a secure link for passwords, so please remove it. ' +
+    'If it isn\'t a password, press Send again.';
+  var confirmed = {};   // field id -> the exact value the client said isn't a password
   var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); };
 
   function service() { var s = checked('svc'); return s ? s.id : ''; }
@@ -531,10 +579,16 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
         if (val(id)) need(id, 'Username or email only: this looks like it includes a password. We send a secure link for passwords.', USERNAME.test(val(id)));
       });
     }
-    // Every free-text field the client can see is checked (hidden fields aren't sent)
+    // Every free-text field the client can see is checked (hidden fields aren't sent). Usernames: hard error.
+    var shown = function (id) { return val(id) && $(id).offsetParent !== null; };
+    ['u1', 'u2', 'u3'].forEach(function (id) {
+      if (shown(id)) need(id, 'Please remove the password: we send a secure link for those.', !looksSecret(val(id)));
+    });
+    // Other fields: a soft warning, once per value; Send again with the same value means "it isn't a password"
     ['name', 'co', 'url', 'store', 'build', 'dl', 'flows', 'pages', 'law', 'auto', 'first', 'worry', 'goal', 'avoid',
-     'r1', 'r2', 'r3', 'u1', 'u2', 'u3'].forEach(function (id) {
-      if (val(id) && $(id).offsetParent !== null) need(id, 'Please remove the password: we send a secure link for those.', !SECRET.test(val(id)));
+     'r1', 'r2', 'r3'].forEach(function (id) {
+      if (!shown(id) || confirmed[id] === val(id) || !looksSecret(val(id))) return;
+      if (!errs.some(function (e) { return e[0] === id; })) errs.push([id, SOFT_SECRET, 'soft']);
     });
     if (val('date')) need('date', 'The deadline is in the past. Pick today or a later date.', val('date') >= today);
     if (byPhone()) need('phone', 'Enter your ' + val('pref') + ' number with the country code, starting with +, e.g. +63 917 123 4567.',
@@ -549,6 +603,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     form.querySelectorAll('[aria-describedby$="-err"]').forEach(function (e) { e.removeAttribute('aria-describedby'); });
     var box = $('err-summary');
     if (!errs.length) { box.hidden = true; return; }
+    // Same order as the page, so the summary reads top to bottom and focus goes to the top-most problem
+    errs.sort(function (a, b) { return $(a[0]).compareDocumentPosition($(b[0])) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
     errs.forEach(function (e) {
       var el = $(e[0]);
       el.setAttribute('aria-invalid', 'true');
@@ -567,7 +623,9 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       li.appendChild(a); ul.appendChild(li);
     });
     box.appendChild(h); box.appendChild(ul); box.hidden = false;
-    $(errs[0][0]).focus();
+    var first = $(errs[0][0]);
+    first.focus({ preventScroll: true });
+    first.scrollIntoView({ block: 'center' });
   }
 
   function thankYou(name, email) {
@@ -586,12 +644,14 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     sec.focus();
   }
 
-  function fail(msg) {
+  function fail(msg, linkText, after) {
     var box = $('err-summary');
     box.innerHTML = '';
     var b = document.createElement('b'); b.textContent = msg + ' ';
-    var a = document.createElement('a'); a.href = 'mailto:falmuhsin@gmail.com?subject=Project%20request'; a.textContent = 'Email us instead';
-    box.appendChild(b); box.appendChild(a); box.hidden = false;
+    var a = document.createElement('a'); a.href = 'mailto:falmuhsin@gmail.com?subject=Project%20request'; a.textContent = linkText || 'Email us instead';
+    box.appendChild(b); box.appendChild(a);
+    if (after) box.appendChild(document.createTextNode(after));
+    box.hidden = false;
   }
 
   form.addEventListener('submit', function (ev) {
@@ -600,6 +660,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     if (btn.disabled) return;
     var errs = validate();
     showErrors(errs);
+    errs.forEach(function (e) { if (e[2] === 'soft') confirmed[e[0]] = val(e[0]); });   // shown once; Send again sends
     if (errs.length) return;
     var data = collect();
     if (val('x7hp')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
@@ -618,7 +679,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
         .then(function (r) {
           if (r.ok) { thankYou(data.firstname, data.email); return; }
-          var e = new Error('HTTP ' + r.status); e.retry = r.status === 429 || r.status >= 500; throw e;
+          var e = new Error('HTTP ' + r.status); e.retry = r.status === 429 || r.status >= 500;
+          e.refused = !e.retry && r.status >= 400 && r.status < 500; throw e;
         })
         .catch(function (e) {
           var retry = e.retry === undefined ? true : e.retry;   // network errors carry no status: retry them too
@@ -628,7 +690,9 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
             return;
           }
           btn.disabled = false; btn.textContent = 'Send request';
-          fail('Sorry, your request didn’t go through. Please try again in a minute.');
+          // HubSpot refused the request itself (4xx): trying again won't help, so point straight to email
+          if (e.refused) fail('Sorry, we couldn’t send your request. Please', 'email us instead', '.');
+          else fail('Sorry, your request didn’t go through. Please try again in a minute.');
         });
     }
     attempt(0);
