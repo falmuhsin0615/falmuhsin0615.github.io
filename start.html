@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LXJUSO5r5FsHvcoqb3m0tNV8fJDlV+um3mANlnkfVbk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Wiui/ZhI0LbEXbOJGJRVTPA5O1g+nf40qEsxq1IlEOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -214,7 +214,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
         <div class="choices c3">
           <label class="choice"><input type="radio" name="plat" id="p-web" checked><b>Web app or website</b><span class="d">Runs in a browser</span></label>
           <label class="choice"><input type="radio" name="plat" id="p-mob"><b>Mobile app</b><span class="d">Android and/or iOS</span></label>
-          <label class="choice"><input type="radio" name="plat" id="p-desk"><b>Desktop app</b><span class="d">Windows or Electron</span></label>
+          <label class="choice"><input type="radio" name="plat" id="p-desk"><b>Desktop app</b><span class="d">Windows apps, including Electron</span></label>
         </div></fieldset>
     </section>
 
@@ -281,7 +281,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       </div>
       <div class="help-note secure" role="note">
         <span class="ic" aria-hidden="true">?</span>
-        <p><b>No problem.</b> We'll send simple steps to create test accounts on your staging site, or set them up with you
+        <p><b>No problem.</b> We'll send simple steps to create test accounts in your test version, or set them up with you
           on a short call.</p>
       </div>
     </section>
@@ -516,8 +516,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   };
   var linkWhy = function (s) {
     var m = HOST_URL.exec(s);
-    return m && isPrivate(m[1]) ? 'That link only works on your own network, so we can\'t reach it. Use a public staging link.'
-      : 'Check the link: it should look like https://staging.yourapp.com';
+    return m && isPrivate(m[1]) ? 'That link only works on your own network, so we can\'t reach it. Use a public link.'
+      : 'Check the link: it should look like https://yourapp.com';
   };
   var isPhone = function (s) { return /^\+[0-9][0-9 ()-]{6,22}$/.test(s) && s.replace(/\D/g, '').length >= 8; };
   // Passwords must never reach HubSpot. Usernames are strict: no spaces or separators (a hard error).
@@ -632,7 +632,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     };
     need('name', 'Enter your name.');
     need('email', 'Enter a valid email address.', isEmail(val('email')));
-    var linkMsg = 'Check the link: it should start with https:// (or http://), e.g. https://staging.yourapp.com';
+    var linkMsg = 'Check the link: it should start with https:// (or http://)';
     var optional = svc === 's-help';           // advice needs no link; everything we test does
     var link = function (id, emptyMsg) {
       if (val(id) && USER_URL.test(val(id))) {     // user:pass@ or just user@ before the host
