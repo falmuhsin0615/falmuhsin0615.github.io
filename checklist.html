@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self';object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="A free, practical pre-launch QA checklist for small teams: core flows, forms, logins, payments, mobile, accessibility, performance, security and content.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Pre-launch QA checklist | ShipGreen QA</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--navy:#0a1628;--green-ink:#047857;--bg:#fff;--soft:#f3f6fa;--ink:#0f172a;--muted:#56627a;--line:#dfe5ee;
+  --green:#34d399;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#0b1220;--soft:#0f1828;--ink:#e7edf6;--muted:#9eabc0;--line:#22314a;--green-ink:#34d399}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
+header{background:rgba(10,22,40,.92);color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding:14px max(16px, calc(50% - 364px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+@media (max-width:359px){header a.back{font-size:.8rem}}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
+.brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:3px;border-radius:4px}
+header :focus-visible{outline-color:var(--green)}
+header{min-height:69px}
+@media (max-width:560px){.brand svg{width:30px;height:30px}}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.2rem;margin:30px 0 8px}
+.muted{color:var(--muted)}
+a{color:var(--green-ink)}
+ul.cl{list-style:none;margin:0;padding:0}
+ul.cl li{border-bottom:1px solid var(--line)}
+ul.cl label{display:flex;align-items:flex-start;gap:12px;padding:9px 2px;cursor:pointer}
+ul.cl input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--green-ink)}
+.cta{margin:40px 0 0;padding:20px 22px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.cta p{margin:0}
+.cta a{font-weight:700;display:inline-block;padding:2px 0}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px}
+footer .foot-contact{margin:0 0 6px;overflow-wrap:anywhere}
+a[href^="tel:"],.nowrap{white-space:nowrap}
+@media print{
+  :root{--bg:#fff;--ink:#000;--muted:#333;--line:#bbb}
+  header,footer,.cta,.noprint{display:none}
+  body{font-size:11pt;line-height:1.4}
+  main{max-width:none;padding:0}
+  h1{font-size:18pt}
+  h2{font-size:12.5pt;margin:14px 0 4px;break-after:avoid}
+  ul.cl li{break-inside:avoid}
+  ul.cl label{padding:4px 0}
+  ul.cl input{width:14px;height:14px;margin-top:2px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="4" y="4" width="80" height="80" rx="22" fill="#10203a" stroke="#34d399" stroke-opacity=".4" stroke-width="2"/><path d="M22 46 36 60 66 26" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 24h13v13" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="66" r="7" fill="#ff6b5b"/></svg>
+  <span>Ship<em>Green</em><span class="qa">QA</span></span></a>
+  <a class="back" href="start.html">Start your project →</a></header>
+<main id="main">
+<h1>Pre-launch QA checklist</h1>
+<p class="muted">Free from ShipGreen QA · for small teams launching a web or mobile app</p>
+
+<p>A practical list to run through in the days before you launch. It covers the basics that most often slip through when
+a team is busy shipping. It won't catch everything, and ticking every box is not a certification or a guarantee, but
+each item you check is one less surprise for your first users.</p>
+<p class="noprint muted">Tick the boxes as you go (they clear when you reload the page), or print the page and work
+through it on paper.</p>
+
+<h2 id="core">Core flows</h2>
+<ul class="cl" aria-labelledby="core">
+<li><label><input type="checkbox"> <span>Sign up, log in, log out and password reset all work from start to finish, including the emails they send.</span></label></li>
+<li><label><input type="checkbox"> <span>The main thing your app is for (buy, book, post, upload) works end to end with realistic data.</span></label></li>
+<li><label><input type="checkbox"> <span>The back button, a page refresh or opening a link in a new tab doesn't break a flow halfway through.</span></label></li>
+<li><label><input type="checkbox"> <span>A brand-new account with no data shows a helpful empty screen, not an error or a blank page.</span></label></li>
+</ul>
+
+<h2 id="forms">Forms and validation</h2>
+<ul class="cl" aria-labelledby="forms">
+<li><label><input type="checkbox"> <span>Required fields are marked, and errors appear next to the field in plain words.</span></label></li>
+<li><label><input type="checkbox"> <span>Bad input is caught: a wrong email format, very long text, letters in number fields, impossible dates.</span></label></li>
+<li><label><input type="checkbox"> <span>Clicking Submit twice doesn't create two orders, posts or accounts.</span></label></li>
+<li><label><input type="checkbox"> <span>What people typed is kept when the form shows an error, so they don't have to start again.</span></label></li>
+</ul>
+
+<h2 id="accounts">Accounts and logins</h2>
+<ul class="cl" aria-labelledby="accounts">
+<li><label><input type="checkbox"> <span>A logged-out visitor can't open logged-in pages by typing or pasting their address.</span></label></li>
+<li><label><input type="checkbox"> <span>One user can't see another user's data by changing an ID in the address bar or an API call.</span></label></li>
+<li><label><input type="checkbox"> <span>Logging out really ends the session, and an expired session sends people back to log in cleanly.</span></label></li>
+</ul>
+
+<h2 id="payments">Payments</h2>
+<ul class="cl" aria-labelledby="payments">
+<li><label><input type="checkbox"> <span>Test payments that succeed, fail and are declined each end with a clear message.</span></label></li>
+<li><label><input type="checkbox"> <span>Totals, taxes, discounts and currency match on the page, the receipt and the confirmation email.</span></label></li>
+<li><label><input type="checkbox"> <span>A failed or cancelled payment doesn't leave a paid order, a charge with nothing delivered, or a stuck basket.</span></label></li>
+</ul>
+
+<h2 id="mobile">Mobile and screen sizes</h2>
+<ul class="cl" aria-labelledby="mobile">
+<li><label><input type="checkbox"> <span>Every page works at phone width (about 360 px) with no sideways scrolling.</span></label></li>
+<li><label><input type="checkbox"> <span>Buttons and links are easy to tap, and nothing hides behind the on-screen keyboard or a sticky bar.</span></label></li>
+<li><label><input type="checkbox"> <span>Checked on at least one real iPhone (Safari) and one real Android phone (Chrome).</span></label></li>
+</ul>
+
+<h2 id="a11y">Accessibility basics</h2>
+<ul class="cl" aria-labelledby="a11y">
+<li><label><input type="checkbox"> <span>Everything can be reached and used with the keyboard alone, and you can always see where the focus is.</span></label></li>
+<li><label><input type="checkbox"> <span>Every form field has a real label, not just placeholder text that disappears when you type.</span></label></li>
+<li><label><input type="checkbox"> <span>Text has enough contrast with its background (WCAG asks for at least 4.5:1 for normal-size text).</span></label></li>
+<li><label><input type="checkbox"> <span>Images that carry meaning have alt text; purely decorative images have an empty alt.</span></label></li>
+</ul>
+
+<h2 id="perf">Performance basics</h2>
+<ul class="cl" aria-labelledby="perf">
+<li><label><input type="checkbox"> <span>Main pages load in a few seconds on a mid-range phone over mobile data, not just on office Wi-Fi.</span></label></li>
+<li><label><input type="checkbox"> <span>Images are compressed and sized for the screen they're shown on.</span></label></li>
+<li><label><input type="checkbox"> <span>Lists and searches stay usable with a realistic amount of data, not just a handful of test rows.</span></label></li>
+</ul>
+
+<h2 id="security">Security basics</h2>
+<ul class="cl" aria-labelledby="security">
+<li><label><input type="checkbox"> <span>Every page loads over HTTPS, and http:// addresses redirect to https://.</span></label></li>
+<li><label><input type="checkbox"> <span>No API keys, passwords or secret tokens are in the page source, the JavaScript or a public code repository.</span></label></li>
+<li><label><input type="checkbox"> <span>Password rules are sensible, and passwords are never shown, logged or emailed back in plain text.</span></label></li>
+<li><label><input type="checkbox"> <span>Error messages don't show stack traces or database errors, and login errors don't reveal whether an email has an account.</span></label></li>
+</ul>
+
+<h2 id="content">Content and SEO basics</h2>
+<ul class="cl" aria-labelledby="content">
+<li><label><input type="checkbox"> <span>Every page has a clear title and description, and placeholder text ("lorem ipsum", "TODO") is gone.</span></label></li>
+<li><label><input type="checkbox"> <span>Links work (no 404s), and contact details, prices and legal pages are up to date.</span></label></li>
+<li><label><input type="checkbox"> <span>Link previews look right when shared, and a leftover "noindex" isn't hiding the site from search engines.</span></label></li>
+</ul>
+
+<h2 id="deploy">Before you press deploy</h2>
+<ul class="cl" aria-labelledby="deploy">
+<li><label><input type="checkbox"> <span>You have a recent backup and know how to roll back if the release goes wrong.</span></label></li>
+<li><label><input type="checkbox"> <span>Error logging or monitoring is on, so you hear about crashes before your customers tell you.</span></label></li>
+<li><label><input type="checkbox"> <span>Test accounts, test data and debug settings are removed or switched off in production.</span></label></li>
+</ul>
+
+<div class="cta">
+<p>Want a second pair of eyes? <a href="start.html?service=free">Get a free bug scan</a></p>
+<p class="muted">Send us your link and get up to 3 real issues within 2 working days. No obligation.</p>
+</div>
+</main>
+<footer><p class="foot-contact">Parian, Mexico, Pampanga, Philippines ·
+  <a href="tel:+639457986617" aria-label="Phone +63 945 798 6617">+63 945 798 6617</a> ·
+  <a href="mailto:falmuhsin@gmail.com">falmuhsin@gmail.com</a></p>
+© 2026 ShipGreen QA · <a href="index.html">Home</a> · <a href="start.html">Start your project</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

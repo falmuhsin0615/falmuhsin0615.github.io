@@ -31,5 +31,6 @@ jobs:
           check "start.html"        'connect-src https://api.hsforms.com'
           check "privacy.html"      'Privacy notice'
           check "terms.html"        'Terms of service'
+          check "checklist.html"    'Pre-launch QA checklist'
           check "assets/fonts/fonts.css" 'Inter'
           exit $fail
