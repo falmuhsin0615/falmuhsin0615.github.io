@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RUMrNpVFDkd6/ILyfO5ni9dmJW+0lgjaJ9xzaGM52r4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uZMKviteZInsDc3SapeO0oehh1YsjoRnm2Vu0jvjwiw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -136,6 +136,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 .nojs{max-width:720px;margin:16px auto 0}
 @media (prefers-color-scheme: dark){
   :root{--bg:#0b1220;--card:#121d31;--ink:#e7edf6;--muted:#9eabc0;--line:#22314a;--green-ink:#34d399;--coral-ink:#ff8a7d}
+  :root{color-scheme:dark}
   .in,.choice,.add{background:#0f1828;color:var(--ink);border-color:#2a3b57}
   .choice:has(input:checked){background:#0f2a22}
   .secure{background:#0f2a22;border-color:#1d4d3c}
@@ -342,7 +343,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
       </div></fieldset>
     <div class="sum qc"><dl><dt>Service</dt><dd>Quick Check</dd><dt>Price</dt><dd><span data-usd="$152" data-php="₱6,000">$152</span> · 50% when we start</dd><dt>Delivery</dt><dd>3 working days after we have access</dd><dt>You get</dt><dd>Up to 15 findings with steps and screenshots, plus a 20-minute walkthrough</dd></dl></div>
     <div class="sum aa"><dl><dt>Service</dt><dd>Accessibility Audit</dd><dt>Price</dt><dd><span data-usd="$360" data-php="₱15,000">$360</span> · 50% when we start</dd><dt>Delivery</dt><dd>5 working days</dd><dt>You get</dt><dd>PDF report and an Excel issue list your developers can track</dd></dl></div>
-    <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd data-usd="$320 (5 flows) or $720 (10 flows)" data-php="₱13,000 (5 flows) or ₱30,000 (10 flows)">$320 (5 flows) or $720 (10 flows)</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
+    <div class="sum as"><dl><dt>Service</dt><dd>Automation Setup</dd><dt>Price</dt><dd><span id="as-price" data-usd="$320 for 5 flows" data-php="₱13,000 for 5 flows">$320 for 5 flows</span> · 50% when we start</dd><dt>Delivery</dt><dd>5 or 7 working days</dd><dt>You get</dt><dd>Automated tests in your repo, running on every change, plus a handover call</dd></dl></div>
     <div class="sum oc"><dl><dt>Service</dt><dd>On Call</dd><dt>Price</dt><dd><span id="oc-price" data-usd="$360 a month" data-php="₱15,000 a month">$360 a month</span> · paid monthly, 2-month minimum</dd><dt>Start</dt><dd>Within 2 working days of sign-up</dd><dt>You get</dt><dd>A monthly bank of QA hours and a queue for your requests</dd></dl></div>
     <div class="sum free"><dl><dt>Service</dt><dd>Free 3-bug scan</dd><dt>Price</dt><dd>Free, no obligation</dd><dt>Delivery</dt><dd>Within 2 working days</dd><dt>You get</dt><dd>3 real issues with screenshots and why they matter</dd></dl></div>
     <div class="sum help"><dl><dt>Service</dt><dd>Help me choose</dd><dt>Price</dt><dd>Free advice</dd><dt>Reply</dt><dd>Within 1 working day</dd><dt>You get</dt><dd>A recommended package and a fixed quote</dd></dl></div>
@@ -404,11 +405,15 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var o = $('plan').options[$('plan').selectedIndex];
     $('oc-price').dataset.usd = o.dataset.usd.split(' · ').pop() + ' a month';
     $('oc-price').dataset.php = o.dataset.php.split(' · ').pop() + ' a month';
+    var k = $('pkg').options[$('pkg').selectedIndex], parts = k.dataset.usd.split(' · ');   // "5 flows · $320"
+    $('as-price').dataset.usd = parts[1] + ' for ' + parts[0];
+    $('as-price').dataset.php = k.dataset.php.split(' · ')[1] + ' for ' + parts[0];
     showCurrency((checked('cur') || {}).value || cur);
   }
   $('cur-' + cur.toLowerCase()).checked = true;
   planPrice();
   $('plan').addEventListener('change', planPrice);
+  $('pkg').addEventListener('change', planPrice);
   form.querySelectorAll('input[name="cur"]').forEach(function (r) {
     r.addEventListener('change', function () {
       showCurrency(r.value);
@@ -438,11 +443,29 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var SERVICES = { 's-qc': 'Quick Check', 's-aa': 'Accessibility Audit', 's-oc': 'On Call', 's-free': 'Free 3-bug scan', 's-help': 'Help me choose' };
   var PLATFORMS = { 'p-web': 'Web', 'p-mob': 'Mobile', 'p-desk': 'Desktop' };
   var LOGIN = { 'l-yes': 'Yes', 'l-no': 'No', 'l-help': 'Need help' };
-  var isUrl = function (s) { return /^https?:\/\/[^\s\/?#.]+(\.[^\s\/?#.]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(s); };
+  var HOST_URL = /^https?:\/\/([^\s\/?#:]+)(:\d+)?([\/?#]\S*)?$/i;
+  var PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0)/i;
+  // A link we can reach from the internet: a domain name (e.g. staging.yourapp.com) or a public IP address
+  var isUrl = function (s) {
+    var m = HOST_URL.exec(s); if (!m) return false;
+    var host = m[1];
+    if (PRIVATE.test(host)) return false;
+    return /^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(host) || /^xn--/i.test(host) || /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+  };
+  var linkWhy = function (s) {
+    var m = HOST_URL.exec(s);
+    return m && PRIVATE.test(m[1]) ? 'That link only works on your own network, so we can\'t reach it. Use a public staging link.'
+      : 'Check the link: it should look like https://staging.yourapp.com';
+  };
   var isPhone = function (s) { return /^\+[0-9][0-9 ()-]{6,22}$/.test(s) && s.replace(/\D/g, '').length >= 8; };
   // Passwords must never reach HubSpot: usernames have no spaces or separators, and no "password: x" in free text
-  var USERNAME = /^[^\s\/:|]+$/;
-  var SECRET = /\b(password|passwd|pwd|passcode|pin)\s*[:=]\s*\S+/i;
+  var USERNAME = /^[^\s\/:|,;]+$/;
+  // "password: x", "pw = x", "pass - x", "password is hunter2" (a value with a digit or symbol), "me@x.com / Secret1"
+  var SECRET = new RegExp([
+    '\\b(password|passwd|pass|pwd|pw|passcode|pin|otp)\\s*[:=\\-]\\s*\\S+',
+    '\\b(password|passwd|pass|pwd|pw|passcode)\\s+is\\s+\\S*[0-9!@#$%^&*]\\S*',
+    '\\S+@\\S+\\.\\S+\\s*[\\/|,;]\\s*\\S+',
+    '[?&](pass|password|pwd|token)='].join('|'), 'i');
   var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); };
 
   function service() { var s = checked('svc'); return s ? s.id : ''; }
@@ -466,7 +489,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     if (login && login.id === 'l-yes') {
       f.sg_test_roles = ['1', '2', '3'].map(function (n) {
         var r = val('r' + n), u = val('u' + n);
-        return (r || u) ? (r || 'Role') + ': ' + u : '';
+        return (r || u) ? (r || 'User') + ': ' + u : '';
       }).filter(Boolean).join('\n');
     }
     var scope = { 's-qc': [['Key flows', 'flows']], 's-aa': [['Pages or screens', 'pages'], ['Requirement', 'law']],
@@ -481,17 +504,21 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 
   function validate() {
     var errs = [], svc = service(), plat = platform();
-    var need = function (id, msg, ok) { if (ok === undefined) ok = val(id) !== ''; if (!ok) errs.push([id, msg]); };
+    var need = function (id, msg, ok) {
+      if (ok === undefined) ok = val(id) !== '';
+      if (!ok && !errs.some(function (e) { return e[0] === id; })) errs.push([id, msg]);   // first problem per field
+    };
     need('name', 'Enter your name.');
     need('email', 'Enter a valid email address.', isEmail(val('email')));
     var linkMsg = 'Check the link: it should start with https:// (or http://), e.g. https://staging.yourapp.com';
     var optional = svc === 's-help';           // advice needs no link; everything we test does
-    if (plat === 'p-web' && (!optional || val('url'))) need('url', 'Enter your website or app link, e.g. https://staging.yourapp.com', isUrl(val('url')));
+    var link = function (id, emptyMsg) { need(id, val(id) ? linkWhy(val(id)) : emptyMsg, isUrl(val(id))); };
+    if (plat === 'p-web' && (!optional || val('url'))) link('url', 'Enter your website or app link, e.g. https://staging.yourapp.com');
     if (plat === 'p-mob') {
-      ['store', 'build'].forEach(function (id) { if (val(id)) need(id, linkMsg, isUrl(val(id))); });
+      ['store', 'build'].forEach(function (id) { if (val(id)) link(id, linkMsg); });
       if (!optional && !val('store') && !val('build')) need('build', 'Add a test build link or your App Store / Google Play link.', false);
     }
-    if (plat === 'p-desk' && (!optional || val('dl'))) need('dl', 'Enter the download link for the installer, e.g. https://yourapp.com/download', isUrl(val('dl')));
+    if (plat === 'p-desk' && (!optional || val('dl'))) link('dl', 'Enter the download link for the installer, e.g. https://yourapp.com/download');
     var scopeId = { 's-qc': 'flows', 's-aa': 'pages', 's-as': 'auto', 's-oc': 'first', 's-help': 'goal' }[svc];
     var scopeMsg = { 's-qc': 'List your most important flows.', 's-aa': 'List the pages or screens to audit.',
       's-as': 'List the flows or endpoints to automate.', 's-oc': 'Tell us the first thing to test.', 's-help': 'Tell us what you want to achieve.' }[svc];
@@ -504,7 +531,9 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
         if (val(id)) need(id, 'Username or email only: this looks like it includes a password. We send a secure link for passwords.', USERNAME.test(val(id)));
       });
     }
-    ['flows', 'pages', 'law', 'auto', 'first', 'worry', 'goal', 'avoid', 'r1', 'r2', 'r3'].forEach(function (id) {
+    // Every free-text field the client can see is checked (hidden fields aren't sent)
+    ['name', 'co', 'url', 'store', 'build', 'dl', 'flows', 'pages', 'law', 'auto', 'first', 'worry', 'goal', 'avoid',
+     'r1', 'r2', 'r3', 'u1', 'u2', 'u3'].forEach(function (id) {
       if (val(id) && $(id).offsetParent !== null) need(id, 'Please remove the password: we send a secure link for those.', !SECRET.test(val(id)));
     });
     if (val('date')) need('date', 'The deadline is in the past. Pick today or a later date.', val('date') >= today);
@@ -576,7 +605,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     if (val('x7hp')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
     if (!cfg.portal || !cfg.form) { fail('Sorry, the form isn’t connected yet.'); return; }
     var fields = Object.keys(data).filter(function (k) { return data[k] !== '' && data[k] !== undefined; })
-      .map(function (k) { return { objectTypeId: '0-1', name: k, value: String(data[k]).slice(0, 2000) }; });
+      .map(function (k) { return { objectTypeId: '0-1', name: k, value: String(data[k]) }; });   // never cut: fields have maxlength
     btn.disabled = true; btn.textContent = 'Sending…';
     var endpoint = cfg.api.replace(/\/$/, '') + '/submissions/v3/integration/submit/' + encodeURIComponent(cfg.portal) + '/' + encodeURIComponent(cfg.form);
     var payload = JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: document.title } });
