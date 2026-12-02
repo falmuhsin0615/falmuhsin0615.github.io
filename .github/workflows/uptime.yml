@@ -30,5 +30,6 @@ jobs:
           check "start.html"        '3727ec2c-40aa-48fd-9fac-a4e21f4c25c9'
           check "start.html"        'connect-src https://api.hsforms.com'
           check "privacy.html"      'Privacy notice'
+          check "terms.html"        'Terms of service'
           check "assets/fonts/fonts.css" 'Inter'
           exit $fail
