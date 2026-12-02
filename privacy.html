@@ -15,8 +15,11 @@
 @media (prefers-color-scheme: dark){:root{--bg:#0b1220;--soft:#0f1828;--ink:#e7edf6;--muted:#9eabc0;--line:#22314a;--green-ink:#34d399}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
-header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding:14px max(16px, calc(50% - 364px))}
-.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem}
+header{background:rgba(10,22,40,.92);color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding:14px max(16px, calc(50% - 364px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+@media (max-width:359px){header a.back{font-size:.8rem}}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
 .brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
 .brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
@@ -35,7 +38,8 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 16px}
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="4" y="4" width="80" height="80" rx="22" fill="#10203a" stroke="#34d399" stroke-opacity=".4" stroke-width="2"/><path d="M22 46 36 60 66 26" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 24h13v13" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="66" r="7" fill="#ff6b5b"/></svg>
-  <span>Ship<em>Green</em><span class="qa">QA</span></span></a></header>
+  <span>Ship<em>Green</em><span class="qa">QA</span></span></a>
+  <a class="back" href="start.html">Start your project →</a></header>
 <main id="main">
 <h1>Privacy notice</h1>
 <p class="muted">Last updated 2 December 2026</p>

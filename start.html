@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ETHoHq9FiIYgYu9Q8h1ZBNY4LFoBo/2lD4Ta/lBkt6w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Tx+F4AjIpWN7Zy9Yd87EVT6Wc6KRGTUzcciwBya4t8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -20,9 +20,9 @@ body{margin:0;font:16px/1.6 var(--font);color:var(--ink);background:var(--bg)}
 a{color:var(--green-ink)}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+header{background:rgba(10,22,40,.92);border-bottom:1px solid rgba(255,255,255,.08)}
 header .wrap{display:flex;align-items:center;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin-right:auto}
 .brand svg{width:34px;height:34px}.brand em{font-style:normal;color:var(--green)}
 .brand .qa{font:800 .7rem var(--mono);background:var(--green);color:var(--navy);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:3px}
 header a.back{color:#c9d6e8;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
@@ -36,6 +36,7 @@ h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.03em;margi
 .intro p{color:#c3d0e2;font-size:1.1rem;max-width:640px;margin:0}
 .progress{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .progress li{font:600 .85rem var(--font);color:#c9d6e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px}
+.progress[hidden]{display:none}
 .progress b{font-family:var(--mono);color:var(--green);margin-right:6px}
 @media (max-width:420px){.progress li{padding:6px 10px;font-size:.8rem}}
 
@@ -49,7 +50,7 @@ h1{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.03em;margi
 fieldset{border:0;margin:0;padding:0}
 legend,label.f{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
 legend{margin-top:4px}
-.in + fieldset > legend,.pf + fieldset > legend{margin-top:20px}
+.in + fieldset,.pf + fieldset,.err + fieldset,.hint + fieldset,fieldset + fieldset{margin-top:20px}
 .req{color:var(--coral-ink)}
 .optional{font-weight:500;color:var(--muted);font-size:.85rem}
 .in{width:100%;border:1px solid #c9d3df;border-radius:10px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink)}
@@ -68,7 +69,7 @@ textarea.in{min-height:96px;resize:vertical}
 .choice span.d{font-size:.85rem;color:var(--muted)}
 .choice:has(input:checked){border-color:var(--green);background:#effbf5;box-shadow:0 0 0 3px rgba(52,211,153,.2)}
 .choice:has(input:checked)::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--green);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.8rem}
-.choice:has(input:focus-visible){outline:3px solid #3b82f6;outline-offset:2px}
+.choice:has(input:focus-visible){outline:3px solid var(--green);outline-offset:2px}
 .choice.free{border-style:dashed}
 
 /* test logins */
@@ -96,6 +97,9 @@ form:has(#l-help:checked) .secure.help-note{display:flex}
 .err-summary{background:#fff1f0;border:1px solid #f5c2bd;color:var(--coral-ink);border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:16px}
 .err-summary ul{margin:6px 0 0;padding-left:18px}
 .err-summary a{color:var(--coral-ink)}
+.err.warn{color:#8a5a00}
+.err-summary.warn{background:#fff7e6;border-color:#f0b445;color:#8a5a00}
+.err-summary.warn a{color:#8a5a00}
 .submit{cursor:pointer;opacity:1}
 .submit:disabled{opacity:.55;cursor:wait}
 .done{max-width:720px;margin:-26px auto 70px;text-align:left}
@@ -147,6 +151,9 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   .choice:has(input:checked){background:#0f2a22}
   .secure{background:#0f2a22;border-color:#1d4d3c}
   .err-summary{background:#2a1414;border-color:#5c2a26}
+  .err.warn{color:#f0b445}
+  .err-summary.warn{background:#2a2110;border-color:#7a5a14;color:#f0b445}
+  .err-summary.warn a{color:#f0b445}
   .in[aria-invalid="true"]{box-shadow:0 0 0 3px rgba(255,138,125,.18)}
   .step h2 .num{background:#1d2b44;border:1px solid #2a3b57}
 }
@@ -391,9 +398,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
 
   // Pre-select a service from the pricing buttons, e.g. start-project.html?service=aa
   var pre = new URLSearchParams(location.search).get('service');
+  var autoLoginNo = false;   // true while the "No" login answer is ours, not the visitor's
   if (pre && $('s-' + pre)) {
     $('s-' + pre).checked = true;
-    if (pre === 'free' || pre === 'help') $('l-no').checked = true;   // free services: most people have nothing to log in to
+    if (pre === 'free' || pre === 'help') { $('l-no').checked = true; autoLoginNo = true; }   // free services: most people have nothing to log in to
     // On a phone the chosen card can be below the fold: bring it into view (cards keep their order, so Tab and
     // arrow keys still move through them in the order they're shown)
     var card = $('s-' + pre).closest('.choice');
@@ -401,6 +409,16 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     showCard();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(showCard);   // the web font can shift it a little
   }
+  // Switching from a free service to a paid one: if we set login to "No" and the visitor hasn't changed it, paid
+  // testing usually needs a login, so put it back to "Yes"
+  form.querySelectorAll('input[name="login"]').forEach(function (r) {
+    r.addEventListener('change', function () { autoLoginNo = false; });
+  });
+  form.querySelectorAll('input[name="svc"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (autoLoginNo && ['s-qc', 's-aa', 's-as', 's-oc'].indexOf(r.id) > -1) { $('l-yes').checked = true; autoLoginNo = false; }
+    });
+  });
   var prePlan = new URLSearchParams(location.search).get('plan');   // e.g. ?service=oc&plan=25
   if (prePlan && ['10', '25', '40'].indexOf(prePlan) > -1) $('plan').value = 'On Call ' + prePlan;
   var prePkg = new URLSearchParams(location.search).get('flows');   // e.g. ?service=as&flows=10
@@ -476,7 +494,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var PLATFORMS = { 'p-web': 'Web', 'p-mob': 'Mobile', 'p-desk': 'Desktop' };
   var LOGIN = { 'l-yes': 'Yes', 'l-no': 'No', 'l-help': 'Need help' };
   var HOST_URL = /^https?:\/\/([^\s\/?#:]+)(:\d+)?([\/?#]\S*)?$/i;
-  var PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0)/i;
+  // ...including carrier-grade NAT 100.64.0.0/10 (100.64.x to 100.127.x)
+  var PRIVATE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|0\.0\.0\.0)/i;
   var LOCAL_NAME = /\.(local|internal|lan|test|localhost)\.?$/i;     // names that only exist inside a network
   var IPV4 = /^(\d{1,3}\.){3}\d{1,3}$/;
   var impossibleIp = function (host) { return IPV4.test(host) && host.split('.').some(function (o) { return +o > 255; }); };
@@ -499,22 +518,52 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   var USERNAME = /^[^\s\/:|,;]+$/;
   // Everything else is checked for things that look like a password. Some normal wording can look like one too,
   // so there the warning is soft: the client can press Send again to confirm it isn't a password.
-  var KEY = '\\b(?:password|passwd|pass|pwd|pw|passcode|contrase\u00f1a|creds?|login)(?![a-z0-9_])';
-  // A password-like value mixes letters with digits or symbols ("hunter2", "Secret123!"); a bare "2." in a
-  // numbered list ("1. Login  2. Checkout") or "Windows 10, 11" is not one.
-  var MIXED = '(?:[a-z][^\\s\\/|,;]*[0-9!#$%^&*]|[0-9!#$%^&*][^\\s\\/|,;]*[a-z])';
-  var SECRET = new RegExp([
-    KEY + '[\\s\\S]{0,25}?' + MIXED,                      // "password hunter2", "login with admin and Secret123!"
-    KEY + '\\s*[:=]\\s*\\S', KEY + '\\s+-\\s+\\S',          // "pass: x", "pwd=x", "Password - x" (not "pass-through")
-    '[^\\s\\/|,;]+\\s*[\\/|,;]\\s*(?![^\\s\\/|,;]*@[^\\s\\/|,;]*\\.)' + MIXED   // "admin / Hunter2!", not "a@x.com / b@x.com"
-  ].join('|'), 'i');
-  // Links are checked only for a password in the query (a path like /login/2 or /apps/123 is normal)
+  var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s); };   // no trailing dot (a@b.com.)
+  // A token is a run of characters between separators (spaces / | , ;). A STRONG token looks like a password: it has
+  // a symbol (! # $ % ^ & *), or is 6+ characters with both a letter and a digit ("hunter2", "Secret123!").
+  // "2FA", "3DS", "iOS17", "14" and "2." are not strong.
+  var TOKEN = /[^\s\/|,;]+/g;
+  var strong = function (t) { return /[!#$%^&*]/.test(t) || (t.length >= 6 && /[a-z]/i.test(t) && /[0-9]/.test(t)); };
+  var W = 'a-z0-9_ñ';   // word characters, so "Compass" or "bypass" don't count as "pass"
+  // (a) a keyword followed within 25 characters (line breaks allowed) by a strong token: "password hunter2"
+  var KEY_A = new RegExp('(^|[^' + W + '])(?:password|passwd|passcode|pass|pwd|pw|contraseña|creds?|login)(?![' + W + '])', 'gi');
+  // (b) a password keyword (not login/creds) then ":" "=" or a spaced " - " and anything: "pass: x", "Password - x"
+  var KEY_B = new RegExp('(^|[^' + W + '])(?:password|passwd|passcode|pass|pwd|pw|contraseña)(?![' + W + '])' +
+    '(?:\\s*[:=]\\s*|\\s+-\\s+)[^\\s\\/|,;]', 'i');
+  // (c) "token / token" or "token | token" whose second token is strong and not an email: "admin / Hunter2!"
+  var PAIR = /[^\s\/|,;]\s*[\/|]\s*(?=([^\s\/|,;]+))/g;
+  var strongNear = function (v, from) {
+    TOKEN.lastIndex = from;
+    for (var m = TOKEN.exec(v); m && m.index - from <= 25; m = TOKEN.exec(v)) if (strong(m[0])) return true;
+    return false;
+  };
+  var ruleA = function (v) {
+    KEY_A.lastIndex = 0;
+    for (var m = KEY_A.exec(v); m; m = KEY_A.exec(v)) {
+      var end = m.index + m[0].length;
+      if (strongNear(v, end)) return true;
+      KEY_A.lastIndex = end;
+    }
+    return false;
+  };
+  var ruleC = function (v) {
+    PAIR.lastIndex = 0;
+    for (var m = PAIR.exec(v); m; m = PAIR.exec(v)) {
+      if (strong(m[1]) && !isEmail(m[1])) return true;
+      if (PAIR.lastIndex === m.index) PAIR.lastIndex++;
+    }
+    return false;
+  };
+  // (d) links are checked only for a password in the query (a path like /login/2 or /apps/123 is normal)
   var URL_TEXT = /https?:\/\/\S+/gi, LINK_SECRET = /[?&](?:pass|password|pwd|token)=/i;
-  var looksSecret = function (v) { return LINK_SECRET.test(v) || SECRET.test(v.replace(URL_TEXT, ' ')); };
+  var looksSecret = function (v) {
+    if (LINK_SECRET.test(v)) return true;
+    var t = v.replace(URL_TEXT, ' ');
+    return ruleA(t) || KEY_B.test(t) || ruleC(t);
+  };
   var SOFT_SECRET = 'This looks like it might include a password. We send a secure link for passwords, so please remove it. ' +
     'If it isn\'t a password, press Send again.';
   var confirmed = {};   // field id -> the exact value the client said isn't a password
-  var isEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); };
 
   function service() { var s = checked('svc'); return s ? s.id : ''; }
   function platform() { var p = checked('plat'); return p ? p.id : ''; }
@@ -546,7 +595,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     f.sg_scope = scope.map(function (p) { var v = val(p[1]); return v ? p[0] + ': ' + v : ''; }).filter(Boolean).join('\n');
     if (svc === 's-oc') f.sg_oncall_plan = val('plan');
     if (byPhone()) f.phone = val('phone');
-    f.sg_currency = (checked('cur') || {}).value || 'USD';
+    // Free services have no price, so the "Pay in" choice is hidden for them and not sent
+    if (svc !== 's-free' && svc !== 's-help') f.sg_currency = (checked('cur') || {}).value || 'USD';
     return f;
   }
 
@@ -581,8 +631,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     }
     // Every free-text field the client can see is checked (hidden fields aren't sent). Usernames: hard error.
     var shown = function (id) { return val(id) && $(id).offsetParent !== null; };
-    ['u1', 'u2', 'u3'].forEach(function (id) {
-      if (shown(id)) need(id, 'Please remove the password: we send a secure link for those.', !looksSecret(val(id)));
+    ['u1', 'u2', 'u3'].forEach(function (id) {   // a valid email is a username, never a password ("pw.test1@app2.io")
+      if (shown(id) && !isEmail(val(id))) need(id, 'Please remove the password: we send a secure link for those.', !looksSecret(val(id)));
     });
     // Other fields: a soft warning, once per value; Send again with the same value means "it isn't a password"
     ['name', 'co', 'url', 'store', 'build', 'dl', 'flows', 'pages', 'law', 'auto', 'first', 'worry', 'goal', 'avoid',
@@ -602,19 +652,24 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
     form.querySelectorAll('[aria-describedby$="-err"]').forEach(function (e) { e.removeAttribute('aria-describedby'); });
     var box = $('err-summary');
-    if (!errs.length) { box.hidden = true; return; }
+    if (!errs.length) { box.hidden = true; box.classList.remove('warn'); return; }
+    // Only "might be a password" warnings: shown as a check (amber), not an error (red)
+    var soft = errs.every(function (e) { return e[2] === 'soft'; });
     // Same order as the page, so the summary reads top to bottom and focus goes to the top-most problem
     errs.sort(function (a, b) { return $(a[0]).compareDocumentPosition($(b[0])) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
-    errs.forEach(function (e) {
+    errs.forEach(function (e, i) {
       var el = $(e[0]);
       el.setAttribute('aria-invalid', 'true');
       var p = document.createElement('p');
-      p.className = 'err'; p.id = e[0] + '-err'; p.textContent = e[1];
+      p.className = soft ? 'err warn' : 'err'; p.id = e[0] + '-err';
+      p.textContent = e[1] + (i === 0 && errs.length > 1 ? ' (1 of ' + errs.length + '; the full list is next to Send)' : '');
       el.setAttribute('aria-describedby', p.id);
       (e[0] === 'consent' ? el.closest('label') : el).insertAdjacentElement('afterend', p);
     });
     box.innerHTML = '';
-    var h = document.createElement('b'); h.textContent = errs.length === 1 ? 'Please fix 1 thing:' : 'Please fix ' + errs.length + ' things:';
+    box.classList.toggle('warn', soft);
+    var word = soft ? 'check' : 'fix';
+    var h = document.createElement('b'); h.textContent = errs.length === 1 ? 'Please ' + word + ' 1 thing:' : 'Please ' + word + ' ' + errs.length + ' things:';
     var ul = document.createElement('ul');
     errs.forEach(function (e) {
       var li = document.createElement('li'), a = document.createElement('a');
@@ -637,9 +692,14 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     ['We confirm scope, price and start date.', 'If testing needs a login, we send a one-time secure link for passwords.',
      'We test and flag anything critical the same day.', 'You get the results and a walkthrough.'].forEach(function (t) {
       var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    var spam = document.createElement('p'), mail = document.createElement('a');
+    mail.href = 'mailto:falmuhsin@gmail.com'; mail.textContent = 'falmuhsin@gmail.com';
+    spam.appendChild(document.createTextNode('No reply within 1 working day? Check your spam folder or email '));
+    spam.appendChild(mail); spam.appendChild(document.createTextNode('.'));
     var back = document.createElement('p'); var a = document.createElement('a'); a.href = 'index.html'; a.textContent = '← Back to the website';
     back.appendChild(a);
-    sec.appendChild(h); sec.appendChild(p); sec.appendChild(ol); sec.appendChild(back);
+    sec.appendChild(h); sec.appendChild(p); sec.appendChild(ol); sec.appendChild(spam); sec.appendChild(back);
+    var pills = document.querySelector('.progress'); if (pills) pills.hidden = true;   // the form's sections are done
     wrap.replaceChild(sec, form);
     sec.focus();
   }
@@ -654,6 +714,20 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     box.hidden = false;
   }
 
+  // Editing a field clears that field's own message straight away (the summary stays until the next Send), and any
+  // edit takes "Send anyway" back to "Send request"
+  ['input', 'change'].forEach(function (type) {
+    form.addEventListener(type, function (ev) {
+      var el = ev.target, id = el && el.id;
+      if (id && $(id + '-err')) {
+        $(id + '-err').remove();
+        el.removeAttribute('aria-invalid');
+        if (el.getAttribute('aria-describedby') === id + '-err') el.removeAttribute('aria-describedby');
+      }
+      if ($('send').textContent === 'Send anyway') $('send').textContent = 'Send request';
+    });
+  });
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var btn = $('send');
@@ -661,7 +735,10 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var errs = validate();
     showErrors(errs);
     errs.forEach(function (e) { if (e[2] === 'soft') confirmed[e[0]] = val(e[0]); });   // shown once; Send again sends
-    if (errs.length) return;
+    if (errs.length) {
+      btn.textContent = errs.every(function (e) { return e[2] === 'soft'; }) ? 'Send anyway' : 'Send request';
+      return;
+    }
     var data = collect();
     if (val('x7hp')) { thankYou(data.firstname, data.email); return; }   // spam trap: pretend success, send nothing
     if (!cfg.portal || !cfg.form) { fail('Sorry, the form isn’t connected yet.'); return; }
