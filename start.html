@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tUIVc3HBfsdUxHVRAh0juERtzE6EaWYqhCb0DbbsILk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LXJUSO5r5FsHvcoqb3m0tNV8fJDlV+um3mANlnkfVbk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.hsforms.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Tell us about your app and pick a service. Fixed prices, no payment now, reply within 1 working day.">
 <meta name="theme-color" content="#0a1628">
@@ -370,7 +370,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     <div class="sum help"><dl><dt>Service</dt><dd>Help me choose</dd><dt>Price</dt><dd>Free advice</dd><dt>Reply</dt><dd>Within 1 working day</dd><dt>You get</dt><dd>A recommended package and a fixed quote</dd></dl></div>
     <ol class="next" aria-label="What happens next">
       <li><b>We confirm</b> scope, price and start date within 1 working day.</li>
-      <li><b>Test logins are confirmed</b>, through the secure link if you chose it.</li>
+      <li><b>We send a secure link</b> for test passwords, if testing needs a login.</li>
       <li><b>We test</b> and flag anything critical the same day.</li>
       <li><b>You get the results</b> and a walkthrough.</li>
     </ol>
@@ -578,6 +578,7 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
   };
   // (d) links: a username:password@ inside the link, or a password in the query/fragment. A path like /login/2 is fine.
   var CRED_URL = /:\/\/[^\/\s@]+:[^\/\s@]*@/;
+  var USER_URL = /:\/\/[^\/\s?#@]+@/;   // any login in the link's host part (username with or without a password)
   var URL_TEXT = /https?:\/\/\S+/gi, LINK_SECRET = /[?&#](?:pass|passwd|password|pwd|pw|token)=/i;
   var looksSecret = function (v) {
     if (CRED_URL.test(v) || LINK_SECRET.test(v)) return true;
@@ -634,8 +635,8 @@ footer{color:var(--muted);font-size:.85rem;padding:24px 0;text-align:center}
     var linkMsg = 'Check the link: it should start with https:// (or http://), e.g. https://staging.yourapp.com';
     var optional = svc === 's-help';           // advice needs no link; everything we test does
     var link = function (id, emptyMsg) {
-      if (val(id) && CRED_URL.test(val(id))) {
-        need(id, 'Please take the username and password out of the link. We send a secure link for logins.', false);
+      if (val(id) && USER_URL.test(val(id))) {     // user:pass@ or just user@ before the host
+        need(id, 'Please take any username or password out of the link. We send a secure link for logins.', false);
         return;
       }
       need(id, val(id) ? linkWhy(val(id)) : emptyMsg, isUrl(val(id)));
