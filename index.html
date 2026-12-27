@@ -107,6 +107,11 @@ td.money s{font-size:.9em}
 .extras b{color:var(--ink)}
 .rules{margin-top:22px}
 .lead-hook{display:block;color:#fff;font-size:1.3rem;margin-bottom:6px}
+.versus,.lowrisk{margin-top:44px}
+.versus > h3,.lowrisk > h3{font-size:1.4rem}
+.lowrisk .rules{margin-top:14px}
+.mission{margin-top:18px}
+.mission p{color:var(--ink);font-size:1.05rem}
 .selfcheck{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .selfcheck > h3{font-size:1.4rem;letter-spacing:-.01em}
 .shot video{display:block;width:100%;background:#000}
@@ -444,6 +449,20 @@ a[href^="tel:"],.nowrap{white-space:nowrap}
         </ul>
       </article>
     </div>
+    <div class="versus">
+      <h3>How we compare</h3>
+      <table class="compare stack">
+        <thead><tr><td></td><th scope="col">ShipGreen QA</th><th scope="col">Hiring in-house</th><th scope="col">Typical QA agency</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td data-label="ShipGreen QA"><span>Published and fixed, from <span class="money" data-usd="152" data-php="6000">$152</span></span></td><td data-label="Hiring in-house"><span>Salary, tools and training</span></td><td data-label="Typical QA agency"><span>Many quote only after a call</span></td></tr>
+          <tr><th scope="row">Getting started</th><td data-label="ShipGreen QA"><span>Send a link; quote in 1 working day</span></td><td data-label="Hiring in-house"><span>1 to 3 months to recruit</span></td><td data-label="Typical QA agency"><span>Calls and a proposal first</span></td></tr>
+          <tr><th scope="row">Who signs off</th><td data-label="ShipGreen QA"><span>A senior QA engineer, every job</span></td><td data-label="Hiring in-house"><span>Depends who you hire</span></td><td data-label="Typical QA agency"><span>Depends who is assigned</span></td></tr>
+          <tr><th scope="row">Commitment</th><td data-label="ShipGreen QA"><span>One project, or month to month</span></td><td data-label="Hiring in-house"><span>A permanent role</span></td><td data-label="Typical QA agency"><span>Some set project minimums</span></td></tr>
+          <tr><th scope="row">Proof before you pay</th><td data-label="ShipGreen QA"><span>Free bug scan, sample reports and public code</span></td><td data-label="Hiring in-house"><span>CVs and interviews</span></td><td data-label="Typical QA agency"><span>Case studies and reviews</span></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">A general comparison. The agency column is based on the public pages of 14 QA providers we reviewed in December 2026.</p>
+    </div>
   </div>
 </section>
 
@@ -693,6 +712,16 @@ a[href^="tel:"],.nowrap{white-space:nowrap}
       </div>
       <p class="extras">Full On Call terms are in the <a href="#faq">FAQ</a> and our <a href="terms.html">terms of service</a>.</p>
     </div>
+
+    <div class="lowrisk">
+      <h3>Low risk to try us</h3>
+      <div class="grid g4 rules">
+        <div class="rule"><b>Free first look</b><p>Up to 3 real issues from your app or site before you spend anything.</p></div>
+        <div class="rule"><b>Deposit protected</b><p>Cancel before testing starts and you get all of it back.</p></div>
+        <div class="rule"><b>Fixes checked</b><p>One re-test is included in every Quick Check and Accessibility Audit.</p></div>
+        <div class="rule"><b>2 weeks to change your mind</b><p>Cancel On Call in the first 2 weeks and we refund your unused hours.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -702,7 +731,7 @@ a[href^="tel:"],.nowrap{white-space:nowrap}
     <div class="head">
       <span class="kicker">// case studies</span>
       <h2>Proof, not promises</h2>
-      <p class="sub">Built on public practice sites made for testing, so you can open the code, reports and samples
+      <p class="sub">We're a young studio, so we show our work instead of a wall of logos. These are built on public practice sites made for testing, so you can open the code, reports and samples
         yourself. The same process every client job follows.</p>
     </div>
 
@@ -819,8 +848,8 @@ a[href^="tel:"],.nowrap{white-space:nowrap}
       <p>He leads the ShipGreen QA team across web, mobile and desktop work. The team explores, runs and re-runs the
         tests; a senior QA engineer decides what matters, reviews every finding and signs off every report. That's how
         we deliver senior-quality testing at small-team prices.</p>
-      <p>We give growing teams the safety net big companies have: tests that run on every change, and clear reports that
-        tell developers exactly what to fix.</p>
+      <div class="rule mission"><b>Our mission</b><p>Give small teams the release confidence that big companies pay a whole
+        QA department for.</p></div>
       <ul class="tools" aria-label="Tools">
         <li>Playwright</li><li>Selenium</li><li>Appium</li><li>Robot Framework</li><li>Telerik Test Studio</li><li>UFT</li>
         <li>pytest</li><li>Postman</li><li>SoapUI</li><li>JMeter</li><li>axe-core</li><li>SQL</li><li>Azure DevOps</li>
